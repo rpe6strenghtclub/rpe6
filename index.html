@@ -247,6 +247,15 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 .hs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,#000 4%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0));pointer-events:none}
 @media (max-width:760px){.hs:after{height:40%}}
 @media (prefers-reduced-motion:no-preference){.hs img{transform:scale(1);transition:opacity 1.4s ease,transform 0s linear 1.4s}.hs img.on{transform:scale(1.07);transition:opacity 1.4s ease,transform 7s linear}}
+.tpanel{background:var(--panel);padding:32px;margin-top:-22px;border-top:3px solid var(--red)}
+.tpanel[hidden]{display:none}
+.tp-txt{max-width:760px}
+.tp-txt h3{font-size:32px;margin:26px 0 12px}
+.tp-marks{display:flex;flex-wrap:wrap;gap:12px 44px;margin-bottom:8px}
+.tp-marks .big{font-size:48px;margin:0}
+.tp-marks p{margin:0}
+.tpanel iframe,.tpanel video{width:100%;max-width:760px;aspect-ratio:16/9;border:0;margin-top:24px;background:#000}
+button.btn{cursor:pointer;line-height:1.55}
 </style>
 </head>
 <body>
@@ -385,8 +394,20 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 <section class="panel wrap block" id="equipe">
 <h2>Treinadores da RPE6</h2>
 <div class="trainers">
-<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role">Fundador da equipe e treinador principal</p><p class="muted" style="margin:0">Formado em Educação Física e especializado em biomecânica. Árbitro da IPF, organizador de campeonatos e responsável pela RPE6 Strength Club.</p></div></div>
-<div class="trainer"><img class="tp" src="assets/tassia.jpg" width="1023" height="1537" alt="Tassia Campos sorrindo, com o troféu de um campeonato e a camiseta da RPE6" loading="lazy"><div><h3 class="tname">Tassia Campos</h3><p class="role">Treinadora e atleta federada da IPF</p><p class="muted" style="margin:0 0 12px">Mais de 6 anos de musculação, estreia em campeonato em dezembro de 2024 e atleta federada da IPF desde julho de 2026. Melhores marcas: agachamento 180 kg, supino 90 kg e terra 195 kg.</p><p class="muted" style="margin:0">Atende de iniciantes a quem já tem experiência, com planejamento individual que respeita a rotina e o nível de cada aluno, para construir autonomia, confiança e consistência.</p><p style="margin:18px 0 0"><a class="btn ghost" href="https://www.instagram.com/tahkampws" target="_blank" rel="noopener">Instagram da Tassia</a></p></div></div>
+<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role">Fundador da equipe e treinador principal</p><p class="muted" style="margin:0">Formado em Educação Física e especializado em biomecânica. Árbitro da IPF, organizador de campeonatos e responsável pela RPE6 Strength Club.</p><p class="row" style="margin:18px 0 0"><a class="btn" href="#sobre">Saiba mais</a></p></div></div>
+<div class="trainer"><img class="tp" src="assets/tassia.jpg" width="1023" height="1537" alt="Tassia Campos sorrindo, com o troféu de um campeonato e a camiseta da RPE6" loading="lazy"><div><h3 class="tname">Tassia Campos</h3><p class="role">Treinadora e atleta federada da IPF</p><p class="muted" style="margin:0 0 12px">Mais de 6 anos de musculação, estreia em campeonato em dezembro de 2024 e atleta federada da IPF desde julho de 2026. Melhores marcas: agachamento 180 kg, supino 90 kg e terra 195 kg.</p><p class="muted" style="margin:0">Atende de iniciantes a quem já tem experiência, com planejamento individual que respeita a rotina e o nível de cada aluno, para construir autonomia, confiança e consistência.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-tassia" aria-expanded="false" aria-controls="mais-tassia">Saiba mais</button><a class="btn ghost" href="https://www.instagram.com/tahkampws" target="_blank" rel="noopener">Instagram da Tassia</a></p></div></div>
+<div class="tpanel" id="mais-tassia" hidden>
+<div class="tp-txt">
+<p>Tassia Campos, a Tassi, pratica musculação há mais de 6 anos. Há cerca de 2 anos, decidiu se dedicar de verdade ao esporte: iniciou um acompanhamento profissional e descobriu o powerlifting. Desde então, o treinamento de força ficou ainda mais presente na sua rotina.</p>
+<p>A trajetória competitiva começou em dezembro de 2024, com a estreia em uma competição de supino. Ela tomou gosto pelo esporte, participou de novos campeonatos e chegou à IPF em julho de 2026, quando se tornou oficialmente atleta federada.</p>
+<h3>Melhores marcas</h3>
+<div class="tp-marks"><div><div class="big">180 kg</div><p class="muted">Agachamento</p></div><div><div class="big">90 kg</div><p class="muted">Supino</p></div><div><div class="big">195 kg</div><p class="muted">Levantamento terra</p></div></div>
+<h3>Consultoria</h3>
+<p>O trabalho da Tassia é voltado para a musculação e o powerlifting. Ela atende desde quem está começando na academia até quem já tem experiência e quer evoluir no treinamento de força.</p>
+<p>Cada pessoa tem uma realidade, um objetivo e um ponto de partida diferentes. Por isso, o planejamento é individual e respeita a rotina, o nível de experiência e as necessidades de cada aluno.</p>
+<p>A consultoria busca resultados, mas também autonomia, confiança e consistência. O propósito é ajudar cada aluno a descobrir do que é capaz e a construir a própria evolução, um treino de cada vez.</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -593,6 +614,9 @@ window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n'))
 (function(){var hs=document.getElementById('hs');if(!hs)return;var im=[].slice.call(hs.children),i=0;
 if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
 setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');i=(i+1)%im.length;im[i].classList.add('on');im[i].removeAttribute('aria-hidden');},5500);})();
+</script>
+<script>
+(function(){[].slice.call(document.querySelectorAll('[data-more]')).forEach(function(b){var p=document.getElementById(b.getAttribute('data-more'));if(!p)return;b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Mostrar menos':'Saiba mais';});});})();
 </script>
 </body>
 </html>
