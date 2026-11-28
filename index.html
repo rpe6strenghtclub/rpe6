@@ -240,7 +240,13 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 .hero>.kbw>img{animation:hz 26s cubic-bezier(.25,.1,.25,1) both!important}
 @keyframes hz{from{transform:scale(1)}to{transform:scale(1.16)}}
 }
-@media (min-width:761px){.trainer>img.tp{inset:0 0 0 auto;width:auto;max-width:60%;height:100%;object-fit:contain;object-position:right center}}
+@media (min-width:761px){.trainer>img.tp{object-position:50% 32%}}
+.hs{position:relative;aspect-ratio:1920/998;overflow:hidden;background:#000}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hs img.on{opacity:1}
+.hs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,#000 4%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0));pointer-events:none}
+@media (max-width:760px){.hs:after{height:40%}}
+@media (prefers-reduced-motion:no-preference){.hs img{transform:scale(1);transition:opacity 1.4s ease,transform 0s linear 1.4s}.hs img.on{transform:scale(1.07);transition:opacity 1.4s ease,transform 7s linear}}
 </style>
 </head>
 <body>
@@ -253,7 +259,7 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 <a data-nav href="#inicio">Início</a>
 <a data-nav href="#sobre">Sobre mim</a>
 <a data-nav href="#como-funciona">Como funciona</a>
-<a data-nav href="#equipe">Equipe</a>
+<a data-nav href="#equipe">Treinadores</a>
 <a data-nav href="#federacoes">Campeonatos</a>
 <a data-nav href="#eventos">Eventos</a>
 <a data-nav href="#academy">Academy</a>
@@ -266,7 +272,13 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 
 <section class="panel" id="inicio">
 <div class="hero">
-<img src="assets/team-hero.jpg" width="1920" height="998" alt="Equipe RPE6 reunida em campeonato, com medalhas e troféus">
+<div class="hs" id="hs">
+<img class="on" src="assets/team-hero.jpg" width="1920" height="998" alt="Equipe RPE6 reunida em campeonato, com medalhas e troféus">
+<img src="assets/fotos/ipf-paulista-1.jpg" width="1400" height="788" alt="Equipe RPE6 no pódio do Campeonato Paulista de Powerlifting e Supino, IPF" aria-hidden="true">
+<img src="assets/fotos/gpc-estadual.jpg" width="1170" height="1252" alt="Atletas da RPE6 com medalhas no campeonato estadual da GPC" aria-hidden="true" style="object-position:50% 8%">
+<img src="assets/fotos/fabrica-monstros.jpg" width="1170" height="683" alt="Equipe RPE6 com troféus no campeonato Fábrica de Monstros" aria-hidden="true">
+<img src="assets/fotos/forca-bruta.jpg" width="1170" height="736" alt="Equipe RPE6 com certificados no campeonato Força Bruta" aria-hidden="true">
+</div>
 <div class="wrap">
 <p class="eyebrow">São José dos Campos · Powerlifting</p>
 <h1>A equipe mais forte do Vale</h1>
@@ -344,7 +356,7 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 
 <div class="row" style="margin-top:24px">
 <a class="btn" href="https://wa.me/5512981521537">Falar comigo no WhatsApp</a>
-<a class="btn ghost" href="#equipe">Conheça a equipe</a>
+<a class="btn ghost" href="#equipe">Conheça os treinadores</a>
 </div>
 </div>
 </div>
@@ -548,7 +560,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var sib=el.parentNode?[].slice.call(el.parentNode.children).indexOf(el):0;el.style.setProperty('--d',Math.min(sib,5)*.08+'s');if(!el.classList.contains('hm'))el.classList.add('rv');io.observe(el);});
 }else{[].slice.call(d.querySelectorAll('.hm')).forEach(function(h){h.classList.add('in');});}
 if(!rm&&'IntersectionObserver' in window){
-var pxs=[].slice.call(d.querySelectorAll('.band.r img,.hero img,.ahero img')),tick=false;
+var pxs=[].slice.call(d.querySelectorAll('.band.r img,.hero>.kbw>img,.ahero img')),tick=false;
 function par(){tick=false;var h=innerHeight;pxs.forEach(function(im){var p=im.parentNode.parentNode,r=p.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var y=p.classList.contains('band')?(r.top+r.height/2-h/2)*-.07:r.top*-.16;im.style.transform='translateY('+y.toFixed(1)+'px)';});}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});addEventListener('resize',par);par();
 }
@@ -576,6 +588,11 @@ if(g('insta'))l.push('Instagram: '+g('insta'));if(g('origem'))l.push('Conheci a 
 l.push('Tempo de treino: '+g('tempo'));if(g('melhorar'))l.push('Quero melhorar: '+g('melhorar'));l.push('O que almejo com a equipe: '+g('objetivo'));
 if(g('treinador'))l.push('Treinador de preferência: '+g('treinador'));if(g('comp'))l.push('Competição: '+g('comp'));if(g('numeros'))l.push('Números atuais: '+g('numeros'));if(g('antes'))l.push('Experiência com treinador: '+g('antes'));
 window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
+</script>
+<script>
+(function(){var hs=document.getElementById('hs');if(!hs)return;var im=[].slice.call(hs.children),i=0;
+if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');i=(i+1)%im.length;im[i].classList.add('on');im[i].removeAttribute('aria-hidden');},5500);})();
 </script>
 </body>
 </html>
