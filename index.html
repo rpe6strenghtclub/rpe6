@@ -133,6 +133,7 @@ h2,h3,.faq summary,.plans .price{text-shadow:none}
 .ahero .cap{position:relative;z-index:2;padding:0 32px 36px}
 .ahero .aname{font-size:clamp(56px,11vw,150px);line-height:.92;text-shadow:0 6px 30px rgba(0,0,0,.85);margin:6px 0 10px}
 .ahero .arole{font-size:clamp(18px,2.4vw,28px);color:#E4E4E4;margin:0;letter-spacing:.04em}
+.shots{grid-template-columns:1fr!important}.shot{display:block;width:100%;height:auto;margin-top:18px;border:1px solid var(--line)}.shotrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.shotrow .shot{margin-top:16px}.gshot{max-width:520px}@media (max-width:760px){.shotrow{grid-template-columns:1fr}}
 .vidblock{margin-top:28px;display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 24px;background:#000;border:1px solid var(--line)}
 .vidblock .vtxt{max-width:420px}
 .vidblock .vtxt h2{margin:6px 0 14px}
@@ -379,14 +380,23 @@ button.btn{cursor:pointer;line-height:1.55}
 <section class="panel wrap block" id="como-funciona">
 <h2>Como funciona</h2>
 <p class="muted" style="max-width:760px">Aqui o acompanhamento é feito de forma online. Atendemos iniciantes, atletas, competidores novos e alunos de hipertrofia, sempre com planejamento individual e um treinador responsável por você.</p>
+<div class="vidblock">
+<div class="vtxt"><p class="eyebrow">Na prática</p><h2>Como funciona a consultoria</h2><p class="muted" style="margin:0">Assista ao vídeo e entenda como é o acompanhamento na RPE6, do primeiro contato ao dia a dia de treino.</p></div>
+<video controls playsinline preload="metadata" poster="assets/como-funciona.jpg" aria-label="Vídeo explicando como funciona a consultoria da RPE6 Strength Club"><source src="assets/como-funciona.mp4" type="video/mp4"></video>
+</div>
 <div class="cards" style="margin-top:32px">
 <div class="card"><h3>Online</h3><p class="muted" style="margin:10px 0 0">Você treina onde estiver, em qualquer lugar do país, com planilha individual, envio de vídeos e conversa direta com o treinador pelo WhatsApp.</p></div>
 </div>
 <div class="fedblock">
 <h3>No dia a dia</h3>
-<div class="cards" style="margin-top:20px">
-<div class="card"><h3>Planilha no Google Sheets</h3><p class="muted" style="margin:10px 0 0">O seu treino fica em uma planilha extremamente bem elaborada, com diversos recursos automatizados, para facilitar o registro de cargas, séries e RPE e deixar a sua rotina de treino mais simples.</p></div>
-<div class="card"><h3>Grupo individual</h3><p class="muted" style="margin:10px 0 0">Criamos um grupo exclusivo no WhatsApp para você, onde mais de um treinador pode acompanhar e ajudar. Corrigimos a sua execução em todo o treino, e não apenas nos levantamentos principais.</p></div>
+<div class="cards shots" style="margin-top:20px">
+<div class="card"><h3>Planilha no Google Sheets</h3><p class="muted" style="margin:10px 0 0">O seu treino fica em uma planilha extremamente bem elaborada, com diversos recursos automatizados, para facilitar o registro de cargas, séries e RPE e deixar a sua rotina de treino mais simples.</p>
+<img class="shot" src="assets/planilha-semana.jpg" width="1600" height="401" alt="Exemplo da semana de treino na planilha: exercícios, séries, repetições, carga, RPE e calculadora de porcentagens" loading="lazy">
+<div class="shotrow"><img class="shot" src="assets/planilha-marcas.jpg" width="1400" height="601" alt="Exemplo da aba de evolução das marcas, com gráficos de agachamento, supino, terra e total" loading="lazy"><img class="shot" src="assets/planilha-comparativos.jpg" width="1300" height="736" alt="Exemplo da aba de dados comparativos, que mostra onde o atleta está em relação a outros atletas da categoria" loading="lazy"></div></div>
+<div class="card"><h3>Grupo individual</h3><p class="muted" style="margin:10px 0 0">Criamos um grupo exclusivo no WhatsApp para você, onde mais de um treinador pode acompanhar e ajudar. Corrigimos a sua execução em todo o treino, e não apenas nos levantamentos principais.</p>
+<p class="muted" style="margin:14px 0 0">Um ou mais treinadores da equipe acompanham você toda semana, tiram todas as suas dúvidas e recebem o seu feedback.</p>
+<img class="shot gshot" src="assets/grupo-whatsapp.jpg" width="1000" height="683" alt="Exemplo de conversa no grupo individual, com os treinadores corrigindo a execução e orientando o aluno" loading="lazy">
+<div class="shotrow"><img class="shot" src="assets/mentoria-carga.jpg" width="1319" height="955" alt="Exemplo de conversa de mentoria, com o treinador comentando os vídeos do aluno e ajustando a carga" loading="lazy"><img class="shot" src="assets/mentoria-execucao.jpg" width="1340" height="1098" alt="Exemplo de conversa em que o treinador explica a posição do movimento e o aluno envia um vídeo da execução" loading="lazy"></div></div>
 </div>
 </div>
 <div class="fedblock">
