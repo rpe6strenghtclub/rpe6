@@ -133,6 +133,11 @@ h2,h3,.faq summary,.plans .price{text-shadow:none}
 .ahero .cap{position:relative;z-index:2;padding:0 32px 36px}
 .ahero .aname{font-size:clamp(56px,11vw,150px);line-height:.92;text-shadow:0 6px 30px rgba(0,0,0,.85);margin:6px 0 10px}
 .ahero .arole{font-size:clamp(18px,2.4vw,28px);color:#E4E4E4;margin:0;letter-spacing:.04em}
+.vidblock{margin-top:28px;display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 24px;background:#000;border:1px solid var(--line)}
+.vidblock .vtxt{max-width:420px}
+.vidblock .vtxt h2{margin:6px 0 14px}
+.vidblock video{display:block;width:min(100%,340px);aspect-ratio:9/16;background:#000;border:1px solid var(--line)}
+@media (max-width:760px){.vidblock{padding:28px 20px;gap:24px}}
 .band{position:relative;overflow:hidden;margin-top:28px;display:flex;min-height:560px;background:#000}
 .band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band:before{content:"";position:absolute;inset:0;z-index:1}
@@ -332,6 +337,10 @@ button.btn{cursor:pointer;line-height:1.55}
 <div class="ahero">
 <img src="assets/sobre-microfone.jpg" width="1400" height="933" alt="Gabriel Duques falando ao microfone no Campeonato Força e Inclusão de Supino, em Jambeiro">
 <div class="cap"><p class="eyebrow">Sobre mim</p><h1 class="aname">Gabriel Duques</h1><p class="arole">Fundador da equipe e treinador principal</p></div>
+</div>
+<div class="vidblock">
+<div class="vtxt"><p class="eyebrow">Nossa missão</p><h2>Mais do que uma equipe, um sonho</h2><p class="muted" style="margin:0">Levar o esporte de força, e a sensação que ele propõe, para o maior número de pessoas possível.</p></div>
+<video controls playsinline preload="metadata" poster="assets/apresentacao-gabriel.jpg" aria-label="Vídeo de apresentação da RPE6 Strength Club com Gabriel Duques"><source src="assets/apresentacao-gabriel.mp4" type="video/mp4"></video>
 </div>
 <div class="band l">
 <img src="assets/sobre-squat.jpg" width="1600" height="1066" alt="Gabriel Duques agachando em competição da IPF" loading="lazy" style="object-position:right 30%">
