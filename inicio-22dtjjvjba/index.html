@@ -323,7 +323,7 @@ var SEC=[
  {n:"nasc",l:"Data de nascimento",t:"date",r:1},
  {n:"sexo",l:"Sexo",t:"radio",o:["Masculino","Feminino"],r:1}]],
 ["Objetivo",[
- {n:"objetivo",l:"Qual seu objetivo principal?",t:"radio",o:["Powerlifting competitivo","Powerlifting recreacional","Treinar pesado","Hipertrofia ligada à força","Hipertrofia padrão"],r:1}]],
+ {n:"objetivo",l:"Qual seu objetivo principal?",t:"radio",o:["Powerlifting competitivo (objetivo de competir)","Powerlifting recreacional (treinar os 3 movimentos pesados, sem necessariamente competir)","Hipertrofia ligada à força (treinar pesado, sem necessariamente usar os 3 movimentos do powerlifting)","Hipertrofia padrão"],r:1}]],
 ["Suas máximas",[
  {h:"Informe a carga e as repetições do seu melhor levantamento em cada movimento. Se não tiver máxima de 1 repetição, informe o maior peso que já levantou e quantas repetições fez."},
  {n:"sq",l:"Agachamento",t:"lift",r:1},{n:"bp",l:"Supino",t:"lift",r:1},{n:"dl",l:"Terra",t:"lift",r:1}]],
@@ -345,7 +345,7 @@ var SEC=[
  {n:"comp_data",l:"Data da competição-alvo (opcional)",t:"date",if:"comp_pret=Sim"},
  {n:"cat",l:"Categoria de peso (opcional)",t:"text",if:"comp_pret=Sim",hint:"cat"}]],
 ["Rotina de treino",[
- {n:"equip",l:"Como é o equipamento da academia onde treina? (rack, barras, anilhas, bancos etc.)",t:"text"},
+ {n:"equip",l:"Qual é a situação dos equipamentos da academia onde treina? São bons? Há equipamentos disponíveis? (rack, barras, anilhas, bancos etc.)",t:"text"},
  {n:"dias",l:"Quantos dias por semana pretende treinar?",t:"select",o:["1x","2x","3x","4x","5x","6x","7x"],r:1},
  {n:"tempo",l:"Quanto tempo, no total, consegue ficar na academia por dia de treino?",t:"select",o:["Até 1h","De 1h a 1h30","De 1h30 a 2h","Mais de 2h"]},
  {n:"aer",l:"Vai fazer musculação e aeróbio, ou só musculação?",t:"select",o:["Só musculação","Musculação e aeróbio"]},
