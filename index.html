@@ -560,7 +560,7 @@ button.btn{cursor:pointer;line-height:1.55}
 <h2>Vamos conversar</h2>
 <form class="lead-form" id="lead" novalidate>
 <h3>Quero treinar com a equipe</h3>
-<p class="muted">Responda o básico abaixo. As respostas vão direto na sua mensagem de WhatsApp para o Gabriel, e nada é guardado neste site.</p>
+<p class="muted">Responda o básico abaixo. As respostas vão na sua mensagem de WhatsApp para o Gabriel e ficam registradas com a equipe, só para o seu atendimento.</p>
 <label>Seu nome<input name="nome" autocomplete="name" required></label>
 <label>Seu Instagram <span class="opt">(opcional)</span><input name="insta" placeholder="@seuperfil"></label>
 <label>Como você conheceu a equipe?<select name="origem"><option value="">Escolha uma opção</option><option>Instagram</option><option>Indicação de alguém</option><option>Em um campeonato</option><option>Pesquisa no Google</option><option>Outro</option></select></label>
@@ -682,7 +682,7 @@ if(h.charAt(0)==='#')return 'aba_'+h.slice(1).replace(/[^a-z0-9_-]/gi,'');
 if(/^https?:/i.test(h)){try{var u=new URL(h);if(u.hostname!==location.hostname)return 'link_'+u.hostname.replace(/^www\./,'').replace(/[^a-z0-9]/gi,'_');}catch(x){}}
 return '';}
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button[data-ev]');if(!a)return;var n=nome(a);if(n)send(n);},true);
-var f=d.getElementById('lead');if(f)f.addEventListener('submit',function(){var er=d.getElementById('lead-err');if(er&&er.hidden)send('formulario_treinar_enviado');});
+var f=d.getElementById('lead');if(f)f.addEventListener('submit',function(){var er=d.getElementById('lead-err');if(er&&er.hidden){send('formulario_treinar_enviado');try{var g=function(n){return f.elements[n]?f.elements[n].value.trim():'';};var L={tipo:'lead'};['nome','insta','origem','tempo','melhorar','objetivo','treinador','comp','numeros','antes'].forEach(function(k){L[k]=g(k);});fetch(U,{method:'POST',mode:'no-cors',body:JSON.stringify(L),keepalive:true});}catch(x){}}});
 })();
 </script>
 </body>
