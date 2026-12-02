@@ -667,5 +667,23 @@ setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im
 (function(){[].slice.call(document.querySelectorAll('[data-more]')).forEach(function(b){var p=document.getElementById(b.getAttribute('data-more'));if(!p)return;b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Mostrar menos':'Saiba mais';});});})();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-treinador]");if(!a)return;var s=document.querySelector("#lead [name=treinador]");if(s)s.value=a.getAttribute("data-treinador")});</script>
+<script>
+(function(){var U='https://script.google.com/macros/s/AKfycbyoEqXfxxKDIMIzI6yCOMnGrggiaRMuQS77-u9Sel1uuGIV0V3ruVbR2Kt6ubZMGy0F/exec',w=window,d=document;
+function pg(){return (location.hash||'#inicio').slice(1).replace(/[^a-z0-9_-]/gi,'').slice(0,30)||'inicio';}
+function send(ev){try{var r='direto';try{if(d.referrer){r=new URL(d.referrer).hostname.replace(/^www\./,'');if(r==='rpe6.com.br')r='interno';}}catch(x){}
+var p={tipo:'clique',ev:ev,pg:pg(),disp:(w.matchMedia&&matchMedia('(max-width:760px)').matches)?'mobile':'desktop',ref:r};
+var b=JSON.stringify(p);if(navigator.sendBeacon){navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}));}else{fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true});}}catch(x){}}
+try{if(!sessionStorage.getItem('rpe6v')){sessionStorage.setItem('rpe6v','1');send('visita');}}catch(x){}
+function nome(a){var e=a.getAttribute('data-ev');if(e)return e;var h=a.getAttribute('href')||'';
+if(/wa\.me|whatsapp/i.test(h))return 'whatsapp';
+if(/instagram\.com/i.test(h))return 'instagram';
+if(/forms\.gle|docs\.google\.com\/forms/i.test(h))return 'formulario_google';
+if(h.charAt(0)==='#')return 'aba_'+h.slice(1).replace(/[^a-z0-9_-]/gi,'');
+if(/^https?:/i.test(h)){try{var u=new URL(h);if(u.hostname!==location.hostname)return 'link_'+u.hostname.replace(/^www\./,'').replace(/[^a-z0-9]/gi,'_');}catch(x){}}
+return '';}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button[data-ev]');if(!a)return;var n=nome(a);if(n)send(n);},true);
+var f=d.getElementById('lead');if(f)f.addEventListener('submit',function(){var er=d.getElementById('lead-err');if(er&&er.hidden)send('formulario_treinar_enviado');});
+})();
+</script>
 </body>
 </html>
