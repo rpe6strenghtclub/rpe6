@@ -44,6 +44,6 @@ p{color:var(--muted);max-width:520px;margin:0 auto 30px}
 <a href="/#como-funciona">Como funciona</a><a href="/#equipe">Treinadores</a><a href="/#eventos">Eventos</a><a href="/#contato">Contato</a>
 </nav>
 </main>
-<script>(function(){try{var p=location.pathname.toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,24);var b=JSON.stringify({tipo:'clique',ev:'pagina_404',pg:p||'raiz',disp:(matchMedia('(max-width:760px)').matches?'mobile':'desktop'),ref:'direto'});navigator.sendBeacon&&navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyoEqXfxxKDIMIzI6yCOMnGrggiaRMuQS77-u9Sel1uuGIV0V3ruVbR2Kt6ubZMGy0F/exec',new Blob([b],{type:'text/plain'}));}catch(x){}})();</script>
+<script>(function(){try{var p=location.pathname.toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,24);var b=JSON.stringify({tipo:'clique',ev:'pagina_404',pg:p||'raiz',disp:(matchMedia('(max-width:760px)').matches?'mobile':'desktop'),ref:'direto'});fetch('https://script.google.com/macros/s/AKfycbyoEqXfxxKDIMIzI6yCOMnGrggiaRMuQS77-u9Sel1uuGIV0V3ruVbR2Kt6ubZMGy0F/exec',{method:'POST',mode:'no-cors',body:b,keepalive:true});}catch(x){}})();</script>
 </body>
 </html>

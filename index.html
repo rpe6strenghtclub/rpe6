@@ -672,7 +672,7 @@ setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im
 function pg(){return (location.hash||'#inicio').slice(1).replace(/[^a-z0-9_-]/gi,'').slice(0,30)||'inicio';}
 function send(ev){try{var r='direto';try{if(d.referrer){r=new URL(d.referrer).hostname.replace(/^www\./,'');if(r==='rpe6.com.br')r='interno';}}catch(x){}
 var p={tipo:'clique',ev:ev,pg:pg(),disp:(w.matchMedia&&matchMedia('(max-width:760px)').matches)?'mobile':'desktop',ref:r};
-var b=JSON.stringify(p);if(navigator.sendBeacon){navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}));}else{fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true});}}catch(x){}}
+var b=JSON.stringify(p);fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true});}catch(x){}}
 try{if(!sessionStorage.getItem('rpe6v')){sessionStorage.setItem('rpe6v','1');send('visita');}}catch(x){}
 function nome(a){var e=a.getAttribute('data-ev');if(e)return e;var h=a.getAttribute('href')||'';
 if(/wa\.me|whatsapp/i.test(h))return 'whatsapp';
