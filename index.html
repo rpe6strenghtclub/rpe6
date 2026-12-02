@@ -251,7 +251,15 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .hs img.on{opacity:1}
 .hs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,#000 4%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0));pointer-events:none}
-@media (max-width:760px){.hs:after{height:40%}}
+@media (max-width:760px){.hs:after{height:40%}}@media (max-width:760px){header{position:static}header.hide{transform:none}}
+.hs.mos{aspect-ratio:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#000}
+.hs.mos>img{position:static;opacity:1;width:100%;height:100%;aspect-ratio:1;object-fit:cover;filter:brightness(.62) saturate(.95);transform:none!important;transition:filter .4s}
+.hs.mos>img.on{transform:none}
+.hs.mos:hover>img{filter:brightness(.72)}
+.hs.mos .mlogo{position:absolute;left:50%;top:50%;width:min(24vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:transparent;box-shadow:0 12px 70px rgba(0,0,0,.55),0 0 90px 10px rgba(0,0,0,.35);z-index:2}
+.hs.mos .mlogo img{position:absolute;left:0;top:-6%;width:100%;height:auto;opacity:1;transform:none}
+@media (max-width:760px){.hs.mos{grid-template-columns:repeat(3,1fr)}.hs.mos>img:nth-of-type(10){display:none}.hs.mos .mlogo{width:38vw}}
+
 @media (prefers-reduced-motion:no-preference){.hs img{transform:scale(1);transition:opacity 1.4s ease,transform 0s linear 1.4s}.hs img.on{transform:scale(1.07);transition:opacity 1.4s ease,transform 7s linear}}
 .tpanel{background:var(--panel);padding:32px;margin-top:-22px;border-top:3px solid var(--red)}
 .tpanel[hidden]{display:none}
@@ -295,9 +303,7 @@ button.btn{cursor:pointer;line-height:1.55}
 
 <section class="panel" id="inicio">
 <div class="hero">
-<div class="hs" id="hs">
-<img class="on" src="assets/team-hero.jpg" width="1920" height="998" alt="Equipe RPE6 reunida em campeonato, com medalhas e troféus">
-</div>
+<div class="hs mos" id="hs"><img src="assets/colagem/ipf-paulista-1.jpg" width="640" height="640" alt="Equipe no pódio do Campeonato Paulista" loading="eager"><img src="assets/colagem/copa-supino-terra.jpg" width="640" height="640" alt="Equipe com troféus na Copa de Supino e Terra" loading="eager"><img src="assets/colagem/fenix.jpg" width="640" height="640" alt="Equipe com troféus no Campeonato Fênix" loading="eager"><img src="assets/colagem/gpc-estadual.jpg" width="640" height="640" alt="Atletas da RPE6 com medalhas no GPC Estadual" loading="eager"><img src="assets/colagem/cross-festival.jpg" width="640" height="640" alt="Equipe no Cross Festival" loading="lazy"><img src="assets/colagem/fabrica-monstros.jpg" width="640" height="640" alt="Equipe com troféus na Fábrica de Monstros" loading="lazy"><img src="assets/colagem/campeonato-terra.jpg" width="640" height="640" alt="Atletas com medalhas no Campeonato de Terra da RPE6" loading="lazy"><img src="assets/colagem/forca-bruta.jpg" width="640" height="640" alt="Equipe com certificados na Força Bruta" loading="lazy"><img src="assets/colagem/destaques-esportivos.jpg" width="640" height="640" alt="Equipe no palco do Troféu Destaques Esportivos" loading="lazy"><img src="assets/colagem/ipf-paulista-4.jpg" width="640" height="640" alt="Equipe no ginásio do Campeonato Paulista" loading="lazy"><div class="mlogo"><img src="assets/logo.jpg" width="480" height="533" alt="RPE6 Strength Club"></div></div>
 <div class="wrap">
 <p class="eyebrow">São José dos Campos · Powerlifting</p>
 <h1>A equipe mais forte do Vale</h1>
@@ -653,7 +659,7 @@ if(g('treinador'))l.push('Treinador de preferência: '+g('treinador'));if(g('com
 window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
 </script>
 <script>
-(function(){var hs=document.getElementById('hs');if(!hs)return;var im=[].slice.call(hs.children),i=0;
+(function(){var hs=document.getElementById('hs');if(!hs||hs.classList.contains('mos'))return;var im=[].slice.call(hs.children),i=0;
 if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
 setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');i=(i+1)%im.length;im[i].classList.add('on');im[i].removeAttribute('aria-hidden');},5500);})();
 </script>
