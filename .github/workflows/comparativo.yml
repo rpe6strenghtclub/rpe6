@@ -1,0 +1,24 @@
+name: Atualizar comparativo (Open Powerlifting)
+on:
+  schedule:
+    - cron: '17 6 2 * *'   # dia 2 de cada mes
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar dados do Open Powerlifting
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/sstangl/openpowerlifting.git /tmp/opl
+          cd /tmp/opl && git sparse-checkout set meet-data crates/opltypes/src
+      - name: Gerar arquivos
+        run: python3 scripts/gerar_comparativo.py /tmp/opl data/comparativo
+      - name: Commit
+        run: |
+          git config user.name "rpe6-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/comparativo
+          git diff --cached --quiet || (git commit -m "Atualiza comparativo Open Powerlifting" && git push)

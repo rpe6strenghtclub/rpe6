@@ -293,6 +293,7 @@ button.btn{cursor:pointer;line-height:1.55}
 <a data-nav href="#como-funciona">Como funciona</a>
 <a data-nav href="#equipe">Treinadores</a>
 <a data-nav href="#federacoes">Eventos</a>
+<a data-nav href="#compare-se">Compare-se</a>
 <a data-nav href="#eventos">Parcerias</a>
 <a data-nav href="#academy">Academy</a>
 <a data-nav href="#aluno">Já sou aluno</a>
@@ -448,6 +449,12 @@ button.btn{cursor:pointer;line-height:1.55}
 <div class="fedblock"><h3>Jogos Abertos do Interior</h3><p class="muted" style="max-width:680px">Nos Jogos Abertos do Interior, Gabriel Duques atuou como coordenador técnico do supino e representou São José dos Campos na modalidade. A delegação reuniu atletas da RPE6 e de outras equipes da cidade e conquistou o ouro em 2026.</p><div class="gal" style="column-count:1;max-width:420px"><figure><img src="assets/fotos/jogos-abertos.jpg" width="850" height="1200" alt="Gabriel Duques com o troféu de campeão e a medalha dos Jogos Abertos do Interior, pelo supino de São José dos Campos" loading="lazy"><figcaption>Jogos Abertos do Interior, supino · ouro · 2026</figcaption></figure></div></div>
 <div class="fedblock"><h3>Campeonatos amadores</h3><div class="gal"><figure><img src="assets/fotos/fenix-2024.jpg" width="934" height="1400" alt="Gabriel Duques no terra no Campeonato Fênix" loading="lazy"><figcaption>Campeonato Fênix · 2024</figcaption></figure><figure><img src="assets/fotos/supino-winner.jpg" width="1085" height="1400" alt="Atletas da RPE6 com troféus no Campeonato de Supino da Academia Winner" loading="lazy"><figcaption>Campeonato de Supino, Academia Winner · nov/2024</figcaption></figure><figure><img src="assets/fotos/treme-terra.jpg" width="1170" height="1087" alt="Atletas da RPE6 com medalhas no Treme Terra" loading="lazy"><figcaption>Treme Terra, Campos do Jordão · mai/2025</figcaption></figure><figure><img src="assets/fotos/forca-bruta-cacapava.jpg" width="1170" height="1251" alt="Atletas da RPE6 com medalhas de bronze no Força Bruta" loading="lazy"><figcaption>Força Bruta, Caçapava · jun/2025</figcaption></figure><figure><img src="assets/fotos/supino-jambeiro.jpg" width="1170" height="1283" alt="Atletas da RPE6 com a bandeira da equipe em Jambeiro" loading="lazy"><figcaption>Supino de Jambeiro · ago/2025</figcaption></figure><figure><img src="assets/fotos/campeonato-terra.jpg" width="1170" height="620" alt="Atletas da RPE6 com medalhas ao lado de uma barra carregada" loading="lazy"><figcaption>Campeonato de Terra da RPE6 · out/2025</figcaption></figure><figure><img src="assets/fotos/fenix.jpg" width="1170" height="891" alt="Equipe RPE6 com troféus no Campeonato Fênix" loading="lazy"><figcaption>Campeonato Fênix · dez/2025</figcaption></figure><figure><img src="assets/fotos/forca-bruta.jpg" width="1170" height="736" alt="Equipe RPE6 com certificados no campeonato Força Bruta" loading="lazy"><figcaption>Força Bruta · jan/2026</figcaption></figure><figure><img src="assets/fotos/mestre-boy.jpg" width="1170" height="1289" alt="Equipe RPE6 no Campeonato Mestre Boy" loading="lazy"><figcaption>Campeonato Mestre Boy · mai/2026</figcaption></figure><figure><img src="assets/fotos/fabrica-monstros.jpg" width="1170" height="683" alt="Equipe RPE6 com troféus no campeonato Fábrica de Monstros" loading="lazy"><figcaption>Fábrica de Monstros · mai/2026</figcaption></figure><figure><img src="assets/fotos/cross-festival.jpg" width="1170" height="890" alt="Equipe RPE6 na participação no Cross Festival" loading="lazy"><figcaption>Cross Festival · jul/2026</figcaption></figure><figure><img src="assets/fotos/copa-supino-terra.jpg" width="1400" height="933" alt="Equipe RPE6 com muitos troféus na Copa de Supino e Terra" loading="lazy"><figcaption>Copa de Supino e Terra de São José dos Campos · ago/2026</figcaption></figure><figure><img src="assets/fotos/forca-inclusao.jpg" width="1400" height="788" alt="Equipe RPE6 com medalhas no Campeonato Força e Inclusão" loading="lazy"><figcaption>Campeonato Força e Inclusão · nov/2026</figcaption></figure></div></div>
 <div class="fedblock"><h3>Reconhecimentos</h3><div class="gal"><figure><img src="assets/fotos/destaques-esportivos.jpg" width="1170" height="850" alt="Equipe RPE6 no palco do Troféu Destaques Esportivos" loading="lazy"><figcaption>Troféu Destaques Esportivos · dez/2025</figcaption></figure></div></div>
+</section>
+
+<section class="panel wrap block" id="compare-se" hidden>
+<h2>Compare-se</h2>
+<p class="muted" style="max-width:780px">Descubra onde o seu total está na sua categoria e qual dos três movimentos merece mais atenção. Escolha a federação, a categoria e informe suas marcas. A comparação usa os resultados públicos do Open Powerlifting, atualizados todo mês.</p>
+<iframe id="cs-frame" title="Compare-se: compare o seu total com a sua categoria" data-src="compare-se.html" style="display:block;width:100%;border:0;min-height:640px;margin-top:28px"></iframe>
 </section>
 
 <section class="panel wrap block" id="eventos">
@@ -685,6 +692,13 @@ if(/^https?:/i.test(h)){try{var u=new URL(h);if(u.hostname!==location.hostname)r
 return '';}
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button[data-ev]');if(!a)return;var n=nome(a);if(n)send(n);},true);
 var f=d.getElementById('lead');if(f)f.addEventListener('submit',function(){var er=d.getElementById('lead-err');if(er&&er.hidden){send('formulario_treinar_enviado');try{var g=function(n){return f.elements[n]?f.elements[n].value.trim():'';};var L={tipo:'lead'};['nome','insta','origem','tempo','melhorar','objetivo','treinador','comp','numeros','antes'].forEach(function(k){L[k]=g(k);});fetch(U,{method:'POST',mode:'no-cors',body:JSON.stringify(L),keepalive:true});}catch(x){}}});
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('cs-frame');if(!f)return;
+function go(){if(location.hash==='#compare-se'&&!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'));}
+addEventListener('hashchange',go);go();
+addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==f.contentWindow)return;var h=e.data&&e.data.csH;if(h>0)f.style.height=Math.ceil(h)+'px';});
 })();
 </script>
 </body>
