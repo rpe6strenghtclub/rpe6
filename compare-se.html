@@ -30,7 +30,7 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
  <label>Federação</label><div class="seg" id="fed"></div>
  <div class="grid" style="margin-top:12px">
   <div><label>Sexo</label><div class="seg" id="sx"></div></div>
-  <div><label>Categoria de peso (kg)</label><select id="cat"></select></div>
+  <div><label>Categoria de peso</label><select id="cat"></select></div>
  </div>
  <div class="g3" style="margin-top:12px">
   <div><label>Agachamento (kg)</label><input id="a" type="number" inputmode="decimal" step="0.5" placeholder="ex.: 220"></div>
@@ -49,19 +49,29 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
 const D={};let META={fonte:'',gerado:'2000-01-01',criterio:''};
 const NOMES={ipf:'IPF',gpc:'GPC',wrpf:'WRPF'};
 let st={fed:'ipf',sx:'M'};const $=id=>document.getElementById(id);
-function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;$('cat').value='';cb();};el.appendChild(b);});}
+function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{const antes=catAtual();st[key]=v;if(key==='sx')mapa(antes);cb();};el.appendChild(b);});}
 const fmt=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const sg=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
 const ord=c=>c.map(x=>[x,parseFloat(x.replace('+',''))+(x.includes('+')?1000:0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 async function carrega(f){if(!D[f]){const r=await fetch('data/comparativo/'+f+'.json');D[f]=await r.json();}META=D[f].meta;$('rod').textContent='Fonte: '+META.fonte+'. Atualizado em '+META.gerado.split('-').reverse().join('/')+'. '+META.criterio+' O filtro de ano vale só para Brasil e estado.';}
+const CL={ipf:{M:['59','66','74','83','93','105','120','120+'],F:['47','52','57','63','69','76','84','84+']},
+ gpc:{M:['52','56','60','67.5','75','82.5','90','100','110','125','140','140+'],F:['44','48','52','56','60','67.5','75','82.5','90','90+','100','110','110+']}};
+const GRP=f=>f==='ipf'?'ipf':'gpc';
+st.cats={ipf:'83',gpc:'82.5'};
+const pesoN=c=>parseFloat(c.replace('+',''))+(c.includes('+')?1000:0);
+function catAtual(){return st.cats[GRP(st.fed)]}
+function proximo(lista,c){const n=pesoN(c);return lista.reduce((a,b)=>Math.abs(pesoN(b)-n)<Math.abs(pesoN(a)-n)?b:a)}
+function mapa(antes){const n=pesoN(antes||'83');['ipf','gpc'].forEach(g=>{st.cats[g]=proximo(CL[g][st.sx],String(n>=1000?'120+':n))})}
+const catTxt=c=>c.includes('+')?'acima de '+c.replace('+','')+' kg':'até '+c.replace('.',',')+' kg';
+const lab=c=>c.replace('.',',')+(c.includes('+')?' kg':' kg');
 async function tela(){
  try{await carrega(st.fed);}catch(e){$('out').innerHTML='<div class="panel muted">Não foi possível carregar os dados agora. Tente novamente em instantes.</div>';return}
  seg('fed',Object.keys(NOMES).map(k=>[k,NOMES[k]]),'fed',tela);
  seg('sx',[['M','Masculino'],['F','Feminino']],'sx',tela);
- const cats=D[st.fed].cats;
- const l=ord(Object.keys(cats).filter(k=>k.startsWith(st.sx+'|')).map(k=>k.split('|')[1]));
- const at=$('cat').value;$('cat').innerHTML=l.map(c=>`<option>${c}</option>`).join('');
- $('cat').value=l.includes(at)?at:(l.includes('83')?'83':l.includes('82.5')?'82.5':l[Math.floor(l.length/2)]);
+ ['ipf','gpc'].forEach(g=>{if(!CL[g][st.sx].includes(st.cats[g]))st.cats[g]=proximo(CL[g][st.sx],st.cats[g])});
+ const og=(g,t)=>`<optgroup label="${t}">`+CL[g][st.sx].map(c=>`<option value="${g}|${c}">${lab(c)}</option>`).join('')+'</optgroup>';
+ $('cat').innerHTML=og('ipf','Categorias IPF')+og('gpc','Categorias GPC e WRPF');
+ $('cat').value=GRP(st.fed)+'|'+catAtual();
  $('ufbox').style.display=st.fed==='ipf'?'block':'none';calc();
 }
 // posicao exata em lista local (totais em ordem decrescente)
@@ -100,14 +110,14 @@ function t10(titulo,arr,T,estado,posTxt){
  if(T>0)r+=`<div class="you"><span><b>Você</b> · ${posTxt}</span><b>${fmt(T)} kg</b></div><small>Coluna da direita: diferença para o seu total (verde = abaixo de você).</small>`;
  return r+'</div>'}
 function calc(){
- const cat=$('cat').value,c=D[st.fed].cats[st.sx+'|'+cat],out=$('out');
+ const cat=catAtual(),c=D[st.fed].cats[st.sx+'|'+cat],out=$('out');
  if(!c){out.innerHTML='<div class="panel muted">Sem dados para esta combinação.</div>';return}
  const A=parseFloat($('a').value)||0,B=parseFloat($('b').value)||0,C=parseFloat($('c').value)||0,T=A+B+C;
  const desde=parseInt($('ano').value),ref=c.br||c,refN=c.br?'no Brasil':'no mundo';let h='';
  const vbr=c.br?filtra(c.br,desde):null;
  if(T>0){
   const tp=topoM(c.perc,T);
-  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} até ${cat} kg</div>
+  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} ${catTxt(cat)}</div>
   <div class="big">Entre os <span class="red">${tp}%</span> melhores do mundo</div>
   <div class="bar"><b style="width:${100-tp}%"></b><i style="left:calc(${100-tp}% - 2px)"></i></div></div>`;
  }else h+='<div class="panel muted">Digite suas marcas para ver a comparação. Abaixo, o panorama da categoria.</div>';
@@ -148,6 +158,6 @@ function altura(){try{parent.postMessage({csH:document.documentElement.scrollHei
 if(window.ResizeObserver)new ResizeObserver(altura).observe(document.body);
 const UFS=['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 $('uf').innerHTML='<option value="">Nenhum</option>'+UFS.map(u=>`<option>${u}</option>`).join('');
-['cat','uf','ano'].forEach(i=>$(i).onchange=calc);['a','b','c'].forEach(i=>$(i).oninput=calc);
+$('cat').onchange=()=>{const [g,c]=$('cat').value.split('|');st.cats[g]=c;st.fed=g==='ipf'?'ipf':(st.fed==='ipf'?'gpc':st.fed);tela();};['uf','ano'].forEach(i=>$(i).onchange=calc);['a','b','c'].forEach(i=>$(i).oninput=calc);
 tela();
 </script></body></html>
