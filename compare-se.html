@@ -23,7 +23,7 @@ h3{font-family:'Anton',sans-serif;font-weight:400;font-size:20px;letter-spacing:
 small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:600;text-align:left;color:var(--muted);font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}td{padding:10px 4px;border-bottom:1px solid var(--line)}
 .pri{background:#1a0d0c;border:1px solid var(--red);border-radius:12px;padding:12px;margin-top:12px}
 .lf{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0b0b0b}.lf.fraco{border-color:var(--red)}.you{background:#1a0d0c;border:1px solid var(--red);border-radius:10px;padding:9px 10px;margin-top:8px;display:flex;justify-content:space-between}
-.t10 .row span{flex:1}.t10 .d{min-width:74px;text-align:right;font-size:13px}
+.t10 .row>span:first-child{flex:1;min-width:0}.t10 .d{flex:none;min-width:64px;text-align:right;font-size:13px}#fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#fx button{padding:10px 6px;font-size:14px}
 @media(max-width:560px){th:nth-child(5),td:nth-child(5){display:none}}
 </style></head><body><div class="wrap">
 <div class="panel">
@@ -86,7 +86,7 @@ function escopoLocal(titulo,v,T,refPos){
   r+=row('Sua posição',`${pos}º <small>de ${n} atletas · entre os ${tp}% melhores</small>`)}
  else r+=row('Atletas na lista',n);
  r+=row('1º lugar',fmt(v[0])+' kg');
- r+=row(`Posição de referência (${refPos}º)`,n>=refPos?fmt(v[refPos-1])+' kg':'—');
+ if(n>=refPos)r+=row(`Posição de referência (${refPos}º)`,fmt(v[refPos-1])+' kg');
  r+=row('Média',fmt(med)+' kg');
  if(T>0){r+=row('Falta para igualar o 1º',T>=v[0]?'você superou':fmt(v[0]-T)+' kg');
   r+=row('Você vs média',`${sg(T-med)} kg <small>(${sg((T-med)/med*100)}%)</small>`)}
@@ -97,7 +97,7 @@ function escopoMundo(c,T){
   r+=row('Sua posição (aprox.)',`${pos.toLocaleString('pt-BR')}º <small>de ${n.toLocaleString('pt-BR')} atletas · entre os ${tp}% melhores</small>`)}
  else r+=row('Atletas na lista',n.toLocaleString('pt-BR'));
  r+=row('1º lugar',fmt(c.pos['1'])+' kg');
- r+=row('Posição de referência (1000º)',c.pos['1000']?fmt(c.pos['1000'])+' kg':'—');
+ if(c.pos['1000'])r+=row('Posição de referência (1000º)',fmt(c.pos['1000'])+' kg');
  r+=row('Média',fmt(c.media)+' kg');
  if(T>0){r+=row('Falta para igualar o 1º',T>=c.pos['1']?'você superou':fmt(c.pos['1']-T)+' kg');
   r+=row('Você vs média',`${sg(T-c.media)} kg <small>(${sg((T-c.media)/c.media*100)}%)</small>`)}
@@ -152,7 +152,7 @@ function calc(){
  if(c.br)h+=t10('TOP 10 DO BRASIL',c.br.top[desde],T,false,vbr&&T>0?`${1+vbr.filter(x=>x>T).length}º no Brasil`:'');
  if(st.fed==='ipf'&&u&&c.uf&&c.uf[u]){const e=c.uf[u];h+=t10('TOP 10 DE '+u,e.top[desde],T,true,T>0?`${1+filtra(e,desde).filter(x=>x>T).length}º em ${u}`:'')}
  h+=t10('TOP 10 DO MUNDO',c.top,T,false,T>0?`${Math.max(1,Math.round(c.n*topoM(c.perc,T)/100)).toLocaleString('pt-BR')}º (aprox.)`:'');
- h+=st.fed==='ipf'?'<div class="note">A comparação por estado existe só na IPF, a única federação organizada por estado. Para uma comparação estadual melhor, use a IPF.</div>':'<div class="note">Comparação por estado disponível apenas na IPF, a única federação organizada por estado.</div>';
+ h+=st.faixa!=='todos'?'<div class="note">Nas faixas etárias a comparação é só com o Brasil e o mundo. A comparação por estado existe apenas na IPF, em "Todas as idades".</div>':st.fed==='ipf'?'<div class="note">A comparação por estado existe só na IPF, a única federação organizada por estado. Para uma comparação estadual melhor, use a IPF.</div>':'<div class="note">Comparação por estado disponível apenas na IPF, a única federação organizada por estado.</div>';
  h+='<div class="panel" style="text-align:center"><h3>QUER MELHORAR O SEU PONTO FRACO?</h3><p class="muted" style="margin:0 0 12px">A equipe da RPE6 monta o seu treino a partir das suas marcas e da sua categoria.</p><a href="https://wa.me/5512981521537?text=Ol%C3%A1%2C%20Gabriel!%20Usei%20o%20Compare-se%20no%20site%20da%20RPE6%20e%20quero%20saber%20mais." target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;font-family:Anton,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;text-decoration:none">Falar com a equipe</a></div>';
  out.innerHTML=h;altura();
 }
