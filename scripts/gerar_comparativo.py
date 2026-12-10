@@ -93,6 +93,41 @@ for d in os.listdir(md):
                 if kf not in melhor_f[(g, fx)] or t > melhor_f[(g, fx)][kf][0]:
                     melhor_f[(g, fx)][kf] = (t, a, b, c, ano, r.get('State', '') or uf_meet, pais, nome, (meta.get('Federation') or '').upper())
 
+
+import unicodedata
+PART = {'de', 'da', 'do', 'das', 'dos', 'e', 'di', 'del'}
+def toks(n):
+    n = unicodedata.normalize('NFKD', n or '').encode('ascii', 'ignore').decode().lower()
+    return [t for t in re.split(r'[^a-z]+', n) if t and t not in PART]
+
+def dedup_br(d):
+    """Une grafias do mesmo brasileiro (ex.: 'Remi de Carvalho' e 'Remi Carvalho'): mesma categoria, mesmo primeiro e
+    ultimo nome e nome mais curto contido no mais longo. Fica o melhor total, com o nome mais completo. So brasileiros."""
+    grupos = defaultdict(list)
+    for k, x in d.items():
+        if x[6] == 'Brazil': grupos[(k[0], k[1])].append(k)
+    n = 0
+    for keys in grupos.values():
+        keys.sort(key=lambda k: (-len(toks(d[k][7])), -len(d[k][7])))
+        mantidos = []
+        for k in keys:
+            tk = toks(d[k][7]); hit = None
+            if len(tk) >= 2:
+                for kk in mantidos:
+                    tt = toks(d[kk][7])
+                    if ((tt[0] == tk[0] and tt[-1] == tk[-1] and set(tk) <= set(tt)) or set(tt) == set(tk)) and (len(tt) > len(tk) or ('#' not in k[2] and '#' not in kk[2] and k[2] != kk[2])):
+                        hit = kk; break
+            if hit:
+                if d[k][0] > d[hit][0]:
+                    x = d[k]; d[hit] = x[:7] + (d[hit][7],) + x[8:]
+                del d[k]; n += 1
+            else:
+                mantidos.append(k)
+    return n
+
+for g_ in melhor: print('nomes unidos', g_, dedup_br(melhor[g_]))
+for k_ in melhor_f: dedup_br(melhor_f[k_])
+
 def percs(v, passo=1):  # v em ordem decrescente
     return [round(v[min(len(v) - 1, int(len(v) * q / 100))], 1) for q in range(0, 100, passo)]
 
