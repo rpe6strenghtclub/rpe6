@@ -32,7 +32,7 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
   <div><label>Sexo</label><div class="seg" id="sx"></div></div>
   <div><label>Categoria de peso</label><select id="cat"></select></div>
  </div>
- <div id="fxbox" style="margin-top:12px"><label>Faixa etária (só IPF, idade no ano da prova)</label><div class="seg" id="fx"></div></div>
+ <div id="fxbox" style="margin-top:12px"><label>Faixa etária (idade no ano da prova)</label><div class="seg" id="fx"></div></div>
  <div class="g3" style="margin-top:12px">
   <div><label>Agachamento (kg)</label><input id="a" type="number" inputmode="decimal" step="0.5" placeholder="ex.: 220"></div>
   <div><label>Supino (kg)</label><input id="b" type="number" inputmode="decimal" step="0.5" placeholder="ex.: 150"></div>
@@ -49,7 +49,7 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
 <script>
 const D={};let META={fonte:'',gerado:'2000-01-01',criterio:''};
 const NOMES={ipf:'IPF',gpc:'GPC',wrpf:'WRPF'};
-let st={fed:'ipf',sx:'M',faixa:'todos'};const FXN={todos:'Todas as idades',subjr:'Sub-Júnior (14 a 18)',jr:'Júnior (19 a 23)',master:'Master (40 ou mais)'};const chave=()=>st.fed==='ipf'&&st.faixa!=='todos'?'ipf-'+st.faixa:st.fed;const $=id=>document.getElementById(id);
+let st={fed:'ipf',sx:'M',faixa:'todos'};const FXN={todos:'Todas as idades',subjr:'Sub-Júnior (14 a 18)',jr:'Júnior (19 a 23)',master:'Master (40 ou mais)',m1:'Master 1 (40 a 49)',m2:'Master 2 (50 a 59)',m3:'Master 3 (60 a 69)',m4:'Master 4 (70 ou mais)'};const chave=()=>st.faixa!=='todos'?st.fed+'-'+st.faixa:st.fed;const $=id=>document.getElementById(id);
 function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{const antes=catAtual();st[key]=v;if(key==='sx')mapa(antes);cb();};el.appendChild(b);});}
 const fmt=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const sg=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
@@ -69,7 +69,7 @@ async function tela(){
  try{await carrega(chave());}catch(e){$('out').innerHTML='<div class="panel muted">Não foi possível carregar os dados agora. Tente novamente em instantes.</div>';return}
  seg('fed',Object.keys(NOMES).map(k=>[k,NOMES[k]]),'fed',tela);
  seg('sx',[['M','Masculino'],['F','Feminino']],'sx',tela);
- seg('fx',Object.keys(FXN).map(k=>[k,k==='todos'?'Todas':FXN[k]]),'faixa',tela);$('fxbox').style.display=st.fed==='ipf'?'block':'none';
+ seg('fx',Object.keys(FXN).map(k=>[k,k==='todos'?'Todas':FXN[k]]),'faixa',tela);$('fxbox').style.display='block';
  ['ipf','gpc'].forEach(g=>{if(!CL[g][st.sx].includes(st.cats[g]))st.cats[g]=proximo(CL[g][st.sx],st.cats[g])});
  const og=(g,t)=>`<optgroup label="${t}">`+CL[g][st.sx].map(c=>`<option value="${g}|${c}">${lab(c)}</option>`).join('')+'</optgroup>';
  $('cat').innerHTML=og('ipf','Categorias IPF')+og('gpc','Categorias GPC e WRPF');
@@ -119,8 +119,8 @@ function calc(){
  const vbr=c.br?filtra(c.br,desde):null;
  if(T>0){
   const tp=topoM(c.perc,T);
-  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} ${catTxt(cat)}${st.fed==='ipf'&&st.faixa!=='todos'?' · '+FXN[st.faixa]:''}</div>
-  <div class="big">Entre os <span class="red">${tp}%</span> melhores do mundo${st.fed==='ipf'&&st.faixa!=='todos'?' <small style="font-family:Barlow,sans-serif;font-size:16px">na faixa '+FXN[st.faixa]+'</small>':''}</div>
+  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} ${catTxt(cat)}${st.faixa!=='todos'?' · '+FXN[st.faixa]:''}</div>
+  <div class="big">Entre os <span class="red">${tp}%</span> melhores do mundo${st.faixa!=='todos'?' <small style="font-family:Barlow,sans-serif;font-size:16px">na faixa '+FXN[st.faixa]+'</small>':''}</div>
   <div class="bar"><b style="width:${100-tp}%"></b><i style="left:calc(${100-tp}% - 2px)"></i></div></div>`;
  }else h+='<div class="panel muted">Digite suas marcas para ver a comparação. Abaixo, o panorama da categoria.</div>';
  // escopos: Brasil, Estado (IPF), Mundo
