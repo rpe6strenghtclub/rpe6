@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Gera data/comparativo/{ipf,gpc,wrpf}.json a partir do repositorio do Open Powerlifting.
-Uso: gerar_comparativo.py <repo_opl> <saida>
+Uso: gerar_comparativo.py <repo_opl> <saida> [--so-faixas]
+Faixas etarias (so IPF, idade = ano da prova - ano de nascimento, como a IPF): Sub-Junior 14 a 18,
+Junior 19 a 23, Master 40 ou mais. Geram ipf-subjr.json, ipf-jr.json e ipf-master.json (Mundo e Brasil,
+sem estado, minimo de 5 atletas por categoria). Sem ano de nascimento, usa a Division da prova.
+--so-faixas gera apenas esses tres arquivos e nao mexe em ipf/gpc/wrpf.json.
 Criterio (igual a aba DADOS COMPARATIVOS): so provas de 3 movimentos; IPF = Raw sem wraps
 (federacao IPF e filiadas); GPC e WRPF (e afiliadas) = Raw com e sem wraps; cada atleta conta
 uma vez, com o melhor total na categoria."""
@@ -8,6 +12,7 @@ import csv, datetime, json, os, re, statistics, sys
 from collections import defaultdict
 
 repo, out = sys.argv[1], sys.argv[2]
+SO_FAIXAS = '--so-faixas' in sys.argv
 md = os.path.join(repo, 'meet-data')
 
 src = open(os.path.join(repo, 'crates/opltypes/src/federation.rs'), encoding='utf-8').read()
@@ -37,6 +42,18 @@ def num(x):
         return None
 
 melhor = {g: {} for g in CLASSES}
+FAIXAS = {'subjr': 'Sub-Júnior (14 a 18 anos)', 'jr': 'Júnior (19 a 23 anos)', 'master': 'Master (40 anos ou mais)'}
+melhor_f = {f: {} for f in FAIXAS}
+
+def faixa(ano, by, div):
+    try:
+        idade = ano - int(by)
+    except (TypeError, ValueError):
+        idade = None
+    if idade is not None and 10 < idade < 100:
+        return 'subjr' if 14 <= idade <= 18 else 'jr' if 19 <= idade <= 23 else 'master' if idade >= 40 else None
+    d = (div or '').lower()
+    return 'subjr' if d.startswith('sub') else 'jr' if d.startswith('junior') else 'master' if d.startswith('master') else None
 for d in os.listdir(md):
     p = os.path.join(md, d)
     if not os.path.isdir(p): continue
@@ -61,6 +78,12 @@ for d in os.listdir(md):
             k = (s, cl, r.get('Name'))
             if k not in melhor[g] or t > melhor[g][k][0]:
                 melhor[g][k] = (t, a, b, c, ano, r.get('State', '') or uf_meet, pais, nome, (meta.get('Federation') or '').upper())
+            if g == 'IPF':
+                fx = faixa(ano, r.get('BirthYear'), r.get('Division'))
+                if fx:
+                    kf = (s, cl, r.get('Name'))
+                    if kf not in melhor_f[fx] or t > melhor_f[fx][kf][0]:
+                        melhor_f[fx][kf] = (t, a, b, c, ano, r.get('State', '') or uf_meet, pais, nome, (meta.get('Federation') or '').upper())
 
 def percs(v, passo=1):  # v em ordem decrescente
     return [round(v[min(len(v) - 1, int(len(v) * q / 100))], 1) for q in range(0, 100, passo)]
@@ -92,6 +115,20 @@ def bloco(lst, local=False, estado=False):
 os.makedirs(out, exist_ok=True)
 meta_out = {'fonte': 'Open Powerlifting (domínio público)', 'gerado': datetime.date.today().isoformat(),
             'criterio': 'Só provas de 3 movimentos. IPF: Raw sem wraps. GPC e WRPF: Raw com e sem wraps. Cada atleta conta uma vez, com o melhor total na categoria.'}
+for fx, rotulo in FAIXAS.items():
+    cats = defaultdict(list)
+    for (s_, cl, _), x in melhor_f[fx].items(): cats[(s_, cl)].append(x)
+    res = {}
+    for (s_, cl), lst in cats.items():
+        if len(lst) < 5: continue
+        item = bloco(lst)
+        br = [x for x in lst if x[6] == 'Brazil']
+        if len(br) >= 5: item['br'] = bloco(br, local=True)
+        res[f'{s_}|{cl}'] = item
+    m2 = dict(meta_out, faixa=rotulo, criterio=meta_out['criterio'] + ' Faixa etária: ' + rotulo + ', pela idade no ano da prova (como a IPF).')
+    json.dump({'meta': m2, 'cats': res}, open(os.path.join(out, 'ipf-' + fx + '.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    print('faixa', fx, len(res), 'categorias,', sum(v['n'] for v in res.values()), 'atletas')
+if SO_FAIXAS: sys.exit(0)
 for g in CLASSES:
     cats = defaultdict(list)
     for (s, cl, _), x in melhor[g].items(): cats[(s, cl)].append(x)

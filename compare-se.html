@@ -32,6 +32,7 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
   <div><label>Sexo</label><div class="seg" id="sx"></div></div>
   <div><label>Categoria de peso</label><select id="cat"></select></div>
  </div>
+ <div id="fxbox" style="margin-top:12px"><label>Faixa etária (só IPF, idade no ano da prova)</label><div class="seg" id="fx"></div></div>
  <div class="g3" style="margin-top:12px">
   <div><label>Agachamento (kg)</label><input id="a" type="number" inputmode="decimal" step="0.5" placeholder="ex.: 220"></div>
   <div><label>Supino (kg)</label><input id="b" type="number" inputmode="decimal" step="0.5" placeholder="ex.: 150"></div>
@@ -48,7 +49,7 @@ small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14p
 <script>
 const D={};let META={fonte:'',gerado:'2000-01-01',criterio:''};
 const NOMES={ipf:'IPF',gpc:'GPC',wrpf:'WRPF'};
-let st={fed:'ipf',sx:'M'};const $=id=>document.getElementById(id);
+let st={fed:'ipf',sx:'M',faixa:'todos'};const FXN={todos:'Todas as idades',subjr:'Sub-Júnior (14 a 18)',jr:'Júnior (19 a 23)',master:'Master (40 ou mais)'};const chave=()=>st.fed==='ipf'&&st.faixa!=='todos'?'ipf-'+st.faixa:st.fed;const $=id=>document.getElementById(id);
 function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{const antes=catAtual();st[key]=v;if(key==='sx')mapa(antes);cb();};el.appendChild(b);});}
 const fmt=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const sg=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
@@ -65,14 +66,15 @@ function mapa(antes){const n=pesoN(antes||'83');['ipf','gpc'].forEach(g=>{st.cat
 const catTxt=c=>c.includes('+')?'acima de '+c.replace('+','')+' kg':'até '+c.replace('.',',')+' kg';
 const lab=c=>c.replace('.',',')+(c.includes('+')?' kg':' kg');
 async function tela(){
- try{await carrega(st.fed);}catch(e){$('out').innerHTML='<div class="panel muted">Não foi possível carregar os dados agora. Tente novamente em instantes.</div>';return}
+ try{await carrega(chave());}catch(e){$('out').innerHTML='<div class="panel muted">Não foi possível carregar os dados agora. Tente novamente em instantes.</div>';return}
  seg('fed',Object.keys(NOMES).map(k=>[k,NOMES[k]]),'fed',tela);
  seg('sx',[['M','Masculino'],['F','Feminino']],'sx',tela);
+ seg('fx',Object.keys(FXN).map(k=>[k,k==='todos'?'Todas':FXN[k]]),'faixa',tela);$('fxbox').style.display=st.fed==='ipf'?'block':'none';
  ['ipf','gpc'].forEach(g=>{if(!CL[g][st.sx].includes(st.cats[g]))st.cats[g]=proximo(CL[g][st.sx],st.cats[g])});
  const og=(g,t)=>`<optgroup label="${t}">`+CL[g][st.sx].map(c=>`<option value="${g}|${c}">${lab(c)}</option>`).join('')+'</optgroup>';
  $('cat').innerHTML=og('ipf','Categorias IPF')+og('gpc','Categorias GPC e WRPF');
  $('cat').value=GRP(st.fed)+'|'+catAtual();
- $('ufbox').style.display=st.fed==='ipf'?'block':'none';calc();
+ $('ufbox').style.display=st.fed==='ipf'&&st.faixa==='todos'?'block':'none';calc();
 }
 // posicao exata em lista local (totais em ordem decrescente)
 function filtra(d,desde){const v=[];for(let i=0;i<d.v.length;i++)if(d.y[i]>=desde)v.push(d.v[i]);return v}
@@ -110,20 +112,20 @@ function t10(titulo,arr,T,estado,posTxt){
  if(T>0)r+=`<div class="you"><span><b>Você</b> · ${posTxt}</span><b>${fmt(T)} kg</b></div><small>Coluna da direita: diferença para o seu total (verde = abaixo de você).</small>`;
  return r+'</div>'}
 function calc(){
- const cat=catAtual(),c=D[st.fed].cats[st.sx+'|'+cat],out=$('out');
+ const cat=catAtual(),c=D[chave()].cats[st.sx+'|'+cat],out=$('out');
  if(!c){out.innerHTML='<div class="panel muted">Sem dados para esta combinação.</div>';return}
  const A=parseFloat($('a').value)||0,B=parseFloat($('b').value)||0,C=parseFloat($('c').value)||0,T=A+B+C;
  const desde=parseInt($('ano').value),ref=c.br||c,refN=c.br?'no Brasil':'no mundo';let h='';
  const vbr=c.br?filtra(c.br,desde):null;
  if(T>0){
   const tp=topoM(c.perc,T);
-  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} ${catTxt(cat)}</div>
-  <div class="big">Entre os <span class="red">${tp}%</span> melhores do mundo</div>
+  h+=`<div class="panel"><div class="muted">Total de ${fmt(T)} kg · ${NOMES[st.fed]} ${st.sx==='M'?'masculino':'feminino'} ${catTxt(cat)}${st.fed==='ipf'&&st.faixa!=='todos'?' · '+FXN[st.faixa]:''}</div>
+  <div class="big">Entre os <span class="red">${tp}%</span> melhores do mundo${st.fed==='ipf'&&st.faixa!=='todos'?' <small style="font-family:Barlow,sans-serif;font-size:16px">na faixa '+FXN[st.faixa]+'</small>':''}</div>
   <div class="bar"><b style="width:${100-tp}%"></b><i style="left:calc(${100-tp}% - 2px)"></i></div></div>`;
  }else h+='<div class="panel muted">Digite suas marcas para ver a comparação. Abaixo, o panorama da categoria.</div>';
  // escopos: Brasil, Estado (IPF), Mundo
  if(vbr)h+=escopoLocal('BRASIL',vbr,T,250);
- const u=$('uf').value;
+ const u=st.fed==='ipf'&&st.faixa==='todos'?$('uf').value:'';
  if(st.fed==='ipf'&&u){const e=c.uf&&c.uf[u];h+=e?escopoLocal(u+' (ESTADO, IPF)',filtra(e,desde),T,100):`<div class="panel"><h3>${u} (ESTADO, IPF)</h3><div class="muted">Sem atletas deste estado nesta categoria.</div></div>`}
  h+=escopoMundo(c,T);
  if(T>0){
