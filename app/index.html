@@ -541,7 +541,7 @@ function perfilBody(nm){var a=ATHP[nm];if(!a)return '<div class="muted">Atleta n
  var h='<div class="profile"><div class="pbox wide"><div class="n" style="display:flex;align-items:center;gap:14px">'+avHtml(nm,1)+'<span>'+esc(nm)+bk+'</span></div>';
  if(a.old){h+='<div class="muted">Dados da planilha antiga, aguardando cadastro. Sem Instagram, nascimento e categoria de idade.</div>'}
  else{h+='<div class="muted">'+esc(a.ig||'')+' · Treinador: '+esc(a.tr||'—')+'</div>'}
- h+='<div class="muted">Categoria '+esc(a.cat)+(a.ci?' · '+esc(a.ci)+' ('+a.idade+' anos)':'')+(a.nasc?' · Nascimento '+esc(a.nasc):'')+'</div>';
+ h+='<div class="muted">Categoria '+esc(a.cat)+(a.ci?' · '+esc(a.ci)+(a.idade!=null&&a.idade!==''?' ('+a.idade+' anos)':''):'')+(a.nasc?' · Nascimento '+esc(a.nasc):'')+'</div>';
  h+='<div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap"><span>1RM S '+fkg(a.S)+'</span><span>1RM B '+fkg(a.B)+'</span><span>1RM D '+fkg(a.D)+'</span><span>Total '+fkg(a.tot)+'</span><span>Dots '+(a.dots?String(a.dots.toFixed(2)).replace('.',','):'—')+'</span></div></div>';
  h+=marcHtml(nm);var asc=rs.slice().reverse();h+=evoHtml(asc);
  h+='<div class="pbox"><div class="t">COMPETIÇÕES ('+rs.length+')</div>';
@@ -992,7 +992,7 @@ function nivelHtml(nm){var a=ATHP[nm]||{},m=selMeta(nm);if(!m.dots&&!(m.S||m.B||
 function selosHtml(nm){var got=selosDe(nm).map(function(s){return s.k});return '<div class="pbox wide"><div class="t">SELOS DE FEITOS ('+got.length+' de '+SELOS.length+')</div><div class="selos">'+SELOS.map(function(s){var on=got.indexOf(s.k)>=0;return '<span class="sel'+(on?' on':'')+'" style="--c:'+s.c+'">'+s.l+'</span>'}).join('')+'</div></div>'}
 function perfHeader(nm){var a=ATHP[nm],m=selMeta(nm),dl=a.dots?nivelDe(a.dots):-1,nc=dl>=0?NIVEIS[dl].c:'#6d7078';
  var bk=BRK[nm]?'<span class="chip2">'+BRK[nm]+'</span>':'';
- var ch=[];ch.push('<span class="chip2">'+esc(a.cat||'')+'</span>');if(a.ci)ch.push('<span class="chip2">'+esc(a.ci)+' · '+a.idade+' anos</span>');if(!a.old&&a.tr)ch.push('<span class="chip2">Treinador: '+esc(a.tr)+'</span>');if(!a.old&&a.ig)ch.push('<span class="chip2">'+esc(a.ig)+'</span>');if(dl>=0)ch.push(lvlBadge(dl));
+ var ch=[];ch.push('<span class="chip2">'+esc(a.cat||'')+'</span>');if(a.ci)ch.push('<span class="chip2">'+esc(a.ci)+(a.idade!=null&&a.idade!==''?' · '+a.idade+' anos':'')+'</span>');if(!a.old&&a.tr)ch.push('<span class="chip2">Treinador: '+esc(a.tr)+'</span>');if(!a.old&&a.ig)ch.push('<span class="chip2">'+esc(a.ig)+'</span>');if(dl>=0)ch.push(lvlBadge(dl));
  function tl(l,v,u,c){return '<div class="tile" style="--tc:'+c+'"><small>'+l+'</small><b>'+(v?v:'—')+'</b><span>'+(v&&u?u:'')+'</span></div>'}
  var f=function(x){return x?String(x).replace('.',','):''};
  return '<div class="pbox wide phd" style="--nc:'+nc+'"><div class="phtop"><div class="phav" style="--nc:'+nc+'">'+avHtml(nm,1)+'</div><div><div class="n">'+esc(nm)+' '+bk+'</div><div class="chips">'+ch.join('')+'</div></div></div><div class="tiles">'+tl('Agachamento',f(a.S),'kg','#ff5a47')+tl('Supino',f(a.B),'kg','#6bb6ff')+tl('Terra',f(a.D),'kg','#f0c24a')+tl('Total',f(a.tot),'kg','#4fd18b')+tl('Dots',a.dots?String(a.dots.toFixed(2)).replace('.',','):'','', '#c78bff')+'</div>'+
