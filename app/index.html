@@ -955,7 +955,7 @@ function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}functio
 var DEST={atleta:{n:'Otavio Hassei',mes:'novembro de 2026'},lift:{n:'Aleph Ximenes',mes:'novembro de 2026',txt:'220 kg x 1 no terra'}};
 var GOALTEAM=25;
 /* ---------- níveis, clubes e selos v2 ---------- */
-var NIVEIS=[{k:'Recruta',min:0,c:'#7d8794'},{k:'Iniciante',min:250,c:'#6bb6ff'},{k:'Intermediário',min:300,c:'#4fd18b'},{k:'Avançado',min:375,c:'#f0c24a'},{k:'Elite',min:450,c:'#ff9f43'},{k:'Olimpo',min:525,c:'#c78bff'}];
+var NIVEIS=[{k:'Recruta',min:0,c:'#7d8794'},{k:'Iniciante',min:210,c:'#6bb6ff'},{k:'Intermediário',min:295,c:'#4fd18b'},{k:'Avançado',min:355,c:'#f0c24a'},{k:'Elite',min:400,c:'#ff9f43'},{k:'Olimpo',min:500,c:'#c78bff'}];
 function nivelDe(d){var i=0;NIVEIS.forEach(function(n,j){if(d>=n.min)i=j});return i}
 var CL=[{k:'Iniciante',c:'#6bb6ff',M:[120,70,150],F:[60,30,80]},{k:'Intermediário',c:'#4fd18b',M:[160,100,200],F:[90,45,120]},{k:'Avançado',c:'#f0c24a',M:[180,120,225],F:[125,60,150]},{k:'Elite',c:'#ff9f43',M:[200,140,250],F:[150,80,170]},{k:'Olimpo',c:'#c78bff',M:[250,180,300],F:[180,100,200]}];
 function clubNivel(m){var lv=-1;CL.forEach(function(c,i){var r=m.sx=='F'?c.F:c.M;if(m.S>=r[0]&&m.B>=r[1]&&m.D>=r[2])lv=i});return lv}
@@ -969,7 +969,7 @@ CL.forEach(function(c,i){SELOS.push({k:'cl'+i,l:'Clube SBD '+c.k,c:c.c,f:functio
 SELOS.push({k:'am',l:'1ª competição amadora',c:'#c78bff',f:function(m){return m.am>0}},{k:'fe',l:'1ª competição federada',c:'#ff7ab8',f:function(m){return m.fe>0}});
 [2,4,6].forEach(function(n){SELOS.push({k:'y'+n,l:n+' competições no ano',c:'#5eead4',f:function(m){return m.yr>=n}})});
 [10,20,30,40,50].forEach(function(n){SELOS.push({k:'e'+n,l:'Evolução +'+n+'% no total',c:'#f0c24a',f:function(m){return m.evo>=n}})});
-SELOS.push({k:'olimpo',l:'Olimpo (Dots 525+)',c:'#c78bff',f:function(m){return m.dots>=525}});
+SELOS.push({k:'olimpo',l:'Olimpo (Dots 500+)',c:'#c78bff',f:function(m){return m.dots>=500}});
 var SELO_LOG=[];
 function selosDe(nm){var m=selMeta(nm);return SELOS.filter(function(s){return s.f(m)})}
 function barra(p,c){return '<div class="chal" style="height:10px"><i style="width:'+Math.max(2,Math.min(100,p))+'%;background:'+c+'"></i></div>'}
