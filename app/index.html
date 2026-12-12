@@ -588,6 +588,7 @@ details.apnotel{width:100%;border:1px solid #ffffff2e;border-radius:12px;backgro
 .hd2 .evr .av{width:30px!important;height:30px!important;flex:none}
 .hd2 .evn{flex:1;min-width:0}.hd2 .evn b{display:block;font-size:13.5px;color:#fff}.hd2 .evn span{font-size:11px;color:#bcd}
 .hd2 .evv{font-weight:800;color:#7dffb2;font-size:15px;white-space:nowrap}
+.hd2 details.evdet{border:1px solid #4fd18b55;border-radius:12px;background:#0007;margin-top:8px}.hd2 details.evdet>summary{padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;color:#fff;list-style:none}.hd2 details.evdet>summary::-webkit-details-marker{display:none}.hd2 details.evdet>summary:after{content:"+";float:right;font-size:18px;line-height:1}.hd2 details.evdet[open]>summary:after{content:"–"}
 </style>
 </head>
 <body>
@@ -1583,7 +1584,7 @@ function build(){var t=document.querySelector('.apptop');if(!t||t.querySelector(
  h+='<div class="bx c-red hdpr"><small class="k">PRs da equipe</small><div id="hdprs"></div></div>';
  h+='<div class="r1">'+dst(DEST.atleta,'a','Atleta do mês',DEST.atleta.mes)+dst(DEST.lift,'l','Lift do mês',DEST.lift.txt||DEST.lift.mes)+'</div>';
  var mb=[];try{mb=monthBest()}catch(e){}
- if(mb.length){window.__mb=mb.slice();h+='<div class="bx c-green evx"><small class="k">Evolução do mês (top '+Math.min(10,mb.length)+')</small><div class="evt"><button type="button" class="on" data-m="p">Porcentagem</button><button type="button" data-m="g">Carga (kg)</button></div><div class="evl" id="hdevl"></div><div class="d">Ganho no total em treino, nos últimos 30 dias.</div></div>'}
+ if(mb.length){window.__mb=mb.slice();h+='<div class="bx c-green evx"><small class="k">Evolução do mês (top 3)</small><div class="evl" id="hdev3"></div><div class="d">Ganho no total em treino, nos últimos 30 dias.</div><details class="evdet evmore"><summary>Ver mais (top 10)</summary><div style="padding:0 12px 12px"><div class="evt"><button type="button" class="on" data-m="p">Porcentagem</button><button type="button" data-m="g">Carga (kg)</button></div><div class="evl" id="hdevl"></div></div></details></div>'}
  var L=[],dn=new Date(),mm=dn.getMonth()+1,dy=dn.getDate();
  Object.keys(ATHP).forEach(function(k){var x=ATHP[k].nasc;if(x&&+x.slice(3,5)==mm)L.push({d:+x.slice(0,2),n:k})});L.sort(function(a,b){return a.d-b.d});
  h+='<div class="bx c-pink"><small class="k">Aniversariantes de '+M[mm-1]+' ('+L.length+')</small>'+(L.length?'<div class="bd">'+L.map(function(x){return '<div class="bdi'+(x.d==dy?' hoje':(x.d<dy?' pas':''))+'"><b>'+('0'+x.d).slice(-2)+'/'+('0'+mm).slice(-2)+'</b> '+esc(x.n.split(' ').slice(0,2).join(' '))+'</div>'}).join('')+'</div>':'<div class="d">Nenhum aniversariante no mês.</div>')+'</div>';
@@ -1597,7 +1598,8 @@ function build(){var t=document.querySelector('.apptop');if(!t||t.querySelector(
  try{var el=document.getElementById('hdevl');if(el&&window.__mb){var mode='p',rd=function(){var arr=window.__mb.slice().sort(function(x,y){return mode=='p'?y.p-x.p:y.g-x.g}).slice(0,10);
   el.innerHTML=arr.map(function(x,i){var v=mode=='p'?'+'+f(x.p.toFixed(1))+'%':'+'+f(x.g)+' kg',sub=mode=='p'?'+'+f(x.g)+' kg':'+'+f(x.p.toFixed(1))+'%';
    return '<div class="evr'+(i==0?' top':'')+'"><span class="pos">'+(i+1)+'</span>'+avHtml(x.n,0)+'<div class="evn"><b>'+esc(x.n.split(' ').slice(0,2).join(' '))+'</b><span>'+f(x.a)+' → '+f(x.b)+' kg · '+sub+'</span></div><div class="evv">'+v+'</div></div>'}).join('')};
-  rd();el.parentNode.querySelector('.evt').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;mode=bt.dataset.m;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===bt)});rd()})}}catch(e){}
+  rd();try{var e3=document.getElementById('hdev3'),a3=window.__mb.slice().sort(function(x,y){return y.p-x.p}).slice(0,3);e3.innerHTML=a3.map(function(x,i){return '<div class="evr'+(i==0?' top':'')+'"><span class="pos">'+(i+1)+'</span>'+avHtml(x.n,0)+'<div class="evn"><b>'+esc(x.n.split(' ').slice(0,2).join(' '))+'</b><span>'+f(x.a)+' → '+f(x.b)+' kg · +'+f(x.g)+' kg</span></div><div class="evv">+'+f(x.p.toFixed(1))+'%</div></div>'}).join('')}catch(e){}
+  el.parentNode.querySelector('.evt').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;mode=bt.dataset.m;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===bt)});rd()})}}catch(e){}
  root.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-go]');if(!x||e.target.closest('.evgb'))return;openSec(x.dataset.go)});
  if(window.__hdev){fetch(RXU+'?a=vs&evs='+encodeURIComponent(window.__hdev)).then(function(r){return r.json()}).then(function(j){var V=(j&&j.v)||{},b=root.querySelector('.cp .evgb');if(b)b.innerHTML=goH(window.__hdev,V[window.__hdev]||[],n)}).catch(function(){})}}
 setTimeout(build,500);setTimeout(build,1500);
