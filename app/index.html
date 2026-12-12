@@ -338,6 +338,7 @@ body:not(.inner) #inner{display:none}
 .appsec .tabs.sub{border:0!important;gap:8px!important;flex-wrap:nowrap}
 .appsec .tabs.sub button{border-radius:999px!important;border:1px solid #33353b!important;background:linear-gradient(145deg,#16171a,#0e0e10)!important;color:#b8bac1!important;padding:9px 16px!important;font-size:13px!important;font-weight:700;min-height:0}
 .appsec .tabs.sub button.on{background:linear-gradient(135deg,#e5493a,#a82a20)!important;border-color:#e5493a!important;color:#fff!important}
+.secopen{margin-top:4px}.sbody[hidden]{display:none}
 .rkopen{width:100%;text-align:left;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#3a1512,#0b0b0d 70%);border:1px solid #5a2a24;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .rkopen b{font-size:18px;font-weight:800}
 .rkopen small{color:#9a9ca3;font-size:13px}
@@ -467,7 +468,7 @@ img.logo{animation:lgIn 1.1s cubic-bezier(.2,.8,.2,1) both,lgGlow 3.4s ease-in-o
 .apnote b{color:#fff}
 </style>
 <style id="apbg">
-.apptop{background-size:100% 100%,100% auto!important;background-repeat:no-repeat,repeat-y!important;background-position:0 0,center top!important}
+.apptop{background:linear-gradient(135deg,#000 0%,#1c0706 38%,#6e1510 72%,#c4281c 100%)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:0 0!important;border-color:#4a1a15!important}
 .apnote{text-shadow:0 1px 3px #000,0 0 10px #000;background:#00000080;border-radius:12px;padding:8px 10px;margin-top:8px}
 .apnot{background:#00000070!important}
 </style>
@@ -1296,6 +1297,21 @@ var chips=nav.querySelectorAll('button');
 function spy(){var y=window.scrollY+90,cur=SEC[0][0];SEC.forEach(function(x){if(SECS[x[0]].offsetTop<=y)cur=x[0]});
  [].forEach.call(chips,function(c){var on=c.dataset.k==cur;c.classList.toggle('on',on);if(on&&nav._cur!=cur){nav._cur=cur;var l=c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2;try{nav.scrollTo({left:l,behavior:'smooth'})}catch(e){nav.scrollLeft=l}}})}
 window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var DESC={tools:'Aquecimento, porcentagens, RPE, 1RM, Dots e kg/lb',educ:'Vídeos teóricos, práticos e sobre federações',perfil:'Seu resumo, nível e selos',novid:'Novidades, aniversariantes e números da equipe',prs:'PR mais recente, reações e comentários',rec:'Recordes e melhor evolução',hall:'Hall da fama por movimento',dest:'Atleta e lift do mês',selos:'Selos e conquistas',cal:'Próximos campeonatos, Eu vou e resultados'};
+var BODY={};
+function setO(k,on){var w=BODY[k];if(!w)return;w.b.hidden=!on;w.btn.querySelector('span').textContent=on?'Fechar':'Abrir';w.btn.setAttribute('aria-expanded',String(on))}
+SEC.forEach(function(x){var k=x[0];if(k=='rank'||k=='como')return;var d=SECS[k],h=d.querySelector('.sech');if(!h)return;
+ var w=document.createElement('div');w.className='sbody';w.hidden=true;while(h.nextSibling)w.appendChild(h.nextSibling);
+ var b=document.createElement('button');b.type='button';b.className='rkopen secopen';b.setAttribute('aria-expanded','false');b.innerHTML='<b>'+x[1].toUpperCase()+'</b><small>'+(DESC[k]||'')+'</small><span>Abrir</span>';
+ b.onclick=function(){setO(k,w.hidden)};d.appendChild(b);d.appendChild(w);BODY[k]={b:w,btn:b}});
+[].forEach.call(nav.querySelectorAll('button'),function(bt){bt.addEventListener('click',function(){setO(bt.dataset.k,true)})});
+var _s2=show;show=function(id){var r=_s2.apply(this,arguments);try{var k=secOfId[id];if(id=='perfil')k='perfil';if(k)setO(k,true)}catch(e){}return r};
+window.openSecao=function(k){setO(k,true)};
+try{var pi=SEC.map(function(x){return x[0]}).indexOf('perfil'),pe=SEC.splice(pi,1)[0];SEC.splice(1,0,pe);
+ SECS.tools.parentNode.insertBefore(SECS.perfil,SECS.tools.nextSibling);
+ var pc=nav.querySelector('button[data-k=perfil]'),tc=nav.querySelector('button[data-k=tools]');if(pc&&tc)nav.insertBefore(pc,tc.nextSibling)}catch(e){}
+setO('tools',true);setO('perfil',true)})();
+
 })();
 </script>
 <script>
