@@ -640,11 +640,11 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <h2>Aplicativo da equipe</h2>
 <p class="muted" style="max-width:720px">Quem treina com a RPE6 faz parte de uma comunidade, e o aplicativo da equipe é o lugar onde isso acontece. Rankings, recordes, PRs e interação, tudo no celular, com acesso exclusivo para a equipe.</p>
 <div class="aph">
-<div class="apc" style="--c:#4fd18b"><small>O DIFERENCIAL DO APP</small><b>Rankings e recordes da equipe</b><p>Ranking geral por Dots, por movimento, por categoria de peso e por idade, mais os recordes da equipe, a evolução do mês e o desafio coletivo. Você vê exatamente onde está.</p></div>
-<div class="apc" style="--c:#ff5a47"><small>QUANDO VOCÊ QUISER</small><b>Registre o seu PR</b><p>Bateu um recorde? Registre na hora pelo app. Ele aparece para a equipe inteira, com o vídeo, se você quiser, e já entra nos rankings e no seu perfil.</p></div>
-<div class="apc" style="--c:#c78bff"><small>COMUNIDADE</small><b>Uma mini rede social da equipe</b><p>Reaja e comente nos PRs da galera, confirme presença nos campeonatos com o "Eu vou", dê parabéns nos aniversários e receba notificações do que acontece na equipe.</p></div>
+<div class="apc" style="--c:#ff8a92"><small>O DIFERENCIAL DO APP</small><b>Rankings e recordes da equipe</b><p>Ranking geral por Dots, por movimento, por categoria de peso e por idade, mais os recordes da equipe, a evolução do mês e o desafio coletivo. Você vê exatamente onde está.</p></div>
+<div class="apc" style="--c:#e0414f"><small>QUANDO VOCÊ QUISER</small><b>Registre o seu PR</b><p>Bateu um recorde? Registre na hora pelo app. Ele aparece para a equipe inteira, com o vídeo, se você quiser, e já entra nos rankings e no seu perfil.</p></div>
+<div class="apc" style="--c:#b12331"><small>COMUNIDADE</small><b>Uma mini rede social da equipe</b><p>Reaja e comente nos PRs da galera, confirme presença nos campeonatos com o "Eu vou", dê parabéns nos aniversários e receba notificações do que acontece na equipe.</p></div>
 </div>
-<div class="feats"><div class="feat" style="--c:#ff5a47"><b>Perfil do atleta</b><span>Suas marcas, seu nível e suas conquistas em um só lugar.</span></div><div class="feat" style="--c:#6bb6ff"><b>Ferramentas de treino</b><span>Aquecimento com anilhas, porcentagens, carga pelo RPE e mais.</span></div><div class="feat" style="--c:#f0c24a"><b>Selos e conquistas</b><span>Cada marca e cada competição rendem um selo no seu perfil.</span></div><div class="feat" style="--c:#c78bff"><b>Destaques do mês</b><span>Atleta do mês, lift do mês e desafios da equipe.</span></div><div class="feat" style="--c:#ff9f43"><b>Calendário</b><span>Os próximos campeonatos da equipe na palma da mão.</span></div></div>
+<div class="feats"><div class="feat" style="--c:#e0414f"><b>Perfil do atleta</b><span>Suas marcas, seu nível e suas conquistas em um só lugar.</span></div><div class="feat" style="--c:#6bb6ff"><b>Ferramentas de treino</b><span>Aquecimento com anilhas, porcentagens, carga pelo RPE e mais.</span></div><div class="feat" style="--c:#f0c24a"><b>Selos e conquistas</b><span>Cada marca e cada competição rendem um selo no seu perfil.</span></div><div class="feat" style="--c:#b12331"><b>Destaques do mês</b><span>Atleta do mês, lift do mês e desafios da equipe.</span></div><div class="feat" style="--c:#ff9f43"><b>Calendário</b><span>Os próximos campeonatos da equipe na palma da mão.</span></div></div>
 <div class="cards" style="margin-top:28px">
 <div class="card"><h3>Seu perfil de atleta</h3><p class="muted" style="margin:10px 0 0">Suas marcas, seu nível e suas conquistas reunidos em um só lugar.</p><img class="shot" src="assets/app-perfil.jpg" width="680" height="660" alt="Perfil do atleta no aplicativo da equipe" loading="lazy"></div>
 <div class="card"><h3>Ferramentas de treino</h3><p class="muted" style="margin:10px 0 0">Aquecimento, anilhas, porcentagens e mais, para usar na hora do treino.</p><img class="shot" src="assets/app-aquecimento.jpg" width="732" height="1000" alt="Ferramenta de aquecimento do aplicativo" loading="lazy"></div>
@@ -1008,5 +1008,34 @@ window.addEventListener('hashchange',sync);sync();
 if(best){var w=best.e.querySelector('.when');if(w){var n=Math.round((best.d-h)/864e5);w.insertAdjacentHTML('beforeend','<span class="nxt">PRÓXIMO'+(n>0?' · em '+n+(n>1?' dias':' dia'):' · HOJE')+'</span>')}}})();
 </script>
 <style id="perf">.hero .wrap>*{animation-duration:.35s!important;animation-delay:0s!important}.js .hm .w>span{transition-duration:.45s!important;transition-delay:calc(var(--i)*.05s)!important}</style>
+<style id="pv">
+.cards .card:nth-child(4n+2){border-top-color:#ff7a59}.cards .card:nth-child(4n+3){border-top-color:#c9505f}.cards .card:nth-child(4n+4){border-top-color:#ff8aa0}
+.cards .card .big{background-image:linear-gradient(180deg,#fff,#ff8a92)}
+.eyebrow{background-image:linear-gradient(90deg,#ff5a63,#ff9aa0)}
+.btn.ghost{border:1px solid #c9505f!important;box-shadow:0 8px 24px rgba(212,20,20,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.ghost:hover{box-shadow:0 12px 30px rgba(212,20,20,.3)}
+.cards.nums.flat{gap:0;grid-template-columns:repeat(3,1fr);border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(180deg,#18181e,#0c0c0f);overflow:hidden}
+.cards.nums.flat .card{border:0!important;border-radius:0;background:none!important;box-shadow:none;text-align:center;padding:30px 18px!important;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cards.nums.flat .card+.card{border-left:1px solid #ffffff1f!important}
+.cards.nums.flat .big{font-size:56px;line-height:1;min-height:60px;display:flex;align-items:center;justify-content:center}
+.cards.nums.flat .card:last-child .big{font-size:34px}
+.cards.nums.flat .muted{max-width:220px}
+@media(max-width:700px){.cards.nums.flat{grid-template-columns:1fr}.cards.nums.flat .card+.card{border-left:0!important;border-top:1px solid #ffffff1f!important}}
+details.cx{border-color:rgba(201,162,74,.45)!important}
+details.cx>summary b{color:var(--a)!important}
+details.cx>summary .go{background:linear-gradient(180deg,var(--g1),var(--m))!important;color:#fff!important;border:1px solid rgba(201,162,74,.6);text-shadow:none}
+.cards .card .big{background-image:linear-gradient(180deg,#fff,#e8c872)}
+.eyebrow{background-image:linear-gradient(90deg,#ff5a63,#e8c872)}
+.cxb .cards.flat:not(.nums) .card{padding:22px 24px!important;border:1px solid #ffffff22!important;border-top:3px solid #c9202e!important;border-radius:14px!important;background:linear-gradient(180deg,#18181e,#0c0c0f)!important;box-shadow:none}
+.cxb .cards:not(.nums) .card{padding-left:22px;padding-right:22px}
+.cxb .nxt{display:table!important;margin:8px 0 0!important;font-size:12px!important;line-height:1.3!important;padding:4px 12px!important;white-space:nowrap}
+#caixas .cxg{margin:44px 0 16px!important;font:400 34px/1.1 'Anton',sans-serif!important;letter-spacing:.05em!important;color:#fff!important;padding:0 0 12px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff4a54,#e8c872 55%,transparent) 1;display:flex;align-items:center;gap:14px;text-shadow:0 2px 14px rgba(255,60,70,.35)}
+#caixas .cxg::before{content:"";flex:none;width:8px;height:32px;border-radius:3px;background:linear-gradient(180deg,#ff4a54,#a30c14)}
+@media(max-width:700px){#caixas .cxg{font-size:26px!important;margin-top:36px!important}#caixas .cxg::before{height:26px}}
+details.cx>summary b{font-family:'Anton',sans-serif!important;font-weight:400!important;font-size:22px!important;letter-spacing:.05em!important}
+</style>
+<script id="rmp">(function(){var R=[['#ffc2c6','#f0606b','#d94a55','#2b0d10'],['#ffa3a9','#e24b57','#c93a45','#250a0d'],['#ff8a92','#d03b47','#b72c38','#200809'],['#ff737c','#bd2f3b','#a41f2b','#1d0709'],['#ff626b','#a82431','#8f1621','#1a0608'],['#ff565f','#931a27','#790f1b','#160507'],['#ff4a54','#7e1220','#630a15','#120405']];
+var w=document.getElementById('caixas');if(!w)return;var g=[],cur=null;[].forEach.call(w.children,function(c){if(c.classList.contains('cxg')){cur=[];g.push(cur)}else if(c.matches&&c.matches('details.cx')&&cur)cur.push(c)});
+g.forEach(function(arr){var n=arr.length;arr.forEach(function(x,i){var l=Math.max(0,Math.min(6,7-n+i)),c=R[l];x.style.setProperty('--a',c[0]);x.style.setProperty('--g1',c[1]);x.style.setProperty('--m',c[2]);x.style.setProperty('--d',c[3])})})})();</script>
 </body>
 </html>
