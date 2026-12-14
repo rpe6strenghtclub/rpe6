@@ -13,9 +13,40 @@
 <meta property="og:description" content="Powerlifting em São José dos Campos. Acompanhamento online.">
 <meta property="og:url" content="https://rpe6.com.br/">
 <meta property="og:image" content="https://rpe6.com.br/assets/team-hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin>
+<style id="ff">@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/anton-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/barlow-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/barlow-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/barlow-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
 <style>
 :root{--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
 *{box-sizing:border-box}
@@ -284,54 +315,119 @@ button.btn{cursor:pointer;line-height:1.55}
 .atl img{display:block;max-width:none;width:calc(100% + 40px);margin:-20px -20px 8px;height:auto;aspect-ratio:4/5;object-fit:cover}.abusca{margin-top:24px;max-width:480px}.abusca input{width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;font-size:18px;padding:14px 16px;border-radius:0}.abusca input:focus{outline:2px solid var(--redt);outline-offset:1px}.abusca .muted{margin:12px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px 32px;padding-bottom:24px}.fgrid p{margin:0 0 8px;line-height:1.5}.ft{color:var(--text);font-size:18px;margin-bottom:12px!important}.fl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.fl a{color:#BDBDBD;text-decoration:none}.fl a:hover{color:var(--redt)}.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid var(--line);padding-top:20px}@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}.dst .card a{display:inline-block;margin-top:14px;color:var(--redt);font-weight:600}.dst .card h3{margin:4px 0 8px}.dpl{list-style:none;margin:0;padding:0}.dpl li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.dpl small{display:block;color:var(--muted);font-size:15px}.dpl b{white-space:nowrap;text-align:right}.dst{align-items:start}.fcl{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.fc{min-width:0}.fc{background:var(--panel);border:1px solid var(--line);padding:20px}.fc h3{margin:4px 0 6px}.fc a{display:inline-block;margin-top:14px;color:var(--redt);font-weight:600}.tw{overflow-x:auto}.frt{width:100%;border-collapse:collapse;min-width:640px}.frt th,.frt td{padding:9px 12px 9px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.frt th:first-child,.frt td:first-child,.frt th:nth-child(2),.frt td:nth-child(2){text-align:left}.frt th{color:var(--muted);font-size:15px;font-weight:400;border-top:0}.frt td:last-child,.frt th:last-child{padding-right:0}.frt{table-layout:fixed;min-width:760px}.frt th:nth-child(1){width:27%}.frt th:nth-child(2){width:23%}.frt th:nth-child(3),.frt th:nth-child(4),.frt th:nth-child(5){width:8%}.frt th:nth-child(6){width:9%}.frt th:nth-child(7){width:17%}.frt td:last-child{white-space:normal}.dpl li{flex-wrap:wrap}.dpl li>span:first-child{flex:1 1 150px}.dpl .mk{color:var(--muted);font-size:15px;white-space:nowrap;align-self:center}@media (max-width:760px){.trainer>img.tp{bottom:auto;height:560px}.trainer:has(>img.tp)>div:last-child{padding-top:330px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 290px,rgba(0,0,0,.82) 380px,rgba(0,0,0,.92) 100%)}}
 .trainer>img.tm{object-position:50% 22%}
 </style>
+<style id="mock">
+.cdbox{border:1px solid var(--line);border-left:4px solid var(--red);padding:22px 24px;background:#0f0f10}
+.cdk{margin:0 0 6px;font-family:'Anton',sans-serif;letter-spacing:.12em;color:var(--red);font-size:14px}
+.cdbox h3{margin:0 0 6px}
+.cdbig{margin:6px 0 4px;font-family:'Anton',sans-serif;font-size:44px;line-height:1.1}
+.hall{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
+.hcard{border:1px solid var(--line);border-top:3px solid var(--c);padding:16px 18px;background:#0f0f10;display:flex;flex-direction:column;gap:4px}
+.hcard b{font-size:18px}.hcard span{color:var(--c);font-weight:600}.hcard small{color:#9a9a9a}
+.shot{transition:transform .5s ease}
+.shotrow .shot:hover,.appcard .shot:hover{transform:scale(1.02)}
+.panel:not([hidden]){animation:mk .45s ease both}
+@keyframes mk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.appcard .shotrow{align-items:start}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden]){animation:none}.shot{transition:none}}
+</style>
+<style id="mock2">
+.logo{display:flex;align-items:center;gap:12px}
+.logo .lt{font-family:'Anton',sans-serif;letter-spacing:.08em;font-size:18px;white-space:nowrap}
+.dnav{align-items:center}
+.mbtn{font-family:'Anton',sans-serif;font-size:17px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#fff;border:2px solid var(--line);padding:6px 16px;cursor:pointer}
+.mbtn:hover{border-color:var(--red)}
+.mbtn.mob,.tabbar{display:none}
+.sheet{position:fixed;inset:0;z-index:50;background:#000;overflow:auto;animation:mk .25s ease both}
+.sheet[hidden]{display:none}
+.sh-in{max-width:760px;margin:0 auto;padding:24px}
+.sh-x{float:right;font-family:'Anton',sans-serif;background:transparent;color:#fff;border:2px solid var(--line);padding:6px 16px;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sh-k{clear:both;font-family:'Anton',sans-serif;letter-spacing:.14em;color:var(--red);font-size:14px;margin:26px 0 10px;text-transform:uppercase}
+.sh-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sh-g a{display:block;background:#101011;border:1px solid var(--line);border-left:4px solid var(--red);padding:16px 18px;font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.sh-g a[aria-current]{border-color:var(--red);background:#1a0c0c}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:24px}
+.feat{background:#0f0f10;border:1px solid var(--line);border-top:3px solid var(--c);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.feat b{color:var(--c);font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+.feat span{color:#b5b5b5;font-size:15px}
+@media (max-width:900px){.dnav{display:none}.mbtn.mob{display:block}.logo .lt{font-size:16px}}
+@media (max-width:760px){
+header{position:sticky;top:0}header.hide{transform:none}
+.bar{flex-direction:row;align-items:center;padding:8px 16px}
+.bar img{height:40px}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,10,10,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+.tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;color:#9a9a9a;font-family:'Barlow',sans-serif;font-weight:600;font-size:11px;padding:6px 0;border-bottom:0;text-transform:none;letter-spacing:0;cursor:pointer}
+.tabbar a[aria-current]{color:var(--redt)}
+body{padding-bottom:74px}
+.fab{bottom:86px !important}
+}
+</style>
 <style id="ck">#ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:0 auto;background:#111;border:1px solid #c9a24a;border-radius:14px;padding:14px 16px;color:#eee;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px #000a}#ckb p{margin:0 0 10px}#ckb button{font:inherit;font-weight:600;border-radius:10px;padding:9px 16px;cursor:pointer;border:1px solid #c9a24a;background:linear-gradient(135deg,#b3202a,#6d0f16);color:#fff;margin-right:8px}#ckb button.n{background:#1a1a1a;color:#ddd}</style>
 <script id="ckj">(function(){var K='rpe6ck',v=null;try{v=localStorage.getItem(K)}catch(e){}
 function load(){if(window.__ga)return;window.__ga=1;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WBH5G6DR';document.head.appendChild(s);clar()}
 function clar(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zsztjrepzp')}
 if(v==='1'){load();return}if(v==='0')return;
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='ckb';b.innerHTML='<p>Usamos cookies de medição (Google Analytics) apenas para entender como o site é usado e melhorá-lo. Nenhum dado pessoal é divulgado.</p><button id="cka">Aceitar</button><button class="n" id="ckn">Recusar</button>';document.body.appendChild(b);
+window.addEventListener('load',function(){setTimeout(function(){var b=document.createElement('div');b.id='ckb';b.innerHTML='<p>Usamos cookies de medição (Google Analytics) apenas para entender como o site é usado e melhorá-lo. Nenhum dado pessoal é divulgado.</p><button id="cka">Aceitar</button><button class="n" id="ckn">Recusar</button>';document.body.appendChild(b);
 function f(x){try{localStorage.setItem(K,x)}catch(e){}b.remove();if(x==='1')load()}
-document.getElementById('cka').onclick=function(){f('1')};document.getElementById('ckn').onclick=function(){f('0')}})})();</script>
+document.getElementById('cka').onclick=function(){f('1')};document.getElementById('ckn').onclick=function(){f('0')}},2500)})})();</script>
+<style id="hf">@media(max-width:700px){.hero .lx{display:none}.hero .row{display:flex!important;flex-direction:row!important;gap:8px!important;flex-wrap:nowrap!important}.hero .row .btn{flex:1 1 0!important;width:auto!important;text-align:center;padding-left:8px!important;padding-right:8px!important;font-size:.88rem!important;white-space:nowrap}.hero .eyebrow{font-size:.8rem}.hero .hs{max-height:230px;overflow:hidden}}</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div id="pg" aria-hidden="true"></div>
 <header>
 <div class="bar">
-<a href="#inicio" aria-label="RPE6 Strength Club, página inicial"><img src="assets/logo-sm.jpg" width="160" height="177" alt="RPE6 Strength Club"></a>
-<nav aria-label="Seções do site">
+<a class="logo" href="#inicio" aria-label="RPE6 Strength Club, página inicial"><img src="assets/logo-sm.jpg" width="160" height="177" alt="RPE6 Strength Club"><span class="lt">RPE6 STRENGTH CLUB</span></a>
+<nav class="dnav" aria-label="Seções do site">
 <a data-nav href="#inicio">Início</a>
-<a data-nav href="#sobre">Sobre mim</a>
 <a data-nav href="#como-funciona">Como funciona</a>
 <a data-nav href="#equipe">Treinadores</a>
 <a data-nav href="#atletas">Atletas</a>
-<a data-nav href="#federados">Federados</a>
-<a data-nav href="#federacoes">Amadores</a>
-<a data-nav href="#compare-se">Compare-se</a>
-<a data-nav href="#eventos">Eventos futuros</a>
-<a data-nav href="#academy">Academy</a>
-<a data-nav href="#contato">Contato</a>
+<a data-nav href="#app">Aplicativo da equipe</a>
+<a data-nav href="#eventos">Calendário da equipe</a>
+<button type="button" class="mbtn" data-menu aria-expanded="false" aria-controls="sheet">Menu</button>
 </nav>
+<button type="button" class="mbtn mob" data-menu aria-expanded="false" aria-controls="sheet">Menu</button>
 </div>
 </header>
+<div id="sheet" class="sheet" hidden><div class="sh-in">
+<button type="button" class="sh-x" data-menu aria-label="Fechar menu">Fechar</button>
+<p class="sh-k">Novidades</p>
+<div class="sh-g"><a data-nav href="#cx-h0">Últimos campeonatos</a><a data-nav href="#cx-h1">Homenagens</a><a data-nav href="#cx-h2">Como funciona em 4 passos</a><a data-nav href="#cx-h3">Práticas da equipe</a></div>
+<p class="sh-k">A equipe</p>
+<div class="sh-g"><a data-nav href="#inicio">Início</a><a data-nav href="#cx-como-funciona">Como funciona</a><a data-nav href="#cx-equipe">Treinadores</a><a data-nav href="#cx-atletas">Atletas</a></div>
+<p class="sh-k">Competições</p>
+<div class="sh-g"><a data-nav href="#cx-federados">Federados</a><a data-nav href="#cx-federacoes">Amadores</a><a data-nav href="#cx-eventos">Calendário da equipe</a></div>
+<p class="sh-k">Ferramentas</p>
+<div class="sh-g"><a data-nav href="#cx-compare-se">Compare-se</a><a data-nav href="#cx-t-pc">Porcentagens</a><a data-nav href="#cx-t-rpe">Carga pelo RPE</a><a data-nav href="#cx-t-rm">1RM estimado</a><a data-nav href="#cx-t-dots">Dots e IPF GL</a><a data-nav href="#cx-t-cv">Kg e lb</a></div>
+<p class="sh-k">Mais</p>
+<div class="sh-g"><a data-nav href="#cx-app">Aplicativo da equipe</a><a data-nav href="#cx-academy">RPE6 Strength Academy</a><a data-nav href="#cx-contato">Contato</a></div>
+</div></div>
+<nav class="tabbar" aria-label="Navegação rápida">
+<a data-nav href="#inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Início</span></a>
+<a data-nav href="#equipe"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.4 6.500 6"/><path d="M16 5a3.500 3.500 0 0 1 0 7M18 14c2.200.6 3.500 2.600 3.500 6"/></svg><span>Equipe</span></a>
+<a data-nav href="#app"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10 18.500h4"/></svg><span>App</span></a>
+<a data-nav href="#eventos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span>Calendário</span></a>
+<button type="button" data-menu aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</nav>
 
 <main id="conteudo">
 
 <section class="panel" id="inicio">
 <div class="hero">
-<div class="hs mos" id="hs"><img src="assets/colagem/ipf-paulista-1.jpg" width="640" height="640" alt="Equipe no pódio do Campeonato Paulista" loading="eager"><img src="assets/colagem/copa-supino-terra.jpg" width="640" height="640" alt="Equipe com troféus na Copa de Supino e Terra" loading="eager"><img src="assets/colagem/fenix.jpg" width="640" height="640" alt="Equipe com troféus no Campeonato Fênix" loading="eager"><img src="assets/colagem/gpc-estadual.jpg" width="640" height="640" alt="Atletas da RPE6 com medalhas no GPC Estadual" loading="eager"><img src="assets/colagem/cross-festival.jpg" width="640" height="640" alt="Equipe no Cross Festival" loading="lazy"><img src="assets/colagem/fabrica-monstros.jpg" width="640" height="640" alt="Equipe com troféus na Fábrica de Monstros" loading="lazy"><img src="assets/colagem/campeonato-terra.jpg" width="640" height="640" alt="Atletas com medalhas no Campeonato de Terra da RPE6" loading="lazy"><img src="assets/colagem/forca-bruta.jpg" width="640" height="640" alt="Equipe com certificados na Força Bruta" loading="lazy"><img src="assets/colagem/destaques-esportivos.jpg" width="640" height="640" alt="Equipe no palco do Troféu Destaques Esportivos" loading="lazy"><img src="assets/colagem/ipf-paulista-4.jpg" width="640" height="640" alt="Equipe no ginásio do Campeonato Paulista" loading="lazy"><div class="mlogo"><img src="assets/logo.jpg" width="480" height="533" alt="RPE6 Strength Club"></div></div>
+<div class="hs mos" id="hs"><img src="assets/colagem/ipf-paulista-1-s.jpg" srcset="assets/colagem/ipf-paulista-1-s.jpg 360w, assets/colagem/ipf-paulista-1.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe no pódio do Campeonato Paulista" loading="eager"><img src="assets/colagem/copa-supino-terra-s.jpg" srcset="assets/colagem/copa-supino-terra-s.jpg 360w, assets/colagem/copa-supino-terra.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe com troféus na Copa de Supino e Terra" loading="eager"><img src="assets/colagem/fenix-s.jpg" srcset="assets/colagem/fenix-s.jpg 360w, assets/colagem/fenix.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe com troféus no Campeonato Fênix" loading="eager"><img src="assets/colagem/gpc-estadual-s.jpg" srcset="assets/colagem/gpc-estadual-s.jpg 360w, assets/colagem/gpc-estadual.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Atletas da RPE6 com medalhas no GPC Estadual" loading="eager"><img src="assets/colagem/cross-festival-s.jpg" srcset="assets/colagem/cross-festival-s.jpg 360w, assets/colagem/cross-festival.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe no Cross Festival" loading="lazy"><img src="assets/colagem/fabrica-monstros-s.jpg" srcset="assets/colagem/fabrica-monstros-s.jpg 360w, assets/colagem/fabrica-monstros.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe com troféus na Fábrica de Monstros" loading="lazy"><img src="assets/colagem/campeonato-terra-s.jpg" srcset="assets/colagem/campeonato-terra-s.jpg 360w, assets/colagem/campeonato-terra.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Atletas com medalhas no Campeonato de Terra da RPE6" loading="lazy"><img src="assets/colagem/forca-bruta-s.jpg" srcset="assets/colagem/forca-bruta-s.jpg 360w, assets/colagem/forca-bruta.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe com certificados na Força Bruta" loading="lazy"><img src="assets/colagem/destaques-esportivos-s.jpg" srcset="assets/colagem/destaques-esportivos-s.jpg 360w, assets/colagem/destaques-esportivos.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe no palco do Troféu Destaques Esportivos" loading="lazy"><img src="assets/colagem/ipf-paulista-4-s.jpg" srcset="assets/colagem/ipf-paulista-4-s.jpg 360w, assets/colagem/ipf-paulista-4.jpg 640w" sizes="(max-width:700px) 34vw, 240px" width="640" height="640" alt="Equipe no ginásio do Campeonato Paulista" loading="lazy"><div class="mlogo"><img src="assets/logo.jpg" width="480" height="533" alt="RPE6 Strength Club"></div></div>
 <div class="wrap">
 <p class="eyebrow">São José dos Campos · Powerlifting</p>
 <h1>A equipe mais forte do Vale</h1>
-<p class="lead">Treino de força máxima para quem está começando, atletas e competidores novos. Acompanhamento online, de qualquer lugar do país.</p>
+<p class="lead">Treino de força para iniciantes, atletas e competidores. <span class="lx">Acompanhamento online, de qualquer lugar do país.</span></p>
 <div class="row">
-<a class="btn" href="#contato">Quero treinar com a RPE6</a>
-<a class="btn ghost" href="#sobre">Conheça o fundador</a>
+<a class="btn" href="#contato">Quero treinar</a>
+<a class="btn ghost" href="#app">Aplicativo da equipe</a>
 </div>
 </div>
 </div>
 <div class="wrap block" style="padding:72px 24px 24px">
 <h2>RPE6 Strength Club</h2>
+<p class="muted" style="max-width:640px;margin:0 0 10px"><strong>Treino online de powerlifting com acompanhamento de verdade</strong>, em São José dos Campos e para todo o Brasil.</p>
 <p style="max-width:760px">A RPE6 Strength Club nasceu para reunir pessoas que gostam de esportes de força e criar um ambiente onde todos evoluem juntos. Trabalhamos com powerlifting e acolhemos desde quem está dando os primeiros passos até quem já compete há anos.</p>
 <p class="muted" style="max-width:760px">Hoje somos uma das equipes mais ativas do Vale do Paraíba e também acompanhamos atletas e alunos de todo o país, onde quer que eles treinem.</p>
 <div class="cards nums flat" style="margin-top:32px">
@@ -376,12 +472,45 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 </div>
 </section>
 
-<section class="panel wrap block" id="sobre">
-<div class="ahero">
-<img src="assets/sobre-microfone.jpg" width="1400" height="933" alt="Gabriel Duques falando ao microfone no Campeonato Força e Inclusão de Supino, em Jambeiro">
-<div class="cap"><p class="eyebrow">Sobre mim</p><h1 class="aname">Gabriel Duques</h1><p class="arole">Fundador da equipe e treinador principal</p></div>
-</div>
+
+
+<section class="panel wrap block" id="como-funciona">
+<h2>Como funciona</h2>
+<p class="muted" style="max-width:760px">Aqui o acompanhamento é feito de forma online. Atendemos iniciantes, atletas, competidores novos e alunos de hipertrofia, sempre com planejamento individual e um treinador responsável por você.</p>
 <div class="vidblock">
+<div class="vtxt"><p class="eyebrow">Na prática</p><h2>Como funciona a consultoria</h2><p class="muted" style="margin:0">Assista ao vídeo e entenda como é o acompanhamento na RPE6, do primeiro contato ao dia a dia de treino.</p></div>
+<video controls playsinline preload="metadata" poster="assets/como-funciona-2.jpg" aria-label="Vídeo explicando como funciona a consultoria da RPE6 Strength Club"><source src="assets/como-funciona-2.mp4" type="video/mp4"></video>
+</div>
+<div class="cards" style="margin-top:32px">
+<div class="card"><h3>Online</h3><p class="muted" style="margin:10px 0 0">Você treina onde estiver, em qualquer lugar do país, com planilha individual, envio de vídeos e conversa direta com o treinador pelo WhatsApp.</p></div>
+</div>
+<div class="fedblock">
+<h3>No dia a dia</h3>
+<div class="cards shots" style="margin-top:20px">
+<div class="card"><h3>Planilha no Google Sheets</h3><p class="muted" style="margin:10px 0 0">O seu treino fica em uma planilha extremamente bem elaborada, com diversos recursos automatizados, para facilitar o registro de cargas, séries e RPE e deixar a sua rotina de treino mais simples.</p>
+<img class="shot" src="assets/planilha-semana-2.jpg" width="1600" height="401" alt="Exemplo da semana de treino na planilha: exercícios, séries, repetições, carga, RPE e calculadora de porcentagens" loading="lazy">
+<div class="shotrow"><img class="shot" src="assets/planilha-marcas-2.jpg" width="1400" height="601" alt="Exemplo da aba de evolução das marcas, com gráficos de agachamento, supino, terra e total" loading="lazy"><img class="shot" src="assets/planilha-comparativos-2.jpg" width="1300" height="736" alt="Exemplo da aba de dados comparativos, que mostra onde o atleta está em relação a outros atletas da categoria" loading="lazy"></div></div>
+<div class="card"><h3>Grupo individual</h3><p class="muted" style="margin:10px 0 0">Criamos um grupo exclusivo no WhatsApp para você, onde mais de um treinador pode acompanhar e ajudar. Corrigimos a sua execução em todo o treino, e não apenas nos levantamentos principais.</p>
+<p class="muted" style="margin:14px 0 0">Um ou mais treinadores da equipe acompanham você toda semana, tiram todas as suas dúvidas e recebem o seu feedback.</p>
+<img class="shot gshot" src="assets/grupo-whatsapp-2.jpg" width="1000" height="683" alt="Exemplo de conversa no grupo individual, com os treinadores corrigindo a execução e orientando o aluno" loading="lazy">
+<div class="shotrow"><img class="shot" src="assets/mentoria-carga-2.jpg" width="1319" height="955" alt="Exemplo de conversa de mentoria, com o treinador comentando os vídeos do aluno e ajustando a carga" loading="lazy"><img class="shot" src="assets/mentoria-execucao-2.jpg" width="1340" height="1098" alt="Exemplo de conversa em que o treinador explica a posição do movimento e o aluno envia um vídeo da execução" loading="lazy"></div></div>
+</div>
+<div class="card appcard"><h3>Aplicativo da equipe</h3><p class="muted" style="margin:10px 0 0">Quem treina com a RPE6 tem acesso ao aplicativo da equipe: ferramentas de treino, perfil com nível e conquistas, rankings e Hall da fama, tudo no celular.</p>
+<div class="shotrow"><img class="shot" src="assets/app-aquecimento.jpg" width="732" height="1000" alt="Tela de aquecimento do aplicativo da equipe" loading="lazy"><img class="shot" src="assets/app-perfil.jpg" width="680" height="660" alt="Tela de perfil do atleta no aplicativo da equipe" loading="lazy"></div>
+<p style="margin:18px 0 0"><a class="btn" href="https://wa.me/message/DQ3XQCHDIIOME1">Quero treinar com a RPE6</a></p></div>
+</div>
+<div class="fedblock">
+<h3>Antes de entrar</h3>
+<div class="faq" style="margin-top:12px"><details><summary>Preciso já ter competido ou ter experiência para entrar?</summary><p>Não, de forma alguma. O nosso grupo reúne mais de 50 pessoas, e a maioria ainda não competiu. Incentivamos todos a competir, ao menos nos campeonatos amadores, pela sensação de comunidade que a competição traz. Para nós, ela é o auge do powerlifting. Mas, se você nunca competiu ou não pretende competir, será muito bem-vindo do mesmo jeito.</p></details><details><summary>Como funciona o atendimento online?</summary><p>Você recebe uma planilha individual, registra os seus treinos nela e nos envia vídeos para que possamos corrigir a sua execução. Toda semana os treinadores atualizam o seu planejamento, e você tira dúvidas e pede ajustes pelo grupo no WhatsApp.</p></details><details><summary>Como faço para começar?</summary><p>É simples: entre em contato pelo WhatsApp. Vamos conversar com você, apresentar os valores e dar andamento à sua entrada na equipe.</p></details><details><summary>Em quanto tempo recebo a primeira planilha?</summary><p>Queremos que você comece a treinar o quanto antes. A entrega é combinada com o treinador que você escolher e, em geral, você já recebe a planilha na semana seguinte, a partir de domingo ou segunda-feira.</p></details><details><summary>Posso treinar em qualquer academia?</summary><p>Sim. Você pode treinar na academia que preferir, e o acompanhamento funciona da mesma forma.</p></details><details><summary>Vocês atendem quem busca apenas hipertrofia?</summary><p>Sim. Atendemos também quem busca apenas hipertrofia, com o mesmo cuidado e o mesmo acompanhamento individual.</p></details><details><summary>Quanto custa o acompanhamento?</summary><p>Os valores variam de acordo com o seu objetivo e o formato de atendimento. Para mais informações, entre em contato pelo WhatsApp.</p></details><details><summary>Posso treinar com lesão?</summary><p>Pode, sim. Tudo é conversado desde o início, e o treino é montado respeitando as suas limitações.</p></details><details><summary>O que é a anamnese inicial?</summary><p>É um conjunto de perguntas sobre o seu histórico, a sua rotina e os seus objetivos. Com essas informações, organizamos um treino individual para você, e ele vai sendo ajustado a partir do seu feedback.</p></details><details><summary>Como é o contato com o treinador durante a semana?</summary><p>Suas dúvidas são respondidas o quanto antes, e o treino é atualizado conforme o seu retorno.</p></details><details><summary>Tem custo extra para competir?</summary><p>Não. A preparação para competir faz parte do acompanhamento, sem custo adicional.</p></details></div>
+</div>
+<div class="fedblock"><p class="muted" style="max-width:640px">Ficou com alguma dúvida? Fale com a gente. Será um prazer conversar com você e ajudar a encontrar o melhor caminho para o seu treino.</p><p><a class="btn" href="#contato" data-treinador="">Quero treinar com a equipe</a></p></div>
+</section>
+
+<section class="panel wrap block" id="equipe">
+<h2>Treinadores da RPE6</h2>
+<div class="trainers">
+<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role">Líder e fundador da equipe</p><p class="muted" style="margin:0">Formado em Educação Física e especializado em biomecânica. Árbitro da IPF, organizador de campeonatos e responsável pela RPE6 Strength Club.</p><p class="muted" style="margin:12px 0 0">Comecei na musculação em 2021 e, a partir de 2023, passei a treinar pesado e a estudar o powerlifting a fundo. Em 2024 estreei no Paulista de Estreantes e decidi dedicar minha carreira ao esporte. Os alunos foram chegando e, em 2025, criei a RPE6 Strength Club.</p><p class="muted" style="margin:12px 0 0">Coordenador e assistente técnico do time de supino de São José dos Campos. Mais de 100 pódios de alunos em campeonatos regionais e mais de 10 em campeonatos federados.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-gabriel" aria-expanded="false" aria-controls="mais-gabriel">Saiba mais</button><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
+<div class="tpanel" id="mais-gabriel" hidden><div class="vidblock">
 <div class="vtxt"><p class="eyebrow">Nossa missão</p><h2>Mais do que uma equipe, um sonho</h2><p class="muted" style="margin:0">Levar o esporte de força, e a sensação que ele propõe, para o maior número de pessoas possível.</p></div>
 <video controls playsinline preload="metadata" poster="assets/apresentacao-gabriel.jpg" aria-label="Vídeo de apresentação da RPE6 Strength Club com Gabriel Duques"><source src="assets/apresentacao-gabriel.mp4" type="video/mp4"></video>
 </div>
@@ -413,45 +542,11 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 
 <div class="row" style="margin-top:24px">
 <a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a>
-<a class="btn ghost" href="#equipe">Conheça os treinadores</a>
-</div>
-</div>
-</div>
-</section>
 
-<section class="panel wrap block" id="como-funciona">
-<h2>Como funciona</h2>
-<p class="muted" style="max-width:760px">Aqui o acompanhamento é feito de forma online. Atendemos iniciantes, atletas, competidores novos e alunos de hipertrofia, sempre com planejamento individual e um treinador responsável por você.</p>
-<div class="vidblock">
-<div class="vtxt"><p class="eyebrow">Na prática</p><h2>Como funciona a consultoria</h2><p class="muted" style="margin:0">Assista ao vídeo e entenda como é o acompanhamento na RPE6, do primeiro contato ao dia a dia de treino.</p></div>
-<video controls playsinline preload="metadata" poster="assets/como-funciona-2.jpg" aria-label="Vídeo explicando como funciona a consultoria da RPE6 Strength Club"><source src="assets/como-funciona-2.mp4" type="video/mp4"></video>
-</div>
-<div class="cards" style="margin-top:32px">
-<div class="card"><h3>Online</h3><p class="muted" style="margin:10px 0 0">Você treina onde estiver, em qualquer lugar do país, com planilha individual, envio de vídeos e conversa direta com o treinador pelo WhatsApp.</p></div>
-</div>
-<div class="fedblock">
-<h3>No dia a dia</h3>
-<div class="cards shots" style="margin-top:20px">
-<div class="card"><h3>Planilha no Google Sheets</h3><p class="muted" style="margin:10px 0 0">O seu treino fica em uma planilha extremamente bem elaborada, com diversos recursos automatizados, para facilitar o registro de cargas, séries e RPE e deixar a sua rotina de treino mais simples.</p>
-<img class="shot" src="assets/planilha-semana-2.jpg" width="1600" height="401" alt="Exemplo da semana de treino na planilha: exercícios, séries, repetições, carga, RPE e calculadora de porcentagens" loading="lazy">
-<div class="shotrow"><img class="shot" src="assets/planilha-marcas-2.jpg" width="1400" height="601" alt="Exemplo da aba de evolução das marcas, com gráficos de agachamento, supino, terra e total" loading="lazy"><img class="shot" src="assets/planilha-comparativos-2.jpg" width="1300" height="736" alt="Exemplo da aba de dados comparativos, que mostra onde o atleta está em relação a outros atletas da categoria" loading="lazy"></div></div>
-<div class="card"><h3>Grupo individual</h3><p class="muted" style="margin:10px 0 0">Criamos um grupo exclusivo no WhatsApp para você, onde mais de um treinador pode acompanhar e ajudar. Corrigimos a sua execução em todo o treino, e não apenas nos levantamentos principais.</p>
-<p class="muted" style="margin:14px 0 0">Um ou mais treinadores da equipe acompanham você toda semana, tiram todas as suas dúvidas e recebem o seu feedback.</p>
-<img class="shot gshot" src="assets/grupo-whatsapp-2.jpg" width="1000" height="683" alt="Exemplo de conversa no grupo individual, com os treinadores corrigindo a execução e orientando o aluno" loading="lazy">
-<div class="shotrow"><img class="shot" src="assets/mentoria-carga-2.jpg" width="1319" height="955" alt="Exemplo de conversa de mentoria, com o treinador comentando os vídeos do aluno e ajustando a carga" loading="lazy"><img class="shot" src="assets/mentoria-execucao-2.jpg" width="1340" height="1098" alt="Exemplo de conversa em que o treinador explica a posição do movimento e o aluno envia um vídeo da execução" loading="lazy"></div></div>
 </div>
 </div>
-<div class="fedblock">
-<h3>Antes de entrar</h3>
-<div class="faq" style="margin-top:12px"><details><summary>Preciso já ter competido ou ter experiência para entrar?</summary><p>Não, de forma alguma. O nosso grupo reúne mais de 50 pessoas, e a maioria ainda não competiu. Incentivamos todos a competir, ao menos nos campeonatos amadores, pela sensação de comunidade que a competição traz. Para nós, ela é o auge do powerlifting. Mas, se você nunca competiu ou não pretende competir, será muito bem-vindo do mesmo jeito.</p></details><details><summary>Como funciona o atendimento online?</summary><p>Você recebe uma planilha individual, registra os seus treinos nela e nos envia vídeos para que possamos corrigir a sua execução. Toda semana os treinadores atualizam o seu planejamento, e você tira dúvidas e pede ajustes pelo grupo no WhatsApp.</p></details><details><summary>Como faço para começar?</summary><p>É simples: entre em contato pelo WhatsApp. Vamos conversar com você, apresentar os valores e dar andamento à sua entrada na equipe.</p></details><details><summary>Em quanto tempo recebo a primeira planilha?</summary><p>Queremos que você comece a treinar o quanto antes. A entrega é combinada com o treinador que você escolher e, em geral, você já recebe a planilha na semana seguinte, a partir de domingo ou segunda-feira.</p></details><details><summary>Posso treinar em qualquer academia?</summary><p>Sim. Você pode treinar na academia que preferir, e o acompanhamento funciona da mesma forma.</p></details><details><summary>Vocês atendem quem busca apenas hipertrofia?</summary><p>Sim. Atendemos também quem busca apenas hipertrofia, com o mesmo cuidado e o mesmo acompanhamento individual.</p></details><details><summary>Quanto custa o acompanhamento?</summary><p>Os valores variam de acordo com o seu objetivo e o formato de atendimento. Para mais informações, entre em contato pelo WhatsApp.</p></details><details><summary>Posso treinar com lesão?</summary><p>Pode, sim. Tudo é conversado desde o início, e o treino é montado respeitando as suas limitações.</p></details><details><summary>O que é a anamnese inicial?</summary><p>É um conjunto de perguntas sobre o seu histórico, a sua rotina e os seus objetivos. Com essas informações, organizamos um treino individual para você, e ele vai sendo ajustado a partir do seu feedback.</p></details><details><summary>Como é o contato com o treinador durante a semana?</summary><p>Suas dúvidas são respondidas o quanto antes, e o treino é atualizado conforme o seu retorno.</p></details><details><summary>Tem custo extra para competir?</summary><p>Não. A preparação para competir faz parte do acompanhamento, sem custo adicional.</p></details></div>
 </div>
-<div class="fedblock"><p class="muted" style="max-width:640px">Ficou com alguma dúvida? Fale com a gente. Será um prazer conversar com você e ajudar a encontrar o melhor caminho para o seu treino.</p><p><a class="btn" href="#contato" data-treinador="">Quero treinar com a equipe</a></p></div>
-</section>
-
-<section class="panel wrap block" id="equipe">
-<h2>Treinadores da RPE6</h2>
-<div class="trainers">
-<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role">Fundador da equipe e treinador principal</p><p class="muted" style="margin:0">Formado em Educação Física e especializado em biomecânica. Árbitro da IPF, organizador de campeonatos e responsável pela RPE6 Strength Club.</p><p class="muted" style="margin:12px 0 0">Coordenador e assistente técnico do time de supino de São José dos Campos.</p><p class="muted" style="margin:12px 0 0">Mais de 100 pódios de alunos em campeonatos regionais e mais de 10 em campeonatos federados.</p><p class="row" style="margin:18px 0 0"><a class="btn" href="#sobre">Saiba mais</a><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
+</div>
 <div class="trainer"><img class="tp" src="assets/tassia.jpg" width="1023" height="1537" alt="Tassia Campos sorrindo, com o troféu de um campeonato e a camiseta da RPE6" loading="lazy"><div><h3 class="tname">Tassia Campos</h3><p class="role">Treinadora e atleta federada da IPF</p><p class="muted" style="margin:0 0 12px">Mais de 6 anos de musculação, estreia em campeonato em dezembro de 2024 e atleta federada da IPF desde julho de 2026.</p><p class="muted" style="margin:0">Atende de iniciantes a quem já tem experiência, com planejamento individual para cada aluno.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-tassia" aria-expanded="false" aria-controls="mais-tassia">Saiba mais</button><a class="btn" href="#contato" data-treinador="Tassia Campos">Quero treinar com a Tássia</a><a class="btn ghost" href="https://www.instagram.com/tahkampws" target="_blank" rel="noopener">Instagram da Tassia</a></p></div></div>
 <div class="tpanel" id="mais-tassia" hidden>
 <div class="tp-txt">
@@ -541,9 +636,29 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <iframe id="cs-frame" title="Compare-se: compare o seu total com a sua categoria" data-src="compare-se.html" style="display:block;width:100%;border:0;min-height:640px;margin-top:28px"></iframe>
 </section>
 
+<section class="panel wrap block" id="app" hidden>
+<h2>Aplicativo da equipe</h2>
+<p class="muted" style="max-width:720px">Quem treina com a RPE6 faz parte de uma comunidade, e o aplicativo da equipe é o lugar onde isso acontece. Rankings, recordes, PRs e interação, tudo no celular, com acesso exclusivo para a equipe.</p>
+<div class="aph">
+<div class="apc" style="--c:#4fd18b"><small>O DIFERENCIAL DO APP</small><b>Rankings e recordes da equipe</b><p>Ranking geral por Dots, por movimento, por categoria de peso e por idade, mais os recordes da equipe, a evolução do mês e o desafio coletivo. Você vê exatamente onde está.</p></div>
+<div class="apc" style="--c:#ff5a47"><small>QUANDO VOCÊ QUISER</small><b>Registre o seu PR</b><p>Bateu um recorde? Registre na hora pelo app. Ele aparece para a equipe inteira, com o vídeo, se você quiser, e já entra nos rankings e no seu perfil.</p></div>
+<div class="apc" style="--c:#c78bff"><small>COMUNIDADE</small><b>Uma mini rede social da equipe</b><p>Reaja e comente nos PRs da galera, confirme presença nos campeonatos com o "Eu vou", dê parabéns nos aniversários e receba notificações do que acontece na equipe.</p></div>
+</div>
+<div class="feats"><div class="feat" style="--c:#ff5a47"><b>Perfil do atleta</b><span>Suas marcas, seu nível e suas conquistas em um só lugar.</span></div><div class="feat" style="--c:#6bb6ff"><b>Ferramentas de treino</b><span>Aquecimento com anilhas, porcentagens, carga pelo RPE e mais.</span></div><div class="feat" style="--c:#f0c24a"><b>Selos e conquistas</b><span>Cada marca e cada competição rendem um selo no seu perfil.</span></div><div class="feat" style="--c:#c78bff"><b>Destaques do mês</b><span>Atleta do mês, lift do mês e desafios da equipe.</span></div><div class="feat" style="--c:#ff9f43"><b>Calendário</b><span>Os próximos campeonatos da equipe na palma da mão.</span></div></div>
+<div class="cards" style="margin-top:28px">
+<div class="card"><h3>Seu perfil de atleta</h3><p class="muted" style="margin:10px 0 0">Suas marcas, seu nível e suas conquistas reunidos em um só lugar.</p><img class="shot" src="assets/app-perfil.jpg" width="680" height="660" alt="Perfil do atleta no aplicativo da equipe" loading="lazy"></div>
+<div class="card"><h3>Ferramentas de treino</h3><p class="muted" style="margin:10px 0 0">Aquecimento, anilhas, porcentagens e mais, para usar na hora do treino.</p><img class="shot" src="assets/app-aquecimento.jpg" width="732" height="1000" alt="Ferramenta de aquecimento do aplicativo" loading="lazy"></div>
+</div>
+<div class="fedblock"><h3>Hall da fama</h3><p class="muted" style="max-width:720px">Os títulos e pódios conquistados por atletas da equipe em campeonatos federados.</p></div>
+<div class="fedblock"><h3 style="color:#f0c24a">TOP 1</h3><div class="hall"><div class="hcard" style="--c:#f0c24a"><b>Christopher Valentim</b><span>Campeão · Paulista GPC · Open</span><small>Até 90 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Christopher Valentim</b><span>Campeão · Nacional GPC · Open</span><small>Até 90 kg · ago/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Anderson Alcantara</b><span>Campeão · Mundial IPF · Master 1</span><small>Até 66 kg · 2018</small></div><div class="hcard" style="--c:#f0c24a"><b>Murilo Mota</b><span>Campeão · Paulista GPC · Estreantes</span><small>Até 90 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Leonardo Kalil</b><span>Campeão · Paulista GPC · Estreantes</span><small>Até 110 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Paulista GPC</span><small>Título da equipe</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Brasileiro de Terra</span><small>Título da equipe</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Copa Sorocaba</span><small>Também Overall</small></div></div></div>
+<div class="fedblock"><h3 style="color:#c9ced6">TOP 2</h3><div class="hall"><div class="hcard" style="--c:#c9ced6"><b>Otavio Hassei</b><span>Vice · Paulista IPF · Sub-júnior</span><small>120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>João Lourenço</b><span>Vice · Paulista IPF · Estreantes</span><small>74 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Brian Davis</b><span>Vice · Paulista IPF · Estreantes</span><small>+120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Bianca Moraês</b><span>Vice · Paulista IPF · Estreantes</span><small>57 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Juliana Santos</b><span>Vice · Paulista IPF · Júnior</span><small>84 kg · nov/2026</small></div></div></div>
+<div class="fedblock"><h3 style="color:#d28b4f">TOP 3</h3><div class="hall"><div class="hcard" style="--c:#d28b4f"><b>Adelson Matheus</b><span>3º lugar · Paulista IPF · Estreantes</span><small>93 kg · nov/2026</small></div><div class="hcard" style="--c:#d28b4f"><b>Pedro Miguel</b><span>3º lugar · Paulista IPF · Estreantes</span><small>66 kg · nov/2026</small></div><div class="hcard" style="--c:#d28b4f"><b>Tássia Campos</b><span>3º lugar · Paulista IPF · Open</span><small>76 kg · jul/2026</small></div></div></div>
+<div class="fedblock"><p class="muted" style="max-width:640px">Quer fazer parte e descobrir o seu nível? Fale com a gente.</p><p><a class="btn" href="https://wa.me/message/DQ3XQCHDIIOME1">Quero treinar com a RPE6</a></p></div>
+</section>
 <section class="panel wrap block" id="eventos">
-<h2>Eventos futuros</h2>
+<h2>Calendário da equipe</h2>
 <p class="muted" style="max-width:780px">Campeonatos e eventos de força que estão por vir, federados e amadores. Os eventos que já aconteceram ficam nas abas Federados e Amadores.</p>
+
 <div class="fedblock"><p class="muted" style="margin:6px 0 0">Legenda: <span class="ftag ipf">IPF</span> campeonatos do calendário oficial da CBLB. <span class="ftag gpc">GPC</span> campeonatos do calendário da GPC Brasil. <span class="ftag ama">Amador</span> eventos de academias e festivais, sem federação.</p>
 <div class="evl" id="ev-up">
 <div data-end="2026-11-29"><p class="when">29 nov 2026</p><div><span class="ftag ama">Amador</span><h3>Campeonato interno, edição especial, Academia Mestre Boy</h3><ul class="ck"><li>Organização</li><li>Arbitragem</li><li>Participação com atletas</li><li>Suporte aos atletas</li><li>Controle e colocação dos atletas</li></ul></div><img class="art" src="assets/evento-mestre-boy-nov26.jpg" width="1000" height="962" alt="Arte do Campeonato Interno Especial de Final de Ano da Academia Mestre Boy, dia 29 de novembro de 2026" loading="lazy" tabindex="0"></div>
@@ -647,8 +762,8 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <footer>
 <div class="wrap fgrid">
 <div><p class="cond ft">RPE6 Strength Club</p><p>Equipe de powerlifting em São José dos Campos, SP. Acompanhamento online e presencial.</p><p>Desde 2025</p></div>
-<div><p class="cond ft">Navegue</p><ul class="fl"><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre mim</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#equipe">Treinadores</a></li><li><a href="#atletas">Atletas</a></li></ul></div>
-<div><p class="cond ft">Mais</p><ul class="fl"><li><a href="#federados">Federados</a></li><li><a href="#federacoes">Eventos amadores</a></li><li><a href="#compare-se">Compare-se</a></li><li><a href="#eventos">Eventos futuros</a></li><li><a href="#academy">Academy</a></li><li><a href="#contato">Contato</a></li></ul></div>
+<div><p class="cond ft">Navegue</p><ul class="fl"><li><a href="#inicio">Início</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#equipe">Treinadores</a></li><li><a href="#atletas">Atletas</a></li></ul></div>
+<div><p class="cond ft">Mais</p><ul class="fl"><li><a href="#federados">Federados</a></li><li><a href="#federacoes">Eventos amadores</a></li><li><a href="#compare-se">Compare-se</a></li><li><a href="#eventos">Calendário da equipe</a></li><li><a href="#academy">RPE6 Strength Academy</a></li><li><a href="#contato">Contato</a></li></ul></div>
 <div><p class="cond ft">Fale com a gente</p><ul class="fl"><li><a href="https://wa.me/5512981521537" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/rpe6.strengthclub" target="_blank" rel="noopener">Instagram da equipe</a></li><li><a href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></li></ul></div>
 </div>
 <div class="wrap fbot"><div>RPE6 Strength Club · São José dos Campos, SP</div><div>CREF 189456-G/SP</div></div>
@@ -739,24 +854,7 @@ setInterval(function(){if(document.hidden)return;im[i].classList.remove('on');im
 (function(){[].slice.call(document.querySelectorAll('[data-more]')).forEach(function(b){var p=document.getElementById(b.getAttribute('data-more'));if(!p)return;b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Mostrar menos':'Saiba mais';});});})();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-treinador]");if(!a)return;var s=document.querySelector("#lead [name=treinador]");if(s)s.value=a.getAttribute("data-treinador")});</script>
-<script>
-(function(){var U='https://script.google.com/macros/s/AKfycbyoEqXfxxKDIMIzI6yCOMnGrggiaRMuQS77-u9Sel1uuGIV0V3ruVbR2Kt6ubZMGy0F/exec',w=window,d=document;
-function pg(){return (location.hash||'#inicio').slice(1).replace(/[^a-z0-9_-]/gi,'').slice(0,30)||'inicio';}
-function send(ev){try{var r='direto';try{if(d.referrer){r=new URL(d.referrer).hostname.replace(/^www\./,'');if(r==='rpe6.com.br')r='interno';}}catch(x){}
-var p={tipo:'clique',ev:ev,pg:pg(),disp:(w.matchMedia&&matchMedia('(max-width:760px)').matches)?'mobile':'desktop',ref:r};
-var b=JSON.stringify(p);fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true});}catch(x){}}
-try{if(!sessionStorage.getItem('rpe6v')){sessionStorage.setItem('rpe6v','1');send('visita');}}catch(x){}
-function nome(a){var e=a.getAttribute('data-ev');if(e)return e;var h=a.getAttribute('href')||'';
-if(/wa\.me|whatsapp/i.test(h))return 'whatsapp';
-if(/instagram\.com/i.test(h))return 'instagram';
-if(/forms\.gle|docs\.google\.com\/forms/i.test(h))return 'formulario_google';
-if(h.charAt(0)==='#')return 'aba_'+h.slice(1).replace(/[^a-z0-9_-]/gi,'');
-if(/^https?:/i.test(h)){try{var u=new URL(h);if(u.hostname!==location.hostname)return 'link_'+u.hostname.replace(/^www\./,'').replace(/[^a-z0-9]/gi,'_');}catch(x){}}
-return '';}
-d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button[data-ev]');if(!a)return;var n=nome(a);if(n)send(n);},true);
-var f=d.getElementById('lead');if(f)f.addEventListener('submit',function(){var er=d.getElementById('lead-err');if(er&&er.hidden){send('formulario_treinar_enviado');try{var g=function(n){return f.elements[n]?f.elements[n].value.trim():'';};var L={tipo:'lead'};['nome','insta','origem','tempo','melhorar','objetivo','treinador','comp','numeros','antes'].forEach(function(k){L[k]=g(k);});fetch(U,{method:'POST',mode:'no-cors',body:JSON.stringify(L),keepalive:true});}catch(x){}}});
-})();
-</script>
+
 <script>
 (function(){var f=document.getElementById('cs-frame');if(!f)return;
 function go(){if(location.hash==='#compare-se'&&!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'));}
@@ -765,5 +863,150 @@ addEventListener('message',function(e){if(e.origin!==location.origin||e.source!=
 })();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go]');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 </script>
+<script>
+(function(){var els=[].slice.call(document.querySelectorAll('#ev-up [data-end]')),n=new Date(),h=new Date(n.getFullYear(),n.getMonth(),n.getDate()),best=null;
+els.forEach(function(e){var d=new Date(e.getAttribute('data-end')+'T00:00:00');if(d>=h&&(!best||d<best.d))best={d:d,e:e}});
+var t=document.getElementById('cd-t'),dd=document.getElementById('cd-d');if(!t)return;
+if(!best){t.parentNode.parentNode.hidden=true;return}
+var days=Math.round((best.d-h)/864e5),w=Math.floor(days/7),r=days%7;
+t.textContent=(w?w+(w>1?' semanas':' semana'):'')+(w&&r?' e ':'')+(r?r+(r>1?' dias':' dia'):(w?'':'Hoje'));
+var w3=best.e.querySelector('h3');if(w3)document.getElementById('cd-n').textContent=w3.textContent;
+var wh=best.e.querySelector('.when');if(wh)dd.textContent=wh.textContent;})();
+</script>
+<script>
+(function(){var sh=document.getElementById('sheet');if(!sh)return;
+function tg(o){sh.hidden=!o;document.body.style.overflow=o?'hidden':'';[].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.setAttribute('aria-expanded',o?'true':'false')})}
+document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('[data-menu]');if(m){tg(sh.hidden);return}if(e.target.closest&&e.target.closest('#sheet a'))tg(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)});
+})();
+</script>
+
+<style id="tls">
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tl button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#0009;color:#fff;font:600 14px var(--condensed);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tl button.on{background:linear-gradient(180deg,#f0c24a,#a8801c);color:#000;border-color:#f0c24a;text-shadow:none;-webkit-text-stroke:0}
+.tf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tf label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.tf input,.tf select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#000b;color:#fff;font:500 16px var(--body)}
+.tr{font-size:30px;font-family:var(--condensed);color:#f0c24a;margin:8px 0}.tr small{font-size:14px;color:var(--muted);font-family:var(--body)}
+.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.tt th,.tt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}.tt th:first-child,.tt td:first-child{text-align:left}
+.tn{font-size:13px;color:var(--muted);margin-top:8px}
+.tap{margin-top:16px;padding:14px;border-radius:12px;border:1px solid #6bb6ff;background:linear-gradient(180deg,#0a1420,#06090d)}
+</style>
+<script id="tlj">
+(function(){var main=document.getElementById('conteudo')||document.body;
+var RC=[10,9.5,9,8.5,8,7.5,7,6.5,6],RT={1:[100,97.8,95.5,93.9,92.2,90.7,89.2,87.8,86.3],2:[95.5,93.9,92.2,90.7,89.2,87.8,86.3,85,83.7],3:[92.2,90.7,89.2,87.8,86.3,85,83.7,82.4,81.1],4:[89.2,87.8,86.3,85,83.7,82.4,81.1,79.9,78.6],5:[86.3,85,83.7,82.4,81.1,79.9,78.6,77.4,76.2],6:[83.7,82.4,81.1,79.9,78.6,77.4,76.2,75.1,73.9],7:[81.1,79.9,78.6,77.4,76.2,75.1,73.9,72.3,70.7],8:[78.6,77.4,76.2,75.1,73.9,72.3,70.7,69.4,68],9:[76.2,75.1,73.9,72.3,70.7,69.4,68,66.7,65.3],10:[73.9,72.3,70.7,69.4,68,66.7,65.3,64,62.6],11:[70.7,69.4,68,66.7,65.3,64,62.6,61.3,59.9],12:[68,66.7,65.3,64,62.6,61.3,59.9,58.6,57.4]};
+function pc(r,x){var i=RC.indexOf(x);return RT[r]&&i>=0?RT[r][i]/100:null}
+function n(v){var x=parseFloat(String(v).replace(',','.'));return isNaN(x)?null:x}
+function f(v,d){return (Math.round(v*Math.pow(10,d||1))/Math.pow(10,d||1)).toString().replace('.',',')}
+function rd(x,m){return Math.round(x/m)*m}
+function dots(s,b,t){var c=s=='M'?[-307.75076,24.0900756,-0.1918759221,0.0007391293,-0.000001093]:[-57.96288,13.6175032,-0.1126655495,0.0005158568,-0.0000010706];return t*500/(c[0]+c[1]*b+c[2]*b*b+c[3]*Math.pow(b,3)+c[4]*Math.pow(b,4))}
+function gl(s,b,t){var c=s=='M'?[1199.72839,1025.18162,0.00921]:[610.32796,1045.59282,0.03048];return t*100/(c[0]-c[1]*Math.exp(-c[2]*b))}
+function fld(id,l,ph){return '<label>'+l+'<input id="'+id+'" inputmode="decimal" placeholder="'+(ph||'')+'"></label>'}
+function sel(id,l,o){return '<label>'+l+'<select id="'+id+'">'+o.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select></label>'}
+var RPEO=[[10,'10 (limite)'],[9.5,'9,5'],[9,'9'],[8.5,'8,5'],[8,'8'],[7.5,'7,5'],[7,'7'],[6.5,'6,5'],[6,'6']],REPO=[];for(var q=1;q<=12;q++)REPO.push([q,q]);
+var T={pc:['Porcentagens','<div class="tf">'+fld('a1','1RM agachamento (kg)','200')+fld('a2','1RM supino (kg)','130')+fld('a3','1RM terra (kg)','240')+sel('a4','Arredondar para',[[2.5,'2,5 kg'],[1,'1 kg'],[5,'5 kg']])+'</div><div id="o"></div>',function(g){var u=+g('a4'),c=[['a1','Agachamento'],['a2','Supino'],['a3','Terra']].filter(function(x){return n(g(x[0]))}),o='';if(!c.length)return '<p class="tn">Digite ao menos um 1RM.</p>';o='<table class="tt"><tr><th>%</th>'+c.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'</tr>';for(var p=60;p<=100;p+=2.5)o+='<tr><td>'+f(p)+'%</td>'+c.map(function(x){return '<td><b>'+f(rd(n(g(x[0]))*p/100,u))+'</b></td>'}).join('')+'</tr>';return o+'</table>'}],
+rpe:['Carga pelo RPE','<div class="tf">'+fld('a1','1RM atual (kg)','190')+sel('a2','Repetições',REPO)+sel('a3','RPE',RPEO)+'</div><div id="o"></div>',function(g){var rm=n(g('a1')),p=pc(+g('a2'),+g('a3'));if(!rm||p==null)return '<p class="tn">Digite o 1RM.</p>';return '<div class="tr">'+f(rm*p)+' kg <small>('+f(p*100)+'% do 1RM)</small></div><p class="tn">Arredondando para 2,5 kg: <b>'+f(rd(rm*p,2.5))+' kg</b>. RPE 8 = sobravam 2 repetições; RPE 10 = nenhuma.</p>'}],
+rm:['1RM estimado','<div class="tf">'+fld('a1','Carga feita (kg)','140')+sel('a2','Repetições',REPO)+sel('a3','RPE feito',RPEO)+'</div><div id="o"></div>',function(g){var w=n(g('a1')),p=pc(+g('a2'),+g('a3'));if(!w||p==null)return '<p class="tn">Digite a carga feita.</p>';var r=+g('a2');return '<div class="tr">'+f(w/p)+' kg <small>pela tabela RPE × repetições</small></div><div class="tr" style="font-size:24px">'+f(w*(1+r/30))+' kg <small>pela fórmula de Epley (ignora o RPE)</small></div><p class="tn">Quanto menos repetições e mais perto do RPE 10, mais confiável a estimativa.</p>'}],
+dots:['Dots e IPF GL','<div class="tf">'+sel('a1','Sexo',[['M','Masculino'],['F','Feminino']])+fld('a2','Peso corporal (kg)','83')+fld('a3','Total (kg)','620')+'</div><div id="o"></div>',function(g){var b=n(g('a2')),t=n(g('a3'));if(!b||!t)return '<p class="tn">Digite o peso corporal e o total.</p>';return '<div class="tr">'+f(dots(g('a1'),b,t),2)+' <small>Dots</small></div><div class="tr" style="font-size:24px">'+f(gl(g('a1'),b,t),2)+' <small>IPF GL (powerlifting clássico)</small></div>'}],
+cv:['Kg e lb','<div class="tf">'+fld('a1','Valor','100')+sel('a2','Converter de',[['kg','kg para lb'],['lb','lb para kg']])+'</div><div id="o"></div>',function(g){var v=n(g('a1'));if(!v)return '';var r=g('a2')=='kg'?v*2.2046226218:v/2.2046226218;return '<div class="tr">'+f(r,2)+' '+(g('a2')=='kg'?'lb':'kg')+'</div>'}]};
+var D={pc:'Tabela simples de porcentagens do seu 1RM, de 60% a 100%, de 2,5 em 2,5. Só aplica a porcentagem sobre a sua carga máxima e arredonda, igual ao plano do aluno.',
+rpe:'Mostra qual carga usar para um número de repetições em um RPE (nota de esforço de 6 a 10). Usa a tabela RPE × repetições, de referência Mike Tuchscherer (RTS), a mesma da planilha da equipe.',
+rm:'Estima o seu 1RM a partir de uma série submáxima. Mostra dois resultados: pela tabela RPE × repetições (RTS) e pela fórmula de Epley, que não considera o RPE.',
+dots:'Dots é o coeficiente que permite comparar atletas de pesos corporais diferentes. O IPF GL é o usado pela IPF no powerlifting clássico. Os dois dão pontos a partir do peso corporal e do total.',
+cv:'Conversão rápida entre quilos e libras.'};
+Object.keys(T).forEach(function(k){var s=document.createElement('section');s.className='wrap block';s.id='t-'+k;s.hidden=true;
+s.innerHTML='<p class="muted" style="max-width:760px">'+D[k]+'</p><div class="tbx">'+T[k][1]+'</div>';main.appendChild(s);
+var b=s.querySelector('.tbx');function g(id){var e=b.querySelector('#'+id);return e?e.value:''}function up(){b.querySelector('#o').innerHTML=T[k][2](g)}
+[].forEach.call(b.querySelectorAll('input,select'),function(e){e.oninput=e.onchange=up});up()});
+})();
+</script>
+
+
+
+
+<style id="cxs">
+#caixas{box-sizing:border-box;width:calc(100% - 32px);max-width:1140px;margin:34px auto 60px;display:grid;gap:10px}
+#caixas .cxg{margin:18px 0 4px;font:700 14px var(--condensed);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+details.cx{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#16161a,#0b0b0d);overflow:hidden}
+details.cx[open]{border-color:#d41414}
+details.cx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 18px;background:linear-gradient(100deg,#000 0%,#190306 40%,#6a0810 78%,#c4121b 100%)}
+details.cx>summary::-webkit-details-marker{display:none}
+details.cx>summary .t{flex:1;min-width:0}
+details.cx>summary b{display:block;font:700 22px/1.1 var(--condensed);letter-spacing:.06em;text-transform:uppercase}
+details.cx>summary small{display:block;margin-top:4px;color:#e9d9d9;font:500 14px var(--body);letter-spacing:.02em}
+details.cx>summary .go{padding:8px 14px;border-radius:10px;background:linear-gradient(180deg,#ea2530,#a30c14);font:700 13px var(--condensed);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+details.cx[open]>summary .go:before{content:"Fechar"}details.cx:not([open])>summary .go:before{content:"Abrir"}
+details.cx{--a:#ea2530;--d:#190306;--m:#6a0810}
+details.cx.c-gold{--a:#f0c24a;--d:#1f1706;--m:#7a5a0a}details.cx.c-blue{--a:#6bb6ff;--d:#07131f;--m:#1b4f82}details.cx.c-green{--a:#4fd18b;--d:#06180f;--m:#146b3e}details.cx.c-pink{--a:#ff7ab8;--d:#1c0912;--m:#85265a}details.cx.c-purple{--a:#c78bff;--d:#12081c;--m:#5a2a8c}
+details.cx[open]{border-color:var(--a)}
+details.cx>summary{background:linear-gradient(100deg,#000 0%,var(--d) 40%,var(--m) 100%)!important}
+details.cx>summary .go{background:linear-gradient(180deg,var(--a),var(--m))!important;color:#000;text-shadow:none;-webkit-text-stroke:0}
+details.cx>summary b{color:var(--a)}
+details.cx .cxb{padding:6px 0 18px}
+details.cx .cxb>section{width:100%;margin:0;padding-left:clamp(14px,3vw,28px);padding-right:clamp(14px,3vw,28px)}
+details.cx .cxb>section>h2:first-child{display:none}
+details.cx .cxb .wrap{width:100%}details.cx .cxb>.wrap.block{padding:18px clamp(14px,3vw,28px) 4px!important}
+@media(max-width:600px){details.cx>summary{padding:16px 14px}details.cx>summary b{font-size:19px}details.cx>summary .go{padding:7px 11px}}
+</style>
+<script id="cxj">
+(function(){var d=document,home=d.getElementById('inicio');if(!home)return;
+var G=[['A equipe',[['como-funciona','Como funciona','Como é o trabalho, do primeiro contato ao treino'],['equipe','Treinadores','Quem treina a equipe'],['atletas','Atletas','Conheça os atletas da RPE6']]],
+['Competições',[['federados','Federados','Resultados e títulos em federações'],['federacoes','Amadores','Campeonatos e eventos amadores'],['eventos','Calendário da equipe','Próximos campeonatos e eventos']]],['Ferramentas',[['compare-se','Compare-se','Compare sua marca com a base de atletas'],['t-pc','Porcentagens','Tabela de 60% a 100% do seu 1RM'],['t-rpe','Carga pelo RPE','Qual carga usar em cada RPE'],['t-rm','1RM estimado','Estimativa a partir de uma série submáxima'],['t-dots','Dots e IPF GL','Pontos para comparar atletas de pesos diferentes'],['t-cv','Kg e lb','Conversão rápida']]],
+['Mais',[['app','Aplicativo da equipe','Rankings, recordes, PRs e interação da equipe'],['academy','RPE6 Strength Academy','Cursos e conteúdo para treinadores'],['contato','Contato','Fale com a equipe']]]];
+var CL={'como-funciona':'c-blue',equipe:'c-pink',atletas:'c-purple',federados:'c-red',federacoes:'c-gold',eventos:'c-blue','compare-se':'c-green','t-pc':'c-gold','t-rpe':'c-pink','t-rm':'c-blue','t-dots':'c-purple','t-cv':'c-green',app:'c-purple',academy:'c-green',contato:'c-red'},HC=['c-red','c-gold','c-blue','c-green'];var wrap=d.createElement('div');wrap.id='caixas';var boxes=[];
+(function(){var u=d.getElementById('ultimos');if(!u)return;var ps=[].slice.call(u.querySelectorAll('p.eyebrow')),rc=ps.filter(function(p){return /Reconhecimentos/.test(p.textContent)})[0];if(!rc)return;var cards=rc.nextElementSibling;
+var ev=[['Daniel Rodrigues','425 → 455 kg','+30 kg','+7,1%'],['Bianca Pimenta','165 → 175 kg','+10 kg','+6,1%'],['Victor Mancilha','355 → 375 kg','+20 kg','+5,6%']];
+var card=d.createElement('div');card.className='card';card.innerHTML='<p class="when">Evolução do mês · dez/2026 (parcial)</p><h3>Evolução do mês</h3>'+ev.map(function(e,i){return '<p style="margin:0 0 6px"><b>'+(i+1)+'. '+e[0]+'</b> <span class="muted">'+e[1]+' · '+e[2]+' · </span><b>'+e[3]+'</b></p>'}).join('')+'<p class="muted" style="margin:8px 0 0">Maior evolução percentual do total no mês, entre os atletas da equipe.</p>';
+cards.appendChild(card);
+var w=d.createElement('div');w.className='wrap block';w.id='homenagens';w.style.padding='40px 24px 24px';
+rc.textContent='Quem se destacou';w.appendChild(rc);w.appendChild(cards);u.after(w)})();
+var hb=[].slice.call(home.children).filter(function(e){return e.classList.contains('wrap')&&e.classList.contains('block')}).slice(1);
+var HM=[['Últimos campeonatos','Resultados recentes da equipe'],['Homenagens aos atletas','Atleta do mês, lift do mês e evolução do mês'],['Como funciona em 4 passos','Do primeiro contato ao acompanhamento semanal'],['Práticas da equipe','Comunidade, conteúdo e suporte nos campeonatos']];
+if(hb.length){var h0=d.createElement('p');h0.className='cxg';h0.textContent='Novidades e prática da equipe';wrap.appendChild(h0);
+hb.forEach(function(e,i){var m=HM[i]||['Mais','']; var x=d.createElement('details');x.className='cx';x.id='cx-h'+i;
+x.innerHTML='<summary><span class="t"><b>'+m[0]+'</b><small>'+m[1]+'</small></span><span class="go"></span></summary><div class="cxb"></div>';
+var hh=e.querySelector('h2');if(hh&&i!==0)hh.style.display='none';
+x.querySelector('.cxb').appendChild(e);x.classList.add(HC[i%4]);wrap.appendChild(x);boxes.push(x)})}
+G.forEach(function(g){var h=d.createElement('p');h.className='cxg';h.textContent=g[0];wrap.appendChild(h);
+g[1].forEach(function(b){var s=d.getElementById(b[0]);if(!s)return;var x=d.createElement('details');x.className='cx';x.id='cx-'+b[0];
+x.innerHTML='<summary><span class="t"><b>'+b[1]+'</b><small>'+b[2]+'</small></span><span class="go"></span></summary><div class="cxb"></div>';
+x.querySelector('.cxb').appendChild(s);s.hidden=false;x.classList.add(CL[b[0]]||'c-red');wrap.appendChild(x);boxes.push(x)})});
+home.appendChild(wrap);
+boxes.forEach(function(x){x.addEventListener('toggle',function(){if(x.open){boxes.forEach(function(o){if(o!==x)o.open=false});var f=x.querySelector('iframe[data-src]');if(f&&!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-src'))}})});
+function sync(){var id=(location.hash||'#inicio').slice(1),el=d.getElementById(id);
+boxes.forEach(function(x){var s=x.querySelector('.cxb>section');if(s)s.hidden=false});home.hidden=false;
+if(!el||id==='inicio'){return}
+var box=el.closest&&el.closest('details.cx');if(box){box.open=true;setTimeout(function(){box.scrollIntoView({block:'start'})},60)}}
+window.addEventListener('hashchange',sync);sync();
+})();
+</script>
+<style id="btg">
+.btn{background:linear-gradient(180deg,#f23542 0%,#c4121b 55%,#8e0a12 100%)!important;border:1px solid #ff5a63!important;border-radius:12px;box-shadow:0 8px 24px rgba(212,20,20,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,20,20,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:linear-gradient(135deg,#1d1d26 0%,#2a0b12 55%,#5a0d16 100%)!important;border:1px solid #f0c24a!important;box-shadow:0 8px 24px rgba(240,194,74,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.ghost:hover{box-shadow:0 12px 30px rgba(240,194,74,.28)}
+.cta-button{border-radius:12px;background:linear-gradient(110deg,#ff3340,#c4121b 55%,#7a0910)!important;box-shadow:0 8px 24px rgba(212,20,20,.4)}
+.cards .card{background:linear-gradient(180deg,#18181e,#0c0c0f);border:1px solid #ffffff22;border-radius:14px;border-top:3px solid #ea2530}
+.cards .card:nth-child(4n+2){border-top-color:#f0c24a}.cards .card:nth-child(4n+3){border-top-color:#6bb6ff}.cards .card:nth-child(4n+4){border-top-color:#4fd18b}
+.cards .card .big{background:linear-gradient(180deg,#fff,#f0c24a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none}
+.eyebrow{background:linear-gradient(90deg,#ff5a63,#f0c24a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none}
+.tabbar{background:linear-gradient(180deg,#141418,#050506)}
+.fab-t{background:linear-gradient(180deg,#f23542,#a30c14)!important;border-radius:14px;border:1px solid #ff5a63;box-shadow:0 8px 22px rgba(212,20,20,.5),inset 0 1px 0 rgba(255,255,255,.25)!important}
+</style>
+<style id="aph">
+.aph{display:grid;gap:12px;margin:22px 0 10px}
+.apc{padding:18px;border-radius:16px;border:1px solid var(--c);background:linear-gradient(135deg,#0a0a0d 0%,#121217 55%,color-mix(in srgb,var(--c) 28%,#0a0a0d) 100%);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 18%,transparent)}
+.apc small{display:block;font:700 12px var(--condensed);letter-spacing:.16em;color:var(--c)}
+.apc b{display:block;margin:6px 0 8px;font:700 26px/1.05 var(--condensed);letter-spacing:.04em;text-transform:uppercase}
+.apc p{margin:0;color:#d6d2ce;font-size:16px;line-height:1.45}
+@media(min-width:860px){.aph{grid-template-columns:1.2fr 1fr 1fr}}
+.nxt{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#f23542,#a30c14);font:700 12px var(--condensed);letter-spacing:.1em;vertical-align:middle;text-shadow:none;-webkit-text-stroke:0}
+</style>
+<script>
+(function(){var h=new Date();h.setHours(0,0,0,0);var best=null;[].forEach.call(document.querySelectorAll('#ev-up>div[data-end]'),function(e){var d=new Date(e.getAttribute('data-end')+'T00:00:00');if(d>=h&&(!best||d<best.d))best={d:d,e:e}});
+if(best){var w=best.e.querySelector('.when');if(w){var n=Math.round((best.d-h)/864e5);w.insertAdjacentHTML('beforeend','<span class="nxt">PRÓXIMO'+(n>0?' · em '+n+(n>1?' dias':' dia'):' · HOJE')+'</span>')}}})();
+</script>
+<style id="perf">.hero .wrap>*{animation-duration:.35s!important;animation-delay:0s!important}.js .hm .w>span{transition-duration:.45s!important;transition-delay:calc(var(--i)*.05s)!important}</style>
 </body>
 </html>
