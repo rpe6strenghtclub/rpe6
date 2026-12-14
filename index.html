@@ -272,6 +272,10 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
 .duv .opt{font-weight:400;color:var(--muted)}
 .duv .sub{color:var(--muted)}
 .duv .sub a{color:var(--redt)}
+.lead-form fieldset{border:1px solid #444;padding:14px 16px;margin:0;display:grid;gap:10px;min-width:0}
+.lead-form legend{padding:0 8px;font-weight:600}
+.lead-form label.chk{display:flex;gap:10px;align-items:center;font-weight:400}
+.lead-form label.chk input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:#ea2530}
 .lead-form .opt{font-weight:400;color:var(--muted)}
 @media (min-width:761px){
 .hero{flex-direction:column;align-items:stretch;min-height:0;background:#000}
@@ -691,16 +695,29 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <p class="muted" id="ev-empty" hidden>Nenhum evento marcado por enquanto. Quer levar um evento de força para a sua academia ou cidade? Preencha o formulário abaixo.</p></div>
 <div class="fedblock"><h3>Vamos conversar sobre o seu evento</h3><p class="muted" style="max-width:700px">Tem uma academia, empresa, festival ou ação esportiva e quer levar um evento de força para ela? Vamos construir juntos o próximo grande evento do Vale do Paraíba.</p><form class="lead-form" id="evform" novalidate>
 <h3>Quero produzir um evento</h3>
-<p class="muted">Conte o básico. As respostas vão na sua mensagem de WhatsApp para o Gabriel, e ele responde com o melhor caminho para o seu evento.</p>
+<p class="muted">Conte como imagina o seu evento. As respostas vão na sua mensagem de WhatsApp para o Gabriel, e ele responde com o melhor caminho. Preencha o que souber, o resto a gente conversa.</p>
 <label>Seu nome<input name="nome" autocomplete="name" required></label>
-<label>Academia, empresa ou organização <span class="opt">(opcional)</span><input name="org"></label>
+<label>Qual é a sua função?<input name="papel" placeholder="Ex.: dono da academia, organizador, representante da equipe" required></label>
+<label>O que o evento vai representar?<input name="rep" placeholder="Ex.: uma academia, uma equipe, um projeto, uma empresa" required></label>
+<label>Nome do evento <span class="opt">(se já tiver)</span><input name="nomeev" placeholder="Ex.: Copa da minha academia"></label>
 <label>Cidade do evento<input name="cidade" required></label>
-<label>Que tipo de evento você tem em mente?<select name="tipo"><option value="">Escolha uma opção</option><option>Campeonato de powerlifting</option><option>Campeonato de supino</option><option>Campeonato de terra</option><option>Festival ou ação esportiva com força</option><option>Ainda não sei, quero conversar</option></select></label>
+<label>Local <span class="opt">(opcional)</span><input name="local" placeholder="Ex.: ginásio, academia, espaço de eventos. Ou: ainda estou procurando"></label>
+<label>Que tipo de evento você quer fazer?<select name="mod"><option value="">Escolha uma opção</option><option>Powerlifting completo (agachamento, supino e terra)</option><option>Supino e terra</option><option>Somente supino</option><option>Somente terra</option><option>Somente agachamento</option><option>Ainda não sei, quero orientação</option></select></label>
+<label>Você já organizou algum evento? <span class="opt">(opcional)</span><select name="exp"><option value="">Escolha uma opção</option><option>Sim, com a RPE6</option><option>Sim, por conta própria ou com outra equipe</option><option>Não, será o primeiro</option></select></label>
+<fieldset><legend>O que você precisa da equipe? <span class="opt">(marque quantos quiser)</span></legend>
+<label class="chk"><input type="checkbox" name="n" value="Organização geral do evento"> Organização geral do evento</label>
+<label class="chk"><input type="checkbox" name="n" value="Arbitragem"> Arbitragem</label>
+<label class="chk"><input type="checkbox" name="n" value="Equipamentos (barras, anilhas, racks, bancos)"> Equipamentos (barras, anilhas, racks, bancos)</label>
+<label class="chk"><input type="checkbox" name="n" value="Inscrições e planilha do dia da prova"> Inscrições e planilha do dia da prova</label>
+<label class="chk"><input type="checkbox" name="n" value="Divulgação do evento"> Divulgação do evento</label>
+<label class="chk"><input type="checkbox" name="n" value="Ainda não sei, quero orientação"> Ainda não sei, quero orientação</label>
+</fieldset>
 <label>Data prevista <span class="opt">(opcional)</span><input name="data" placeholder="Ex.: março de 2027"></label>
 <label>Quantos atletas você espera? <span class="opt">(opcional)</span><select name="atletas"><option value="">Não sei ainda</option><option>Até 30</option><option>De 30 a 60</option><option>Mais de 60</option></select></label>
-<label>Como podemos ajudar?<textarea name="ajuda" rows="3" placeholder="Ex.: preciso de arbitragem, organização das inscrições e da planilha do dia" required></textarea></label>
+<label>Já tem patrocínio ou orçamento definido? <span class="opt">(opcional)</span><select name="verba"><option value="">Escolha uma opção</option><option>Sim</option><option>Ainda estou vendo</option><option>Ainda não</option></select></label>
+<label>Quer contar mais alguma coisa? <span class="opt">(opcional)</span><textarea name="mais" rows="3"></textarea></label>
 <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-<p class="err" role="alert" hidden>Preencha o nome, a cidade e como podemos ajudar.</p>
+<p class="err" role="alert" hidden>Preencha o seu nome, a sua função, o que o evento vai representar e a cidade.</p>
 </form><div class="row"><a class="btn ghost" href="https://www.instagram.com/rpe6.strengthclub">Instagram da equipe</a></div></div>
 </section>
 <section class="panel wrap block" id="academy">
@@ -902,9 +919,12 @@ window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n'))
 <script>
 (function(){var f=document.getElementById('evform');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return f.elements[n].value.trim();},er=f.querySelector('.err');
-if(!g('nome')||!g('cidade')||!g('ajuda')){er.hidden=false;return;}er.hidden=true;
-var l=['Olá, Gabriel! Quero produzir um evento de força com a RPE6 Strength Club.','','Nome: '+g('nome')];
-if(g('org'))l.push('Organização: '+g('org'));l.push('Cidade: '+g('cidade'));if(g('tipo'))l.push('Tipo de evento: '+g('tipo'));if(g('data'))l.push('Data prevista: '+g('data'));if(g('atletas'))l.push('Atletas esperados: '+g('atletas'));l.push('Como podem ajudar: '+g('ajuda'));
+if(!g('nome')||!g('papel')||!g('rep')||!g('cidade')){er.hidden=false;return;}er.hidden=true;
+var l=['Olá, Gabriel! Quero produzir um evento de força com a RPE6 Strength Club.','','Nome: '+g('nome'),'Função: '+g('papel'),'O evento vai representar: '+g('rep')];
+if(g('nomeev'))l.push('Nome do evento: '+g('nomeev'));l.push('Cidade: '+g('cidade'));if(g('local'))l.push('Local: '+g('local'));
+if(g('mod'))l.push('Tipo de evento: '+g('mod'));if(g('exp'))l.push('Já organizou evento: '+g('exp'));
+var n=[].slice.call(f.querySelectorAll('input[name=n]:checked')).map(function(c){return c.value});if(n.length)l.push('Precisa da equipe: '+n.join('; '));
+if(g('data'))l.push('Data prevista: '+g('data'));if(g('atletas'))l.push('Atletas esperados: '+g('atletas'));if(g('verba'))l.push('Patrocínio ou orçamento: '+g('verba'));if(g('mais'))l.push('Mais detalhes: '+g('mais'));
 window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-treinador]");if(!a)return;var s=document.querySelector("#lead [name=treinador]");if(s)s.value=a.getAttribute("data-treinador")});</script>
@@ -1091,5 +1111,15 @@ details.cx>summary b{font-family:'Anton',sans-serif!important;font-weight:400!im
 <script id="rmp">(function(){var R=[['#ffc2c6','#f0606b','#d94a55','#2b0d10'],['#ffa3a9','#e24b57','#c93a45','#250a0d'],['#ff8a92','#d03b47','#b72c38','#200809'],['#ff737c','#bd2f3b','#a41f2b','#1d0709'],['#ff626b','#a82431','#8f1621','#1a0608'],['#ff565f','#931a27','#790f1b','#160507'],['#ff4a54','#7e1220','#630a15','#120405']];
 var w=document.getElementById('caixas');if(!w)return;var g=[],cur=null;[].forEach.call(w.children,function(c){if(c.classList.contains('cxg')){cur=[];g.push(cur)}else if(c.matches&&c.matches('details.cx')&&cur)cur.push(c)});
 g.forEach(function(arr){var n=arr.length;arr.forEach(function(x,i){var l=Math.max(0,Math.min(6,7-n+i)),c=R[l];x.style.setProperty('--a',c[0]);x.style.setProperty('--g1',c[1]);x.style.setProperty('--m',c[2]);x.style.setProperty('--d',c[3])})})})();</script>
+<style id="lfs">
+.lead-form{background:linear-gradient(180deg,#18181e,#0c0c0f);border:1px solid #ffffff22;border-top:3px solid #ea2530;border-radius:16px;box-shadow:0 14px 36px rgba(212,20,20,.14)}
+.lead-form input,.lead-form textarea,.lead-form select{border-radius:10px;border-color:#ffffff30;transition:border-color .2s ease,box-shadow .2s ease}
+.lead-form input:focus,.lead-form textarea:focus,.lead-form select:focus{outline:0;border-color:#ff5a63;box-shadow:0 0 0 3px rgba(255,90,99,.25)}
+.lead-form fieldset{border-radius:12px;border-color:#ffffff30}
+.lead-form label.chk{padding:10px 14px;border:1px solid #ffffff22;border-radius:12px;background:linear-gradient(180deg,#18181e,#0c0c0f);cursor:pointer;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.lead-form label.chk:has(input:checked){border-color:#ff5a63;background:linear-gradient(135deg,#3a0d13 0%,#6b0f19 100%);box-shadow:0 6px 18px rgba(212,20,20,.3)}
+.lead-form h3{background:linear-gradient(90deg,#fff,#ff8a92);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:no-preference){.lead-form{animation:lfin .7s cubic-bezier(.2,.7,.2,1) both}.lead-form label.chk:active{transform:scale(.98)}@keyframes lfin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}}
+</style>
 </body>
 </html>
