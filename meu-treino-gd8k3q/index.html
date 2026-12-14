@@ -53,11 +53,11 @@ main{padding:16px 0}
 .ex{border-radius:16px;margin-bottom:12px;overflow:hidden;border:1px solid #232326;background:#0b0b0c}
 .exh{padding:12px 14px 10px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 26%,#0b0b0c) 0,#0b0b0c 70%);border-bottom:1px solid #1d1d20;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .chip{display:inline-block;font:700 11px Inter;padding:2px 8px;border-radius:6px;background:var(--c);color:#fff;margin-bottom:5px}
-.exh h3{font-size:22px}.eq{font-size:12px;color:#b8b8bd;margin-top:2px}
+.exh h3{font-size:30px;line-height:1}.eq{display:inline-block;font:700 15px Inter;color:#fff;margin-top:6px;padding:2px 10px;border-radius:7px;background:#ffffff14;border:1px solid #ffffff22}.chip{font-size:12px;padding:3px 10px}
 .e1{text-align:right;flex:none}.e1 small{display:block;font-size:11px;color:var(--mu)}.e1 b{font:700 22px Oswald;color:var(--gd)}
-.rx{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
-.rx span{font-size:13px;padding:4px 10px;border-radius:8px;background:#151518;border:1px solid #26262a}
-.rx span b{font-family:Oswald;font-size:15px;color:#fff}
+.rx{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0}.rx::before{content:'PEDIDO';flex:0 0 100%;font:700 11px Inter;color:var(--c);letter-spacing:.5px}
+.rx span{font-size:16px;font-weight:500;padding:8px 14px;border-radius:8px;background:#151518;border:1px solid #26262a}
+.rx span b{font-family:Oswald;font-size:26px;line-height:1.1;color:#fff}
 .rx .k{border-color:color-mix(in srgb,var(--c) 55%,#000);background:color-mix(in srgb,var(--c) 14%,#000)}
 .sets{padding:8px 14px 4px}
 .sh,.st{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;align-items:center}
@@ -111,6 +111,9 @@ details.ex2 p{margin:-4px 14px 12px;font-size:14px;color:#d2d2d6;border-left:2px
 footer{color:var(--mu);font-size:13px;padding:10px 0 30px;border-top:1px solid var(--ln);margin-top:10px}
 @media(max-width:640px){.wk{text-align:left}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-height:48px}}
 @media(prefers-reduced-motion:no-preference){.ex{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.sim{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #2a4a8a;background:linear-gradient(180deg,#16264a,#0b1326);color:#9fc0ff;font-weight:600;font-size:14px}.sim[aria-pressed=true]{background:linear-gradient(180deg,#4a7fe0,#2f5bb8);color:#fff;border-color:#7ba3f0}
+.wb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.simb{display:none;margin-top:8px;background:#0b1322;border:1px solid #213a66;border-left:4px solid var(--bl);border-radius:10px;padding:8px 12px;font-size:13px;color:#d3def5}.simb.on{display:block}
 </style></head><body>
 <div class="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -132,7 +135,7 @@ footer{color:var(--mu);font-size:13px;padding:10px 0 30px;border-top:1px solid v
   <div class="card" style="--c:var(--gd)"><div class="ct">Metas</div><div id="goals"></div></div>
  </div>
 </div></header>
-<div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><button id="wprev" aria-expanded="false">Outras semanas</button></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div></div></div>
+<div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><div class="wb"><button class="sim" id="simbtn" aria-pressed="false">Simular treino preenchido</button><button id="wprev" aria-expanded="false">Outras semanas</button></div></div><div class="simb" id="simb"><b>Modo simulado.</b> Dados de exemplo preenchidos como se você tivesse feito o treino: reps feitas, RPE feito e observações. Nada disso é salvo no seu treino real. Toque de novo no botão para sair.</div><div id="wlist" hidden></div><div id="wnote" class="wn"></div></div></div>
 <nav><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div></nav>
 <main class="wrap"><div id="day"></div>
 
@@ -200,9 +203,17 @@ const D21=[
  ["Sáb","Sábado","SBD","Bench terciário, squat primário e deadlift secundário",[E(2,0),E(2,1),E(3,0),E(3,1)]],
  ["Dom","Domingo","Day off","",[]]];
 const WDATA={'21/12/26':D21,'14/12/26':D14,'07/12/26':D07};
-let D=D14;const CUR='14/12/26';const WEEKS=['21/12/26','14/12/26','07/12/26'];const PER={'21/12/26':[1,1,3],'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=CUR;const K=(...a)=>'rpe6tr|'+WK+'|'+a.join('|');
+let D=D14;const CUR='14/12/26';const WEEKS=['21/12/26','14/12/26','07/12/26'];const PER={'21/12/26':[1,1,3],'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=CUR;let DEMO=false;const K=(...a)=>(DEMO?'rpe6sim|':'rpe6tr|')+WK+'|'+a.join('|');
 const SEED={};{const w='rpe6tr|14/12/26|0|';SEED[w+'0|0']={kg:'255',r:'1',ok:true};for(let i=1;i<5;i++)SEED[w+'0|'+i]={kg:'205',r:'5',ok:true};for(let i=0;i<3;i++)SEED[w+'1|'+i]={kg:'130',r:'5',ok:true};for(let i=0;i<4;i++){SEED[w+'2|'+i]={ok:true};SEED[w+'3|'+i]={ok:true}}SEED[w+'1|obs']='Feito 3x5 com 130.';SEED[w+'2|obs']='Carga não anotada.';SEED[w+'3|obs']='Carga não anotada.'}
-const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}return v??(SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null)};
+const SIMC={};
+const SL={'Cadeira Flexora':45,'Cadeira Extensora':55,'Remada Aberta':60,'Puxada Aberta':55,'Rosca Direta':30,'Triceps Francês':30,'Crucifixo Inverso':25,'Crucifixo Inclinado 30°':14,'Triceps Testa':30,'Hack Linear':100,'Incline Bench Press':80,'High Bar Squat':100,'Desenvolvimento Máquina':100};
+const SO={'Conventional Deadlift':'Saiu do chão rápido, lockout firme. Cinto na 255.','High Bar Squat':'Profundidade boa, descida controlada. Última série mais pesada.','Cadeira Flexora':'Sem carga anotada, vou registrar na próxima.','Cadeira Extensora':'Pausa de 1s no topo, joelho ok.','Bench Press':'Barra rápida, pausa no peito certinha.','Remada Aberta':'Escápulas juntas, sem roubar.','Puxada Aberta':'Cotovelo na costela, boa contração.','Rosca Direta':'Descida lenta, sem balançar.','Close Grip Bench Press':'Cotovelos junto ao corpo, tríceps trabalhou bem.','Desenvolvimento Máquina':'Costas no encosto o tempo todo.','Triceps Francês':'Alongamento bom, cotovelo fechado.','Crucifixo Inverso':'Sem encolher o trapézio.','Low Bar Squat':'Barra estável, peso no meio do pé.','Stiff Deadlift':'Posterior bem alongado, coluna neutra.','Long Pause Bench Press':'Pausa de 3s sem afundar, subida forte.','Incline Bench Press':'Quadril no banco, pausa de 1s.','Triceps Testa':'Braços parados, descida controlada.','Crucifixo Inclinado 30°':'Peito estufado, máxima amplitude.','Hack Linear':'Pés baixos, quadríceps queimando.'};
+function ensureSim(w){if(SIMC[w])return SIMC[w];const o={};(WDATA[w]||[]).forEach((d,di)=>d[4].forEach((e,ei)=>{let n=0;e[3].forEach(l=>{const ns=parseInt(l[0])||1;for(let i=0;i<ns;i++){const kgp=String(l[2]||'').replace(',','.');let kg=parseFloat(kgp);if(/-/.test(kgp)){const q=kgp.split('-').map(Number);kg=(q[0]+q[1])/2}if(isNaN(kg))kg=SL[e[0]]||40;
+ const rp=String(l[1]);const r=/-/.test(rp)?Math.round((+rp.split('-')[0]+ +rp.split('-')[1])/2):parseInt(rp)||8;
+ let rpe=parseFloat(String(l[3]||'').replace(',','.'));if(isNaN(rpe))rpe=e[1]==='A'?9:Math.min(9,7.5+i*0.5);
+ o['rpe6sim|'+w+'|'+di+'|'+ei+'|'+n]={kg:String(kg).replace('.',','),r:String(r),rpe:String(rpe).replace('.',','),ok:true};n++}});
+ o['rpe6sim|'+w+'|'+di+'|'+ei+'|obs']=SO[e[0]]||'Série tranquila, técnica boa.'}));SIMC[w]=o;return o}
+const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{const v=parseFloat(String(s||'').replace(',','.'));return isNaN(v)?null:v};
@@ -267,6 +278,8 @@ function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textC
  document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
  document.getElementById('wnote').textContent={'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w];
  wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0)}
+const sb=document.getElementById('simbtn'),sbn=document.getElementById('simb');
+sb.onclick=()=>{DEMO=!DEMO;sb.setAttribute('aria-pressed',DEMO);sb.textContent=DEMO?'Sair da simulação':'Simular treino preenchido';sbn.classList.toggle('on',DEMO);drawTabs();show(cur)};
 wp.onclick=()=>{wl.hidden=!wl.hidden;wp.setAttribute('aria-expanded',!wl.hidden)};
 wl.onclick=e=>{const b=e.target.closest('[data-w]');if(b)setWeek(b.dataset.w)};
 setWeek(CUR);
