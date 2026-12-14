@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Pagamento da consultoria | RPE6 Strength Club</title>
+<style>@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/anton-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/barlow-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/barlow-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/barlow-600.woff2) format('woff2');
+}
+:root{--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Barlow',system-ui,sans-serif;font-size:18px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1;margin:0;font-weight:400;letter-spacing:.01em}
+p{margin:0 0 16px}
+.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px;max-width:1160px;margin:0 auto}
+.bar img{height:44px;width:auto}
+.safe{font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3b8;border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px;background:linear-gradient(180deg,#18181e,#0c0c0f)}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 72px}
+.eyebrow{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px;background:linear-gradient(90deg,#ff5a63,#e8c872);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;text-align:center;font-family:'Anton',sans-serif;font-weight:400;font-size:21px;letter-spacing:.08em;text-transform:uppercase;padding:16px 30px;color:#fff;background:linear-gradient(180deg,#f23542 0%,#c4121b 55%,#8e0a12 100%);border:1px solid #ff5a63;border-radius:12px;box-shadow:0 8px 24px rgba(212,20,20,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,20,20,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:linear-gradient(135deg,#1d1d26 0%,#2a0b12 55%,#5a0d16 100%);border:1px solid #c9505f;box-shadow:0 8px 24px rgba(212,20,20,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid #ffffff22;min-height:480px;display:flex;align-items:flex-end;background:#000}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.82) 45%,rgba(0,0,0,.25) 85%),linear-gradient(to right,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 70%)}
+.hero>div{position:relative;z-index:2;padding:34px 32px;max-width:700px}
+.hero h1{font-size:clamp(46px,8vw,84px);margin:0 0 12px;text-shadow:0 4px 22px rgba(0,0,0,.8)}
+.hero p{margin:0;color:#E4E4E4;font-size:20px}
+.sec{display:flex;align-items:center;gap:14px;margin:48px 0 20px;font-size:clamp(28px,4vw,38px);padding-bottom:12px;border-bottom:2px solid;border-image:linear-gradient(90deg,#ff4a54,#e8c872 55%,transparent) 1;text-shadow:0 2px 14px rgba(255,60,70,.35)}
+.sec:before{content:"";flex:none;width:8px;height:32px;border-radius:3px;background:linear-gradient(180deg,#ff4a54,#a30c14)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.plan{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 22px 22px;border-radius:16px;border:1px solid #ffffff22;border-top:4px solid var(--c);background:linear-gradient(180deg,#18181e,#0c0c0f);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 14%,transparent)}
+.plan h3{font-size:32px;color:var(--c)}
+.plan .price{font-family:'Anton',sans-serif;font-size:48px;line-height:1;margin:6px 0 0;background:linear-gradient(180deg,#fff,#ff8a92);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.plan .price small{font-family:'Barlow',sans-serif;font-size:16px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-left:4px}
+.plan .cash{margin:0;color:var(--muted)}
+.plan .inst{margin:0 0 6px;display:inline-block;align-self:flex-start;padding:5px 12px;border-radius:999px;font-weight:600;font-size:15px;color:#fff;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 16%,#0c0c0f)}
+.plan .inst.none{visibility:hidden}
+.plan .btn{margin-top:auto}
+.plan.best{box-shadow:0 14px 36px rgba(255,74,84,.28);border-color:#ff4a5466}
+.tag{position:absolute;top:-14px;right:16px;padding:5px 14px;border-radius:999px;font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#f23542,#a30c14);border:1px solid #ff5a63;box-shadow:0 6px 16px rgba(212,20,20,.45)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;border:1px solid #ffffff22;background:linear-gradient(180deg,#18181e,#0c0c0f);font-size:19px}
+.steps li>b{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-weight:400;font-size:22px;color:#fff;background:linear-gradient(180deg,#f23542,#a30c14);box-shadow:0 4px 14px rgba(212,20,20,.45)}
+.fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:22px 24px;border-radius:16px;border:1px solid #ffffff22;border-top:4px solid #e8c872;background:linear-gradient(180deg,#18181e,#0c0c0f)}
+.fin p{margin:0;font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(24px,4vw,32px)}
+.note{margin:30px 0 0;font-size:16px;color:var(--muted)}
+@media (max-width:640px){.hero{display:block;min-height:0}.hero>img{position:static;height:auto;aspect-ratio:16/10}.hero:before{display:none}.hero>div{padding:22px 20px 26px;background:#000}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (max-width:640px){.plans{grid-template-columns:1fr}.btn{width:100%}.hero{min-height:380px}.hero>div{padding:26px 20px}.safe{font-size:12px;padding:5px 10px}}
+</style></head><body>
+<header><div class="bar"><img src="assets/logo-sm.jpg" width="160" height="177" alt="RPE6 Strength Club"><span class="safe">Pagamento seguro</span></div></header>
+<main>
+<section class="hero"><img src="assets/consultoria-fundo.jpg" width="1920" height="1080" alt="Gabriel Duques e alunos da RPE6 sorrindo durante um campeonato"><div><p class="eyebrow">Consultoria online</p><h1>Gabriel Duques</h1><p>Escolha o seu plano e faça o pagamento em ambiente seguro do Asaas, por <b>Pix, boleto ou cartão de crédito</b>.</p></div></section>
+<h2 class="sec">Escolha o seu plano</h2>
+<div class="plans">
+<div class="plan" style="--c:#ff9aa0"><h3>Mensal</h3><div class="price">R$&nbsp;159,00</div><p class="cash">Pagamento único à vista</p><span class="inst none">&nbsp;</span><a class="btn" href="https://www.asaas.com/000/c/lo2l73yz4r8v4lb7" target="_blank" rel="noopener noreferrer">Pagar agora</a></div>
+<div class="plan" style="--c:#ff737c"><h3>Trimestral</h3><div class="price">R$&nbsp;444,90</div><p class="cash">Pagamento único à vista</p><span class="inst">Ou 3x de R$&nbsp;148,30</span><a class="btn" href="https://www.asaas.com/000/c/i829yoxajj3zcybo" target="_blank" rel="noopener noreferrer">Pagar agora</a></div>
+<div class="plan" style="--c:#ff565f"><h3>Semestral</h3><div class="price">R$&nbsp;799,00</div><p class="cash">Pagamento único à vista</p><span class="inst">Ou 6x de R$&nbsp;133,17</span><a class="btn" href="https://www.asaas.com/000/c/547s2edhdo8o8gqw" target="_blank" rel="noopener noreferrer">Pagar agora</a></div>
+<div class="plan best" style="--c:#ff3a46"><span class="tag">Mais vantajoso</span><h3>Anual</h3><div class="price">R$&nbsp;1.499,00</div><p class="cash">Pagamento único à vista</p><span class="inst">Ou 12x de R$&nbsp;124,92</span><a class="btn" href="https://www.asaas.com/000/c/d9ckn713cszx9wb1" target="_blank" rel="noopener noreferrer">Pagar agora</a></div>
+</div>
+<h2 class="sec">Depois do pagamento</h2>
+<ol class="steps"><li><b>1</b><span>Escolha o plano e pague pelo link do <b>Asaas</b>.</span></li><li><b>2</b><span>Envie o <b>comprovante</b> no WhatsApp.</span></li><li><b>3</b><span>Receba a <b>confirmação</b> e as orientações para iniciar.</span></li></ol>
+<div class="fin"><p>Agora você faz parte do time.</p><a class="btn ghost" href="https://wa.me/5512981521537?text=Ol%C3%A1%2C%20Gabriel!%20Segue%20o%20comprovante%20da%20consultoria." target="_blank" rel="noopener noreferrer">Enviar comprovante no WhatsApp</a></div>
+<p class="note">Página exclusiva para quem recebeu o link. Dúvidas sobre valores ou formas de pagamento: fale com o Gabriel pelo WhatsApp.</p>
+</main></body></html>
