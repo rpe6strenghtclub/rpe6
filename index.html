@@ -378,6 +378,10 @@ if(v==='1'){load();return}if(v==='0')return;
 window.addEventListener('load',function(){setTimeout(function(){var b=document.createElement('div');b.id='ckb';b.innerHTML='<p>Usamos cookies de medição (Google Analytics) apenas para entender como o site é usado e melhorá-lo. Nenhum dado pessoal é divulgado.</p><button id="cka">Aceitar</button><button class="n" id="ckn">Recusar</button>';document.body.appendChild(b);
 function f(x){try{localStorage.setItem(K,x)}catch(e){}b.remove();if(x==='1')load()}
 document.getElementById('cka').onclick=function(){f('1')};document.getElementById('ckn').onclick=function(){f('0')}},2500)})})();</script>
+<script id="trk">(function(){function t(n,x){try{var o={event:n};for(var k in x)o[k]=x[k];window.dataLayer=window.dataLayer||[];window.dataLayer.push(o);if(typeof window.clarity==='function')window.clarity('event',n)}catch(e){}}window.rpe6Track=t;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev],a[href="#contato"]');if(!a)return;var n=a.getAttribute('data-ev');if(n)t(n);if(a.getAttribute('href')==='#contato')t('quero_treinar_clique',{treinador:a.getAttribute('data-treinador')||''})});
+var once={};document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('#lead,#evform');if(!f||once[f.id])return;once[f.id]=1;t(f.id==='lead'?'anamnese_iniciada':'evento_iniciado')});
+})();</script>
 <style id="hf">@media(max-width:700px){.hero .lx{display:none}.hero .row{display:flex!important;flex-direction:row!important;gap:8px!important;flex-wrap:nowrap!important}.hero .row .btn{flex:1 1 0!important;width:auto!important;text-align:center;padding-left:8px!important;padding-right:8px!important;font-size:.88rem!important;white-space:nowrap}.hero .eyebrow{font-size:.8rem}.hero .hs{max-height:230px;overflow:hidden}}</style>
 </head>
 <body>
@@ -517,7 +521,7 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <section class="panel wrap block" id="equipe">
 <h2>Treinadores da RPE6</h2>
 <div class="trainers">
-<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role">Líder e fundador da equipe</p><p class="muted" style="margin:0">Formado em Educação Física e especializado em biomecânica. Árbitro da IPF, organizador de campeonatos e responsável pela RPE6 Strength Club.</p><p class="muted" style="margin:12px 0 0">Comecei na musculação em 2021 e, a partir de 2023, passei a treinar pesado e a estudar o powerlifting a fundo. Em 2024 estreei no Paulista de Estreantes e decidi dedicar minha carreira ao esporte. Os alunos foram chegando e, em 2025, criei a RPE6 Strength Club.</p><p class="muted" style="margin:12px 0 0">Coordenador e assistente técnico do time de supino de São José dos Campos. Mais de 100 pódios de alunos em campeonatos regionais e mais de 10 em campeonatos federados.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-gabriel" aria-expanded="false" aria-controls="mais-gabriel">Saiba mais</button><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
+<div class="trainer"><img src="assets/gabriel.jpg" width="1200" height="1200" alt="Gabriel Duques" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role lider">Líder e fundador da equipe</p><ul class="hl"><li><b>Árbitro da IPF</b> e organizador de campeonatos</li><li><b>+100 pódios</b> de alunos em regionais e <b>+10</b> em federados</li><li><b>Coordenador e assistente técnico</b> do time de supino de São José dos Campos</li><li>Formado em Educação Física, <b>especialista em biomecânica</b></li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-gabriel" aria-expanded="false" aria-controls="mais-gabriel">Saiba mais</button><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
 <div class="tpanel" id="mais-gabriel" hidden><div class="vidblock">
 <div class="vtxt"><p class="eyebrow">Nossa missão</p><h2>Mais do que uma equipe, um sonho</h2><p class="muted" style="margin:0">Levar o esporte de força, e a sensação que ele propõe, para o maior número de pessoas possível.</p></div>
 <video controls playsinline preload="metadata" poster="assets/apresentacao-gabriel.jpg" aria-label="Vídeo de apresentação da RPE6 Strength Club com Gabriel Duques"><source src="assets/apresentacao-gabriel.mp4" type="video/mp4"></video>
@@ -555,7 +559,7 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 </div>
 </div>
 </div>
-<div class="trainer"><img class="tp" src="assets/tassia.jpg" width="1023" height="1537" alt="Tassia Campos sorrindo, com o troféu de um campeonato e a camiseta da RPE6" loading="lazy"><div><h3 class="tname">Tassia Campos</h3><p class="role">Treinadora e atleta federada da IPF</p><p class="muted" style="margin:0 0 12px">Mais de 6 anos de musculação, estreia em campeonato em dezembro de 2024 e atleta federada da IPF desde julho de 2026.</p><p class="muted" style="margin:0">Atende de iniciantes a quem já tem experiência, com planejamento individual para cada aluno.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-tassia" aria-expanded="false" aria-controls="mais-tassia">Saiba mais</button><a class="btn" href="#contato" data-treinador="Tassia Campos">Quero treinar com a Tássia</a><a class="btn ghost" href="https://www.instagram.com/tahkampws" target="_blank" rel="noopener">Instagram da Tassia</a></p></div></div>
+<div class="trainer"><img class="tp" src="assets/tassia.jpg" width="1023" height="1537" alt="Tassia Campos sorrindo, com o troféu de um campeonato e a camiseta da RPE6" loading="lazy"><div><h3 class="tname">Tassia Campos</h3><p class="role">Treinadora e atleta federada da IPF</p><ul class="hl"><li><b>Atleta federada da IPF</b> desde julho de 2026</li><li><b>Melhores marcas:</b> 180 kg no agachamento, 90 kg no supino e 195 kg no terra</li><li><b>+6 anos</b> de musculação, com estreia em campeonato em dezembro de 2024</li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-tassia" aria-expanded="false" aria-controls="mais-tassia">Saiba mais</button><a class="btn" href="#contato" data-treinador="Tassia Campos">Quero treinar com a Tássia</a><a class="btn ghost" href="https://www.instagram.com/tahkampws" target="_blank" rel="noopener">Instagram da Tassia</a></p></div></div>
 <div class="tpanel" id="mais-tassia" hidden>
 <div class="tp-txt">
 <p>Há cerca de 2 anos, a Tassi decidiu se dedicar de verdade ao esporte: iniciou um acompanhamento profissional e descobriu o powerlifting. Desde então, o treinamento de força ficou ainda mais presente na sua rotina.</p>
@@ -567,7 +571,7 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <p>A consultoria busca resultados, mas também autonomia, confiança e consistência. O propósito é ajudar cada aluno a descobrir do que é capaz e a construir a própria evolução, um treino de cada vez.</p>
 </div>
 </div>
-<div class="trainer"><img class="tp" src="assets/italo.jpg" width="1023" height="1534" alt="Ítalo Moreira com a camiseta da RPE6 e de cinto, em um campeonato" loading="lazy"><div><h3 class="tname">Ítalo Moreira</h3><p class="role">Treinador de bodybuilding e powerlifting</p><p class="muted" style="margin:0 0 12px">Iniciei como treinador de bodybuilding em 2023, conquistando 4 troféus e 1 Overall. Em 2025, fui para o powerlifting, onde conquistei 9 pódios como atleta e treinador.</p><p class="muted" style="margin:0">Trabalho com alunos de diferentes idades, de iniciantes a atletas competitivos, visando desempenho e estética.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-italo" aria-expanded="false" aria-controls="mais-italo">Saiba mais</button><a class="btn" href="#contato" data-treinador="Ítalo Moreira">Quero treinar com o Ítalo</a><a class="btn ghost" href="https://www.instagram.com/hi_tito/" target="_blank" rel="noopener">Instagram do Ítalo</a></p></div></div>
+<div class="trainer"><img class="tp" src="assets/italo.jpg" width="1023" height="1534" alt="Ítalo Moreira com a camiseta da RPE6 e de cinto, em um campeonato" loading="lazy"><div><h3 class="tname">Ítalo Moreira</h3><p class="role">Treinador de bodybuilding e powerlifting</p><ul class="hl"><li><b>4 troféus e 1 Overall</b> no bodybuilding</li><li><b>9 pódios</b> no powerlifting, como atleta e treinador</li><li>Treinador desde <b>2023</b>, de iniciantes a atletas competitivos</li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-italo" aria-expanded="false" aria-controls="mais-italo">Saiba mais</button><a class="btn" href="#contato" data-treinador="Ítalo Moreira">Quero treinar com o Ítalo</a><a class="btn ghost" href="https://www.instagram.com/hi_tito/" target="_blank" rel="noopener">Instagram do Ítalo</a></p></div></div>
 <div class="tpanel" id="mais-italo" hidden>
 <div class="tp-txt">
 <h3>Trajetória</h3>
@@ -576,7 +580,7 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <p>Trabalho com alunos de diferentes idades, de iniciantes a atletas competitivos, visando desempenho e estética.</p>
 </div>
 </div>
-<div class="trainer"><img class="tp tm" src="assets/ranyere.jpg" width="1023" height="1534" alt="Ranyere Mota sorrindo no pódio, com a camiseta da RPE6 e um troféu na mão" loading="lazy"><div><h3 class="tname">Ranyere Mota</h3><p class="role">Treinador e praticante de powerlifting</p><p class="muted" style="margin:0 0 12px">Sou praticante de powerlifting e treinador, e acredito que a evolução na força vai muito além de simplesmente levantar mais peso.</p><p class="muted" style="margin:0">Meu trabalho é pautado na técnica, na biomecânica e na qualidade dos movimentos, buscando uma evolução eficiente e consistente.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-ranyere" aria-expanded="false" aria-controls="mais-ranyere">Saiba mais</button><a class="btn" href="#contato" data-treinador="Ranyere Mota">Quero treinar com o Ranyere</a><a class="btn ghost" href="https://www.instagram.com/ranyere.mota/" target="_blank" rel="noopener">Instagram do Ranyere</a></p></div></div>
+<div class="trainer"><img class="tp tm" src="assets/ranyere.jpg" width="1023" height="1534" alt="Ranyere Mota sorrindo no pódio, com a camiseta da RPE6 e um troféu na mão" loading="lazy"><div><h3 class="tname">Ranyere Mota</h3><p class="role">Treinador e praticante de powerlifting</p><ul class="hl"><li><b>Praticante de powerlifting</b> e treinador</li><li>Trabalho pautado em <b>técnica, biomecânica</b> e qualidade dos movimentos</li><li>Evolução <b>eficiente e consistente</b>, a longo prazo</li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-ranyere" aria-expanded="false" aria-controls="mais-ranyere">Saiba mais</button><a class="btn" href="#contato" data-treinador="Ranyere Mota">Quero treinar com o Ranyere</a><a class="btn ghost" href="https://www.instagram.com/ranyere.mota/" target="_blank" rel="noopener">Instagram do Ranyere</a></p></div></div>
 <div class="tpanel" id="mais-ranyere" hidden>
 <div class="tp-txt">
 <h3>Meu trabalho</h3>
@@ -585,7 +589,7 @@ document.getElementById('cka').onclick=function(){f('1')};document.getElementByI
 <p>Valorizo o planejamento, o respeito à individualidade e a construção de resultados a longo prazo. Como atleta e treinador, procuro unir experiência prática e conhecimento técnico, entendendo que a força se constrói com dedicação, inteligência e consistência.</p>
 </div>
 </div>
-<div class="trainer"><img class="tp" src="assets/jadeson.jpg" width="1066" height="1600" alt="Jadeson Antunes com a camiseta da RPE6 e de cinto, no levantamento terra" loading="lazy"><div><h3 class="tname">Jadeson Antunes</h3><p class="role">Profissional de Educação Física e treinador de powerlifting</p><p class="muted" style="margin:0 0 12px">Atuo no desenvolvimento de atletas de todos os níveis e categorias, preparando para competições amadoras e profissionais.</p><p class="muted" style="margin:0">Meu compromisso é construir resultados com segurança, consistência e excelência profissional.</p><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-jadeson" aria-expanded="false" aria-controls="mais-jadeson">Saiba mais</button><a class="btn" href="#contato" data-treinador="Jadeson Antunes">Quero treinar com o Jadeson</a><a class="btn ghost" href="https://www.instagram.com/jadeson._/" target="_blank" rel="noopener">Instagram do Jadeson</a></p></div></div>
+<div class="trainer"><img class="tp" src="assets/jadeson.jpg" width="1066" height="1600" alt="Jadeson Antunes com a camiseta da RPE6 e de cinto, no levantamento terra" loading="lazy"><div><h3 class="tname">Jadeson Antunes</h3><p class="role">Profissional de Educação Física e treinador de powerlifting</p><ul class="hl"><li><b>Profissional de Educação Física</b></li><li>Prepara atletas <b>amadores e profissionais</b>, de todos os níveis e categorias</li><li><b>Periodização</b> e planejamento individualizado</li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-jadeson" aria-expanded="false" aria-controls="mais-jadeson">Saiba mais</button><a class="btn" href="#contato" data-treinador="Jadeson Antunes">Quero treinar com o Jadeson</a><a class="btn ghost" href="https://www.instagram.com/jadeson._/" target="_blank" rel="noopener">Instagram do Jadeson</a></p></div></div>
 <div class="tpanel" id="mais-jadeson" hidden>
 <div class="tp-txt">
 <h3>Meu trabalho</h3>
@@ -897,7 +901,7 @@ var l=['Olá, Gabriel! Quero treinar com a RPE6 Strength Club.','','Nome: '+g('n
 if(g('insta'))l.push('Instagram: '+g('insta'));if(g('origem'))l.push('Conheci a equipe por: '+g('origem'));
 l.push('Tempo de treino: '+g('tempo'));if(g('melhorar'))l.push('Quero melhorar: '+g('melhorar'));l.push('O que almejo com a equipe: '+g('objetivo'));
 if(g('treinador'))l.push('Treinador de preferência: '+g('treinador'));if(g('comp'))l.push('Competição: '+g('comp'));if(g('peso'))l.push('Peso corporal: '+g('peso'));if(g('lesoes'))l.push('Lesões, dores ou restrições: '+g('lesoes'));if(g('numeros'))l.push('Números atuais: '+g('numeros'));if(g('antes'))l.push('Experiência com treinador: '+g('antes'));
-window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
+rpe6Track('anamnese_enviada',{treinador:g('treinador')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
 </script>
 <script>
 (function(){var hs=document.getElementById('hs');if(!hs||hs.classList.contains('mos'))return;var im=[].slice.call(hs.children),i=0;
@@ -914,7 +918,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
 if(!g('nome')||!g('duvida')){er.hidden=false;return;}er.hidden=true;
 var l=['Olá, Gabriel! Tenho uma dúvida sobre a RPE6 Strength Club.','','Nome: '+g('nome')];
 if(g('assunto'))l.push('Assunto: '+g('assunto'));l.push('Página do site: '+pg);l.push('Dúvida: '+g('duvida'));
-window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});});})();
+rpe6Track('duvida_enviada',{pagina:pg,assunto:g('assunto')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});});})();
 </script>
 <script>
 (function(){var f=document.getElementById('evform');if(!f)return;
@@ -925,7 +929,7 @@ if(g('nomeev'))l.push('Nome do evento: '+g('nomeev'));l.push('Cidade: '+g('cidad
 if(g('mod'))l.push('Tipo de evento: '+g('mod'));if(g('exp'))l.push('Já organizou evento: '+g('exp'));
 var n=[].slice.call(f.querySelectorAll('input[name=n]:checked')).map(function(c){return c.value});if(n.length)l.push('Precisa da equipe: '+n.join('; '));
 if(g('data'))l.push('Data prevista: '+g('data'));if(g('atletas'))l.push('Atletas esperados: '+g('atletas'));if(g('verba'))l.push('Patrocínio ou orçamento: '+g('verba'));if(g('mais'))l.push('Mais detalhes: '+g('mais'));
-window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
+rpe6Track('evento_enviado',{tipo:g('mod')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-treinador]");if(!a)return;var s=document.querySelector("#lead [name=treinador]");if(s)s.value=a.getAttribute("data-treinador")});</script>
 
@@ -1120,6 +1124,30 @@ g.forEach(function(arr){var n=arr.length;arr.forEach(function(x,i){var l=Math.ma
 .lead-form label.chk:has(input:checked){border-color:#ff5a63;background:linear-gradient(135deg,#3a0d13 0%,#6b0f19 100%);box-shadow:0 6px 18px rgba(212,20,20,.3)}
 .lead-form h3{background:linear-gradient(90deg,#fff,#ff8a92);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:no-preference){.lead-form{animation:lfin .7s cubic-bezier(.2,.7,.2,1) both}.lead-form label.chk:active{transform:scale(.98)}@keyframes lfin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}}
+</style>
+<style id="trl">
+.trainer>div:last-child{text-shadow:0 0 3px #000,0 1px 2px #000,0 2px 14px rgba(0,0,0,.95)}
+.trainer .muted{color:#f1f1f1;font-weight:500}
+.trainer .tname{text-shadow:0 0 4px #000,0 2px 16px #000}
+.trainer .role{text-shadow:0 0 3px #000,0 1px 2px #000;font-size:21px}
+@media (max-width:760px){.trainer>div:last-child{background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.92) 62%,rgba(0,0,0,0) 100%)}}
+@media (min-width:761px){.trainer>div:last-child{background:linear-gradient(to right,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 68%,rgba(0,0,0,0) 100%)}}
+</style>
+<style id="trh">
+.trainer .hl{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:9px}
+.trainer .hl li{position:relative;padding-left:16px;color:#f4f4f4;font-size:17px;line-height:1.4}
+.trainer .hl li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:#ea2530;transform:rotate(45deg)}
+.trainer .hl b{color:#fff}
+.trainer .role.lider{font-size:clamp(22px,3.6vw,28px);color:#ff3b45}
+.trainer .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-shadow:none;text-indent:.08em;box-sizing:border-box}
+@media (max-width:760px){
+.trainer>div:last-child{padding:150px 14px 20px;text-align:center}
+.trainer .tname,.trainer .role{text-align:center}
+.trainer .hl{text-align:left;max-width:100%}
+.trainer .row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.trainer .row .btn{width:100%;white-space:nowrap;font-size:clamp(15px,4.4vw,19px);padding:14px 8px}
+.trainer .hl li{font-size:16.5px}
+}
 </style>
 </body>
 </html>
