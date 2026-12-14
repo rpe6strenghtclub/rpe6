@@ -125,14 +125,14 @@ footer{color:var(--mu);font-size:13px;padding:10px 0 30px;border-top:1px solid v
  <div class="g3">
   <div class="card" style="--c:#4a7fe0"><div class="ct">Periodização</div><div class="pz"><div><span>Macrociclo</span><b id="pM">1</b></div><div><span>Bloco</span><b id="pB">1</b></div><div><span>Semana</span><b id="pS">2</b><i>de 4</i></div></div><small class="pzn">A semana vai de 1 a 4. Ao fechar 4 semanas, o bloco sobe 1. O macrociclo só muda quando você mudar.</small></div>
   <div class="card" style="--c:#c78bff"><div class="ct">Competição</div><div class="cp"><b>Nenhuma marcada</b><small>Quando o treinador preencher, aparecem aqui o nome, a data e as semanas restantes.</small></div></div>
-  <div class="card" style="--c:#2fb873"><div class="ct">Séries na semana</div><div id="sw"></div><small class="pzn">Número de séries de cada movimento e a % dele sobre o total da semana (os acessórios entram nos outros 43%).</small></div>
+  <div class="card" style="--c:#2fb873"><div class="ct">Séries na semana</div><div id="sw"></div><small class="pzn" id="swn"></small></div>
  </div>
  <div class="grid2">
   <div class="card"><div class="ct">Marcas atuais</div><div class="mk" id="mk"></div></div>
   <div class="card" style="--c:var(--gd)"><div class="ct">Metas</div><div id="goals"></div></div>
  </div>
 </div></header>
-<div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><button id="wprev" aria-expanded="false">Semanas anteriores</button></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div></div></div>
+<div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><button id="wprev" aria-expanded="false">Outras semanas</button></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div></div></div>
 <nav><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div></nav>
 <main class="wrap"><div id="day"></div>
 
@@ -147,7 +147,7 @@ document.getElementById('mk').innerHTML=[["Squat","242,5","S"],["Bench","145","B
 document.getElementById('goals').innerHTML=[["Deadlift",287.5,300,"Primeira meta: 290 kg","D","#8a6a1c"],["Bench",145,150,"Voltar aos 145 e buscar 150","B","#24489a"]].map(g=>`<div class="goal" style="--c:${C[g[4]]};--c2:${g[5]}"><div class="gh"><span>${g[0]}</span><b>${String(g[1]).replace('.',',')} → ${g[2]} kg</b></div><div class="bar"><i style="width:${Math.round(g[1]/g[2]*100)}%"></i></div><small>${g[3]} · faltam ${String(g[2]-g[1]).replace('.',',')} kg</small></div>`).join('');
 const X={dlc:"Braços estendidos e tensos; tirar a folga da barra antes de puxar; empurrar o chão com a barra colada na canela; dorsais travadas e coluna neutra até o lockout.",hb:"Barra no trapézio; peso no meio do pé; descida controlada até a máxima amplitude; cinto nas séries contáveis.",flx:"Sentado, rolinho atrás da canela; dobrar os joelhos com cadência; quadril fixo no banco, sem segurar nas alavancas.",ext:"Sentado, rolinho na frente da canela; estender os joelhos até o topo; descida controlada; ajustar para máxima amplitude (colchonete na canela se precisar).",bp:"Escápulas deprimidas e axilas fechadas; arco controlado e pés empurrando o chão; pausa de 1s no peito; respiração presa até o fim da rep.",rem:"Remada com pegada aberta; puxar abrindo os cotovelos e juntando as escápulas; voltar alongando; foco em upper back.",pux:"Sentado na polia alta, pegada aberta; escápulas para baixo sem encolher; puxar a barra até o peito levando o cotovelo à costela e apertando a axila.",ros:"Em pé, braços parados ao lado do corpo; subir o peso dobrando o cotovelo com a palma para cima; estender bem na descida.",cg:"Supino com pegada fechada (mãos na linha dos ombros ou indicador no início do recartilho); cotovelos mais junto ao corpo; foco em tríceps; escápulas presas e pés firmes.",dev:"Sentado na máquina com as costas apoiadas; empurrar as alavancas acima da cabeça sem tirar as costas do encosto; cotovelos abaixo das mãos; descida controlada até a altura do queixo.",fr:"Peso acima da cabeça com os braços estendidos; descer atrás da cabeça dobrando só os cotovelos, braços o mais para trás possível; alongar bem o tríceps.",ci:"Tronco inclinado à frente (ou na máquina, de frente para o encosto); abrir os braços para os lados com cotovelos semiflexionados; sem encolher o trapézio; pausa de 1s no topo.",lb:"Barra atrás do ombro; tronco inclinado e rígido; core travado; peso no meio do pé; controle na descida.",st:"Barra no chão; joelhos quase estendidos; descer levando o quadril para trás com a coluna neutra; cada rep começa do chão; foco em posterior de coxa e glúteo.",lp:"Supino com pausa de 3s no peito; a barra encosta e fica parada sem afundar nem perder tensão; escápulas presas e pés firmes; subir forte depois da pausa.",inc:"Supino no banco inclinado (30-45°); barra desce na parte alta do peito com pausa de 1s; quadril sempre no banco; escápulas presas.",tt:"Deitado no banco, braços apontando para cima; dobrar só os cotovelos levando o peso em direção à testa; braços parados; descida controlada.",cr:"Banco a 30°; peito estufado; cotovelos semiflexionados; pausa de 1s embaixo alongando; máxima amplitude."};
 // [nome, cat, equip, linhas [[séries,reps,kg,rpe]], exec, função]
-const D=[
+const D07=[
 ["Seg","Segunda-feira","Inferior","Deadlift primário e squat secundário",[
  ["Conventional Deadlift","D","Barra",[["1","1","245",""],["4","7","185",""]],"dlc","Deadlift primário"],
  ["High Bar Squat","S","Barra",[["4","6","120",""]],"hb","Squat secundário"],
@@ -179,7 +179,27 @@ const D=[
  ["Triceps Testa","A","Polia",[["4","10","","9"]],"tt"],
  ["Crucifixo Inclinado 30°","A","Halter",[["4","10","","9"]],"cr"]],1],
 ["Dom","Domingo","Day off","",[]]];
-const WEEKS=['14/12/26','07/12/26'];const PER={'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=WEEKS[0];const K=(...a)=>'rpe6tr|'+WK+'|'+a.join('|');
+const cl=x=>JSON.parse(JSON.stringify(x));const E=(d,e)=>{const x=cl(D07[d][4][e]);return x};
+const bpP=()=>{const b=E(1,0);b[3]=[["1","1","125-140","7,5"],["4","3","120",""]];return b};
+const restW=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(E(4,i));return o};
+const D14=[
+ ["Seg","Segunda-feira","Inferior","Deadlift primário e squat secundário",cl(D07[0][4])],
+ ["Ter","Terça-feira","Superior","Bench primário",[bpP(),E(1,1),E(1,2),E(1,3)]],
+ ["Qua","Quarta-feira","Inferior","Squat secundário",[E(0,1),E(0,2),E(0,3)]],
+ ["Qui","Quinta-feira","Superior","Bench secundário",restW(0,3)],
+ ["Sex","Sexta-feira","Superior leve","Bench leve e costas",[["Bench Press","B","Barra",[["3","8","","6"]],"bp","Bench leve"],E(4,1),E(4,2),E(4,3)]],
+ ["Sáb","Sábado","A definir","Mantido como estava na planilha",cl(D07[5][4])],
+ ["Dom","Domingo","Day off","",[]]];
+const D21=[
+ ["Seg","Segunda-feira","Inferior","Squat secundário",[E(0,1),E(0,2),E(0,3)]],
+ ["Ter","Terça-feira","Superior","Bench primário",[bpP(),E(1,1),E(1,2),E(1,3)]],
+ ["Qua","Quarta-feira","Inferior","Deadlift primário e squat terciário",[E(0,0),["High Bar Squat","S","Barra",[["3","8","","7"]],"hb","Squat terciário"],E(0,2),E(0,3)]],
+ ["Qui","Quinta-feira","Superior","Bench secundário",restW(0,3)],
+ ["Sex","Sexta-feira","Superior","Bench quaternário",cl(D07[5][4])],
+ ["Sáb","Sábado","SBD","Bench terciário, squat primário e deadlift secundário",[E(2,0),E(2,1),E(3,0),E(3,1)]],
+ ["Dom","Domingo","Day off","",[]]];
+const WDATA={'21/12/26':D21,'14/12/26':D14,'07/12/26':D07};
+let D=D14;const CUR='14/12/26';const WEEKS=['21/12/26','14/12/26','07/12/26'];const PER={'21/12/26':[1,1,3],'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=CUR;const K=(...a)=>'rpe6tr|'+WK+'|'+a.join('|');
 const SEED={};{const w='rpe6tr|14/12/26|0|';SEED[w+'0|0']={kg:'255',r:'1',ok:true};for(let i=1;i<5;i++)SEED[w+'0|'+i]={kg:'205',r:'5',ok:true};for(let i=0;i<3;i++)SEED[w+'1|'+i]={kg:'130',r:'5',ok:true};for(let i=0;i<4;i++){SEED[w+'2|'+i]={ok:true};SEED[w+'3|'+i]={ok:true}}SEED[w+'1|obs']='Feito 3x5 com 130.';SEED[w+'2|obs']='Carga não anotada.';SEED[w+'3|obs']='Carga não anotada.'}
 const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}return v??(SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null)};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -215,7 +235,7 @@ function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
  return `<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+av}
 function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
  day.innerHTML=head(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`)}
-function drawTabs(){tabs.innerHTML=D.map((d,i)=>{const s=stats(i);return `<button role="tab" class="${i===hj&&WK===WEEKS[0]?'hj ':''}${d[2]==='Day off'?'off ':''}${s.t&&s.d===s.t?'dn':''}"><b>${d[0]}</b><small>${d[2]}</small><small>${d[4].length?d[4].length+' exerc.':'—'}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
+function drawTabs(){tabs.innerHTML=D.map((d,i)=>{const s=stats(i);return `<button role="tab" class="${i===hj&&WK===CUR?'hj ':''}${d[2]==='Day off'?'off ':''}${s.t&&s.d===s.t?'dn':''}"><b>${d[0]}</b><small>${d[2]}</small><small>${d[4].length?d[4].length+' exerc.':'—'}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
 let cur=hj;
 function refreshHead(){const h=day.querySelector('.dh');const tmp=document.createElement('div');tmp.innerHTML=head(cur);while(day.firstChild&&!day.firstChild.classList?.contains('ex'))day.firstChild.remove();day.prepend(...tmp.childNodes)}
 function updE1(di,ei){const art=day.querySelectorAll('.ex')[ei];const b=art&&art.querySelector('.e1 b');if(b){const x=e1(di,ei);b.textContent=x?br(x)+' kg':'—'}}
@@ -237,13 +257,17 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
   put(K(a,b,last+1),v);updE1(+a,+b);return}
  const ab=ev.target.closest('.acc button');if(ab){const[a,b]=ab.parentNode.dataset.k.split(',');const art=ab.closest('.ex');const ins=[...art.querySelectorAll('input[data-f=kg]')];
   const first=num(ins[0].value);ins.forEach((i,si)=>{let n;if(ab.dataset.d==='copy')n=first;else{const cv=num(i.value)??first??0;n=Math.max(0,cv+parseFloat(ab.dataset.d))}if(n==null)return;i.value=br(n);const v=get(K(a,b,si))||{};v.kg=i.value;put(K(a,b,si),v)})}});
-document.getElementById('sw').innerHTML=[["SQ",9,"9%","#ea2530"],["BP",19,"20%","#4a7fe0"],["DL",9,"9%","#e0b043"]].map(x=>`<div class="swr"><b style="color:${x[3]}">${x[0]}</b><div class="bar" style="--c:${x[3]};--c2:${x[3]}"><i style="width:${x[1]/19*100}%"></i></div><span><b>${x[1]}</b> · ${x[2]}</span></div>`).join('');
+function renderSW(){const c={S:0,B:0,D:0};let t=0;D.forEach(d=>d[4].forEach(e=>sets(e).forEach(()=>{t++;if(c[e[1]]!==undefined)c[e[1]]++})));
+ const cols={S:'#ea2530',B:'#4a7fe0',D:'#e0b043'},nm={S:'SQ',B:'BP',D:'DL'};const mx=Math.max(c.S,c.B,c.D,1);const sum=c.S+c.B+c.D;
+ document.getElementById('sw').innerHTML=['S','B','D'].map(k=>`<div class="swr"><b style="color:${cols[k]}">${nm[k]}</b><div class="bar" style="--c:${cols[k]};--c2:${cols[k]}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${c[k]}</b> · ${Math.round(c[k]/t*100)}%</span></div>`).join('');
+ document.getElementById('swn').textContent='Número de séries de cada movimento e a % dele sobre o total da semana (os acessórios e variações entram nos outros '+(100-Math.round(sum/t*100))+'%).'}
 const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
-function setWeek(w){WK=w;{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;document.getElementById('wlab').textContent=w===WEEKS[0]?'Semana atual':'Semana anterior';
- document.getElementById('wnote').textContent=w===WEEKS[0]?'A aba 14/12 ainda não existe na planilha: a prescrição abaixo é a cópia da 07/12, como o Nova semana faria. O treino de segunda já está registrado.':'Prescrição da aba 07/12/26.';
- wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===WEEKS[0]?'Atual · ':''}${x}</button>`).join('');drawTabs();show(w===WEEKS[0]?hj:0)}
+function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
+ document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
+ document.getElementById('wnote').textContent={'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w];
+ wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0)}
 wp.onclick=()=>{wl.hidden=!wl.hidden;wp.setAttribute('aria-expanded',!wl.hidden)};
 wl.onclick=e=>{const b=e.target.closest('[data-w]');if(b)setWeek(b.dataset.w)};
-setWeek(WEEKS[0]);
+setWeek(CUR);
 }
 </script></body></html>
