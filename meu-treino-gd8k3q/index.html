@@ -259,7 +259,27 @@ function ensureSim(w){if(SIMC[w])return SIMC[w];const o={};(WDATA[w]||[]).forEac
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|'+n]={kg:String(kg).replace('.',','),r:String(r),rpe:String(rpe).replace('.',','),ok:true};n++}});
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|obs']=SO[e[0]]||'Série tranquila, técnica boa.'}));SIMC[w]=o;return o}
 const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec',AKEY='857815ef8316380f4f4a09e8';
+let Q={};try{Q=JSON.parse(localStorage.getItem('rpe6queue'))||{}}catch(e){}
+const qsave=()=>{try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}};
+let qT=0;
+function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,16).replace('T',' ')}
+function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1],a=+p[2],b=+p[3],c=p[4];const dd=(WDATA[w]||[])[a];if(!dd||!dd[4][b])return;
+ const ex=dd[4][b][0],id=w+'|'+a+'|'+b+'|'+c;
+ if(c==='obs')Q[id]={t:stamp(),w,d:dd[0],e:ex,s:'',kg:'',r:'',rpe:'',ok:'',tp:'obs',o:String(v||''),id};
+ else Q[id]={t:stamp(),w,d:dd[0],e:ex,s:+c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:v.ok?'SIM':'',tp:'serie',o:'',id};
+ qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
+async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);
+ try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})});
+  ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
+async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};
+ j.rows.forEach(x=>{if(x[12])last[x[12]]=x});
+ Object.keys(last).forEach(id=>{const x=last[id],p=id.split('|'),key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+  let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
+  try{localStorage.setItem(key,JSON.stringify(v));ch=true}catch(e){}});
+ if(ch&&!DEMO)renderCurrent()}catch(e){}}
+window.addEventListener('online',flush);
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(!DEMO)enqueue(k,v)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{const v=parseFloat(String(s||'').replace(',','.'));return isNaN(v)?null:v};
 const br=v=>String(Math.round(v*10)/10).replace('.',',');
@@ -370,4 +390,6 @@ document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');i
 const roE=new ResizeObserver(()=>{if(sec==='evo')renderEvo()});roE.observe(document.body);
 
 }
+
+if(location.hostname.endsWith('rpe6.com.br')){pull();flush()}
 </script></body></html>
