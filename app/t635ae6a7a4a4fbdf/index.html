@@ -2136,6 +2136,63 @@ var _f=window.fetch;window.fetch=function(u,o){var p=_f.apply(this,arguments);tr
 }catch(e){}return p};
 })();
 
+/* FORMS2: formulários dentro do app (cadastro, campeonato, evolução e depoimento; PR abre o Postar) */
+(function(){
+var CSS='#frov{position:fixed;left:0;right:0;top:0;bottom:62px;z-index:66;background:#000;overflow:auto;padding:14px 14px 40px;display:none}#frov .fb0{background:#0a0a0a;border:1px solid #3a0a0d;color:#fff;border-radius:10px;padding:9px 14px;font:700 13px system-ui;cursor:pointer}#frov h2{margin:12px 0 2px;font-size:19px;color:#fff}#frov .ftb{display:flex;gap:8px;overflow:auto;margin:12px 0}#frov .ftb button{flex:none;background:#0a0a0a;border:1px solid #3a0a0d;color:#cfcfd6;border-radius:999px;padding:9px 14px;font:700 13px system-ui;cursor:pointer}#frov .ftb button.on{background:#8e0f16;border-color:#d3171f;color:#fff}#frov .fc{background:linear-gradient(160deg,#150204,#050000);border:1px solid #3a0a0d;border-radius:14px;padding:14px;margin-bottom:12px}#frov .fc h3{margin:0 0 4px;font-size:12px;letter-spacing:1.5px;color:#d3171f;text-transform:uppercase}#frov label{display:block;font:700 11px system-ui;letter-spacing:1.5px;color:#9a9aa0;text-transform:uppercase;margin:12px 0 5px}#frov .hn{font-size:12.5px;color:#9a9aa0;margin:2px 0 6px}#frov input,#frov select,#frov textarea{width:100%;box-sizing:border-box;background:#000;color:#fff;border:1px solid #3a0a0d;border-radius:10px;padding:11px;font:14px system-ui}#frov textarea{min-height:76px}#frov .fr3{display:flex;gap:8px}#frov .fr3>div{flex:1;min-width:0}#frov .fch{display:flex;flex-wrap:wrap;gap:6px}#frov .fch span{padding:9px 12px;border:1px solid #3a0a0d;border-radius:10px;background:#000;color:#cfcfd6;font-weight:700;font-size:13px;cursor:pointer}#frov .fch span.on{background:#8e0f16;border-color:#d3171f;color:#fff}#frov .fgo{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(135deg,#8e0f16,#d3171f);color:#fff;font-weight:800;font-size:16px;margin-top:6px;cursor:pointer}#frov .fgo:disabled{opacity:.6}#frov .fok{margin-top:10px;font-size:13.5px;padding:12px;border-radius:12px;background:#150204;border:1px solid #3a0a0d;color:#fff;display:none}';
+var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+var ov=document.createElement('div');ov.id='frov';document.body.appendChild(ov);
+var TR=['Gabriel Duques','Tássia Campos','Adelson Matheus','João Lourenço','Italo Moreira','Ranyere Motta','Jadeson Antunes','Rafael Fulior'];
+var CAT=['-50','-60','-70','-80','-90','-100','-110','-120','+120'];
+var SPEC={
+cad:{t:'Cadastro da equipe',a:'cad',n:'Preencha uma vez. Seus dados alimentam rankings, perfil e médias da equipe.',ok:'Cadastro enviado. O treinador libera seu acesso ao Feed em breve.',lg:0,s:[
+ {h:'Você',f:[['nome','Nome completo','text'],['sx','Sexo','chips',['Masculino|M','Feminino|F']],['ig','Usuário do Instagram','text','@seuusuario'],['nasc','Data de nascimento','date'],['tr','Nome do seu treinador','sel',TR],['cat','Categoria de peso (de 10 em 10 kg)','chips',CAT,'Escolha a mais próxima do peso em que você compete. Não é a categoria oficial de federação.']]},
+ {h:'RMs atuais (se souber)',row:1,f:[['s','Agachamento kg','num'],['b','Supino kg','num'],['d','Terra kg','num']]}]},
+cmp:{t:'Meu desempenho no campeonato',a:'cmp',n:'Acabou de competir? Registre aqui. Seu nome vem do seu perfil.',ok:'Resultado registrado. Ranking e médias da equipe atualizam em seguida.',lg:1,s:[
+ {h:'Campeonato',f:[['tp','Tipo de campeonato','chips',['Amador','Federado']],['dt','Data da competição','date'],['c','Nome do campeonato','text'],['fe','Federação homologada','sel',['IPF','GPC','WRPF','Conbrafa (Jogos Abertos do Interior)','Outra'],'',['tp','Federado']],['mo','Modalidade disputada','chips',['Powerlifting completo','Supino e terra','Só agachamento','Só supino','Só terra']],['pe','Peso corporal na pesagem (kg)','num']]},
+ {h:'Melhores levantamentos válidos (kg)',row:1,f:[['s','Agachamento','num'],['b','Supino','num'],['d','Terra','num']]}]},
+evo:{t:'Evolução e depoimento',a:'evo',n:'Conte sua evolução na equipe e deixe seu depoimento. Nenhum campo é obrigatório.',ok:'Obrigado. Sua evolução e seu depoimento foram enviados ao treinador.',lg:1,s:[
+ {h:'Sua trajetória',f:[['en','Quando entrou na equipe? (mês e ano)','text','03/2026'],['ci','Cidade e estado','text']]},
+ {h:'Antes da RPE6 (kg ou kg x reps)',row:1,f:[['sa','Agachamento','text'],['ba','Supino','text'],['da','Terra','text']]},
+ {h:'Hoje (kg ou kg x reps)',row:1,f:[['sh','Agachamento','text'],['bh','Supino','text'],['dh','Terra','text']]},
+ {h:'Onde e quando foram seus máximos de hoje',f:[['shw','Agachamento','text','Local e data'],['bhw','Supino','text','Local e data'],['dhw','Terra','text','Local e data']]},
+ {h:'Seu jeito de levantar',f:[['es','Estilo de agachamento','chips',['Barra baixa|bb','Barra alta|ba']],['et','Estilo de terra','chips',['Convencional|cv','Sumô|su']],['eq','Equipamento','chips',['Raw clássico (joelheira)|rc','Raw moderno (faixa de joelho)|rm','Equipado|eq']]]},
+ {h:'Depoimento',f:[['mu','O que mudou na sua vida desde que entrou na RPE6?','ta'],['de','Como você descreveria o trabalho do seu treinador e da equipe?','ta'],['fr','Uma frase curta que podemos usar como depoimento','text']]},
+ {h:'Autorizações',f:[['ad','Dados de evolução no painel interno da equipe','chips',['Sim','Não']],['an','Nome e depoimento em postagens e no site','chips',['Sim','Não']],['ai','Imagem em postagens e no site','chips',['Sim','Não'],'Sem resposta conta como não autorizado.']]}]}};
+var cur='cad';
+function tk(){try{return JSON.parse(localStorage.getItem('rpe6tk')||'null')}catch(e){return null}}
+function fld(f){var id=f[0],l=f[1],t=f[2],o=f[3],h=f[4],c=f[5],x='';
+ var lab=l?'<label>'+esc(l)+'</label>':'';var hn=(h&&typeof h=='string')?'<div class="hn">'+esc(h)+'</div>':'';
+ if(t=='text')x='<input data-id="'+id+'" type="text" placeholder="'+esc(typeof o=='string'?o:'')+'">';
+ else if(t=='num')x='<input data-id="'+id+'" type="number" inputmode="decimal" step="0.5">';
+ else if(t=='date')x='<input data-id="'+id+'" type="date">';
+ else if(t=='ta')x='<textarea data-id="'+id+'" maxlength="400"></textarea>';
+ else if(t=='sel')x='<select data-id="'+id+'"><option value="">Escolha</option>'+o.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select>';
+ else if(t=='chips')x='<div class="fch" data-id="'+id+'">'+o.map(function(v){var p=v.split('|');return '<span data-v="'+esc(p[1]||p[0])+'">'+esc(p[0])+'</span>'}).join('')+'</div>';
+ return '<div class="fd"'+(c?' data-if="'+c[0]+'='+c[1]+'" style="display:none"':'')+'>'+lab+hn+x+'</div>'}
+function draw(k){cur=k;var S=SPEC[k];var tabs=[['cad','Cadastro'],['pr','Registrar PR'],['cmp','Campeonato'],['evo','Evolução e depoimento']].map(function(t){return '<button type="button" data-k="'+t[0]+'" class="'+(t[0]==k?'on':'')+'">'+t[1]+'</button>'}).join('');
+ var body=S.s.map(function(sc){var fs=sc.f.map(fld);return '<div class="fc"><h3>'+esc(sc.h)+'</h3>'+(sc.row?'<div class="fr3">'+fs.map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>':fs.join(''))+'</div>'}).join('');
+ ov.innerHTML='<button type="button" class="fb0" data-x="1">Voltar</button><h2>'+esc(S.t)+'</h2><div class="hn">'+esc(S.n)+'</div><div class="ftb">'+tabs+'</div>'+body+'<button type="button" class="fgo">Enviar</button><div class="fok"></div>';ov.scrollTop=0}
+function open(k){if(k=='pr'){ov.style.display='none';try{bnGo('feed')}catch(e){}var pb=document.querySelector('#feedv .fbtn');var b=[].filter.call(document.querySelectorAll('#feedv button.fbtn'),function(x){return /Postar/.test(x.textContent)})[0];if(b)b.click();setTimeout(function(){var t=document.querySelector('#ftp [data-k=pr]');if(t)t.click()},150);return}
+ ov.style.display='block';draw(k)}
+function val(box){var d={};ov.querySelectorAll('[data-id]').forEach(function(el){var id=el.dataset.id;if(el.classList.contains('fch')){var on=el.querySelector('.on');d[id]=on?on.dataset.v:''}else d[id]=el.value});return d}
+function send(btn){var S=SPEC[cur],t=tk(),ok=ov.querySelector('.fok');if(S.lg&&!t){ok.style.display='block';ok.textContent='Entre primeiro com seu PIN: abra Perfil, toque em Este sou eu e crie ou digite seu PIN.';return}
+ var d=val();var body={a:S.a};if(S.lg){body.n=t.n;body.k=t.t}
+ if(cur=='evo'){['s','b','d'].forEach(function(m){var w=d[m+'hw'];d[m+'h']=(d[m+'h']||'')+(w?(d[m+'h']?', ':'')+w:'');delete d[m+'hw']})}
+ Object.keys(d).forEach(function(k){body[k]=d[k]});
+ btn.disabled=true;btn.textContent='Enviando...';
+ fetch(U,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){btn.disabled=false;btn.textContent='Enviar';ok.style.display='block';if(j&&j.ok){ok.textContent=S.ok;ov.querySelectorAll('input,textarea').forEach(function(e){e.value=''});ov.querySelectorAll('.fch .on').forEach(function(e){e.classList.remove('on')})}else ok.textContent=(j&&j.e=='lim')?'Limite diário de cadastros atingido. Tente amanhã.':(j&&j.e=='auth')?'Sessão expirada. Entre de novo com seu PIN.':'Não foi possível enviar. Tente de novo.'}).catch(function(){btn.disabled=false;btn.textContent='Enviar';ok.style.display='block';ok.textContent='Sem conexão. Tente de novo.'})}
+ov.addEventListener('click',function(e){var T=e.target,x;
+ if(T.closest('.fb0')){ov.style.display='none';return}
+ if((x=T.closest('.ftb button'))){open(x.dataset.k);return}
+ if((x=T.closest('.fch span'))){var g=x.parentNode;[].forEach.call(g.children,function(c){c.classList.toggle('on',c===x&&!c.classList.contains('on'))});var id=g.dataset.id;var v=(g.querySelector('.on')||{dataset:{}}).dataset.v||'';ov.querySelectorAll('[data-if]').forEach(function(el){var p=el.dataset.if.split('=');if(p[0]==id)el.style.display=v==p[1]?'block':'none'});return}
+ if((x=T.closest('.fgo'))){send(x)}});
+var RE=/docs\.google\.com\/forms\/d\/e\/(1FAIpQLSfZx6|1FAIpQLSdfzH|1FAIpQLSeqzV|1FAIpQLSf0By)/;
+var MP={'1FAIpQLSfZx6':'cad','1FAIpQLSdfzH':'pr','1FAIpQLSeqzV':'cmp','1FAIpQLSf0By':'evo'};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var m=RE.exec(a.getAttribute('href')||'');if(!m)return;e.preventDefault();e.stopPropagation();open(MP[m[1]])},true);
+var fh=document.querySelector('#feedv .fh');if(fh){var b=document.createElement('button');b.type='button';b.id='ffm';b.textContent='Formulários';b.style.cssText='margin-left:auto;background:#0a0a0a;border:1px solid #3a0a0d;color:#fff;border-radius:12px;padding:9px 12px;font:700 13px system-ui;cursor:pointer';b.onclick=function(){open('cad')};fh.appendChild(b);var bl=document.getElementById('fbell');if(bl)bl.style.marginLeft='0'}
+window.__openForm=open;
+})();
+
 var fLoaded=0;
 function feedLoad(){if(fLoaded)return;fLoaded=1;try{postLoad()}catch(e){}try{CUSTOM.prs(document.getElementById('fprs'))}catch(e){}
  fetch(U+'?a=av').then(function(r){return r.json()}).then(function(j){var a=document.getElementById('fav');if(!j||!j.ok||!j.av||!j.av.length)return;a.innerHTML='<div class="fs" style="margin-top:0">Atualizações do treinador</div>'+j.av.map(function(r){var lk=/^https?:\/\//i.test(r[2]||'')?'<a href="'+esc(r[2])+'" target="_blank" rel="noopener">Abrir</a>':'';return '<div class="fa"><small>'+esc(r[0]||'Aviso')+'</small><p>'+esc(r[1]||'')+'</p>'+lk+'</div>'}).join('')}).catch(function(){})}
