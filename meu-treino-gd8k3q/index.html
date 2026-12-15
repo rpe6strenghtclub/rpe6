@@ -248,7 +248,7 @@ const D21=[
  ["Sáb","Sábado","SBD","Bench terciário, squat primário e deadlift secundário",[E(2,0),E(2,1),E(3,0),E(3,1)]],
  ["Dom","Domingo","Day off","",[]]];
 const WDATA={'21/12/26':D21,'14/12/26':D14,'07/12/26':D07};
-let D=D14;const CUR='14/12/26';const WEEKS=['21/12/26','14/12/26','07/12/26'];const PER={'21/12/26':[1,1,3],'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=CUR;let DEMO=false;const K=(...a)=>(DEMO?'rpe6sim|':'rpe6tr|')+WK+'|'+a.join('|');
+let D=D14;let CUR='14/12/26';let WEEKS=['21/12/26','14/12/26','07/12/26'];let PER={'21/12/26':[1,1,3],'14/12/26':[1,1,2],'07/12/26':[1,1,1]};let WK=CUR;let DEMO=false;const K=(...a)=>(DEMO?'rpe6sim|':'rpe6tr|')+WK+'|'+a.join('|');
 const SEED={};{const w='rpe6tr|14/12/26|0|';SEED[w+'0|0']={kg:'255',r:'1',ok:true};for(let i=1;i<5;i++)SEED[w+'0|'+i]={kg:'205',r:'5',ok:true};for(let i=0;i<3;i++)SEED[w+'1|'+i]={kg:'130',r:'5',ok:true};for(let i=0;i<4;i++){SEED[w+'2|'+i]={ok:true};SEED[w+'3|'+i]={ok:true}}SEED[w+'1|obs']='Feito 3x5 com 130.';SEED[w+'2|obs']='Carga não anotada.';SEED[w+'3|obs']='Carga não anotada.'}
 const SIMC={};
 const SL={'Cadeira Flexora':45,'Cadeira Extensora':55,'Remada Aberta':60,'Puxada Aberta':55,'Rosca Direta':30,'Triceps Francês':30,'Crucifixo Inverso':25,'Crucifixo Inclinado 30°':14,'Triceps Testa':30,'Hack Linear':100,'Incline Bench Press':80,'High Bar Squat':100,'Desenvolvimento Máquina':100};
@@ -260,6 +260,7 @@ function ensureSim(w){if(SIMC[w])return SIMC[w];const o={};(WDATA[w]||[]).forEac
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|obs']=SO[e[0]]||'Série tranquila, técnica boa.'}));SIMC[w]=o;return o}
 const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
 const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec',AKEY='857815ef8316380f4f4a09e8';
+const SRC={};let LIVEW=[];
 let Q={};try{Q=JSON.parse(localStorage.getItem('rpe6queue'))||{}}catch(e){}
 const qsave=()=>{try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}};
 let qT=0;
@@ -306,7 +307,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div>
- <details class="ex2"><summary>Execução padrão</summary><p>${X[e[4]]}</p></details></article>`}
+ <details class="ex2"><summary>Execução padrão</summary><p>${esc(X[e[4]]||e[4]||'')}</p></details></article>`}
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
  let av='';if(d[5])av=`<div class="av"><b>${off?'Plano novo: day off.':'Plano novo: '+d[2]+'.'}</b> ${d[3]}. O treino abaixo é o que está hoje na planilha${off?', só para conferência':''}.</div>`;
  return `<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+av}
@@ -341,13 +342,34 @@ function renderSW(){const c={S:0,B:0,D:0};let t=0;D.forEach(d=>d[4].forEach(e=>s
 const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
 function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
  document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
- document.getElementById('wnote').textContent={'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w];
+ document.getElementById('wnote').textContent=SRC[w]==='planilha'?'Treino lido da planilha em tempo real.':{'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w]||'';
  wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0)}
 const sb=document.getElementById('simbtn'),sbn=document.getElementById('simb');
 sb.onclick=()=>{DEMO=!DEMO;sb.setAttribute('aria-pressed',DEMO);sb.textContent=DEMO?'Sair da simulação':'Simular treino preenchido';sbn.classList.toggle('on',DEMO);renderCurrent()};
 wp.onclick=()=>{wl.hidden=!wl.hidden;wp.setAttribute('aria-expanded',!wl.hidden)};
 wl.onclick=e=>{const b=e.target.closest('[data-w]');if(b)setWeek(b.dataset.w)};
 setWeek(CUR);
+
+/* ===== Treino lido da planilha (Apps Script) ===== */
+function wkIdx(w){const[a,b,c]=w.split('/').map(Number);return Math.round((Date.UTC(2000+c,b-1,a)-Date.UTC(2026,11,7))/6048e5)}
+function perOf(w){const i=wkIdx(w);return[1,Math.floor(i/4)+1,((i%4)+4)%4+1]}
+function conv(L){const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1).toLowerCase():x;
+ return L.dias.map(d=>{const nm=cap(d.dia),off=!d.ex.length;
+  const low=d.ex.some(e=>e.m==='S'||e.m==='D'||/hack|cadeira|leg press|panturrilha|flexora|extensora/i.test(e.n));
+  const tags=d.tags.map((t,i)=>i?t.toLowerCase():cap(t));
+  return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):''])]})}
+async function apiTreino(w){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):''));return r.json()}
+function applyLive(j){if(!j||!j.ok)return false;WDATA[j.semana]=conv(j);SRC[j.semana]='planilha';PER[j.semana]=perOf(j.semana);return true}
+function useLive(j,first){if(!applyLive(j))return;LIVEW=j.semanas||[];
+ const extra=Object.keys(WDATA).filter(w=>LIVEW.indexOf(w)<0&&wkIdx(w)>wkIdx(j.semana));
+ WEEKS=extra.concat(LIVEW).sort((x,y)=>wkIdx(y)-wkIdx(x));LIVEW.forEach(w=>{if(!PER[w]||SRC[w]!=='planilha')PER[w]=perOf(w)});
+ if(first||WK===CUR||WK===j.semana){CUR=j.semana;setWeek(CUR)}else{CUR=j.semana;setWeek(WK)}}
+const _sw=setWeek;
+setWeek=async function(w){if(LIVEW.indexOf(w)>=0&&SRC[w]!=='planilha'){try{applyLive(await apiTreino(w))}catch(e){}}_sw(w)};
+async function liveInit(){if(!location.hostname.endsWith('rpe6.com.br'))return;
+ try{const c=JSON.parse(localStorage.getItem('rpe6lv')||'null');if(c)useLive(c,true)}catch(e){}
+ try{const j=await apiTreino();if(j.ok){try{localStorage.setItem('rpe6lv',JSON.stringify(j))}catch(e){}useLive(j,true)}
+  else document.getElementById('wnote').textContent='Não consegui ler a planilha ('+(j.erro||'erro')+'). Mostrando o último treino salvo.'}catch(e){}}
 
 const OneRM={S:242.5,B:145,D:287.5};
 const nz=x=>{const t=String(x??'').replace(',','.');if(/[-/]/.test(t)){const q=t.split(/[-/]/).map(parseFloat).filter(v=>!isNaN(v));return q.length?q.reduce((a,b)=>a+b)/q.length:null}const v=parseFloat(t);return isNaN(v)?null:v};
@@ -388,8 +410,7 @@ let sec='treino';
 function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo')renderEvo();else renderPlano()}
 document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sec=b.dataset.s;[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','plano'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();scrollTo(0,0)};
 const roE=new ResizeObserver(()=>{if(sec==='evo')renderEvo()});roE.observe(document.body);
-
+if(location.hostname.endsWith('rpe6.com.br')){liveInit().then(()=>pull());flush()}
 }
 
-if(location.hostname.endsWith('rpe6.com.br')){pull();flush()}
 </script></body></html>
