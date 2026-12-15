@@ -141,7 +141,7 @@ body{padding-bottom:150px}.tm{bottom:80px;visibility:hidden;pointer-events:none;
 .fs{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px}.fs::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--c);margin-top:5px}.fs small{display:block;color:var(--mu);font-size:12px}
 .fq{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:8px 0;font-size:14px}.fq .bar{margin:0;height:12px}.fq b{font:700 18px Oswald}
 </style></head><body>
-<div class="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
+<div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
  <div class="brr"><div class="br">RPE6 Strength Club · Meu treino</div><button class="sim" id="simbtn" aria-pressed="false">Simular treino preenchido</button></div>
  <div class="pf">
@@ -410,7 +410,7 @@ let sec='treino';
 function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo')renderEvo();else renderPlano()}
 document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sec=b.dataset.s;[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','plano'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();scrollTo(0,0)};
 const roE=new ResizeObserver(()=>{if(sec==='evo')renderEvo()});roE.observe(document.body);
-if(location.hostname.endsWith('rpe6.com.br')){liveInit().then(()=>pull());flush()}
+if(location.hostname.endsWith('rpe6.com.br')){document.getElementById('pv').textContent='Página privada. O treino vem da sua planilha e o que você registra é salvo na aba REGISTROS.';liveInit().then(()=>pull());flush()}
 }
 
 </script></body></html>
