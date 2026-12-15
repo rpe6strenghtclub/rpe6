@@ -213,6 +213,8 @@ body{padding-bottom:200px}.tm{bottom:140px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom));z-index:30;max-width:calc(100% - 24px);background:#16161a;border:1px solid #333;border-radius:12px;padding:10px 14px;font-size:14px;text-align:center}.toast[hidden]{display:none}
 .sy.rt{background:none;border:1px solid #6b5316;border-radius:10px;min-height:44px;padding:0 10px;font:600 12px Inter}
 .aqg[hidden],label[hidden]{display:none}.und{white-space:nowrap}
+.aqn{text-align:center;font-size:14px;color:#d6d6da;margin:-2px 0 10px;padding:8px;border-radius:10px;background:#0c0c0e;border:1px solid #1c1c1e}.aqn[hidden]{display:none}.aqn b{color:#fff}
+.wuin{min-height:44px;padding:0 16px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 </style></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -263,7 +265,7 @@ body{padding-bottom:200px}.tm{bottom:140px}
    <label>Menor anilha (kg)<select id="aqm"></select></label>
    <label>Barra (kg)<select id="aqb"><option value="20">20 (olímpica masculina)</option><option value="15">15 (olímpica feminina)</option><option value="10">10 (fora do padrão)</option></select></label>
   </div></div>
- <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div>
+ <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div><div class="aqn" id="aqn" hidden></div>
   <div class="aqv" id="aqv"></div>
   <label class="aqk">Carga da série principal (kg)<input id="aqk" inputmode="decimal" placeholder="ex.: 140"></label>
   <div class="aqg" id="aqa" hidden style="margin-top:8px"><label>Repetições da série<input id="aqre" inputmode="numeric"></label><label>RPE prescrito<input id="aqrp" inputmode="decimal" placeholder="8"></label><label>Equipamento<select id="aqe"><option value="barra">Barra ou halter com anilhas</option><option value="pino">Polia ou máquina de pino</option><option value="anil">Máquina de anilhas (sem barra)</option></select></label><label id="aqsl">Pulo de carga (kg)<select id="aqs"><option>1</option><option>2,5</option><option>5</option><option>10</option></select></label></div>
@@ -457,9 +459,10 @@ function lastOf(name,di){const o0=wkIdx(WK)*10+di;let b=-1;H().forEach(h=>{if(h.
 function prOf(h){if(h.m==='A')return false;const pr=H().filter(x=>x.n===h.n&&x.o<h.o);if(!pr.length)return false;const b=pr.filter(x=>x.r>=h.r);return !b.length||h.kg>Math.max(...b.map(x=>x.kg))}
 function isPR(di,ei,si){const h=H().find(x=>x.w===WK&&x.di===di&&x.ei===ei&&x.si===si);return !!h&&prOf(h)}
 function lstInner(di,ei,si){const e=D[di][4][ei],L=lastOf(e[0],di);let h='';if(L){const x=L[si]||L[L.length-1];h='Última: '+br(x.kg)+' × '+x.r}return h+(isPR(di,ei,si)?'<b class="prb">PR</b>':'')+sugInner(di,ei,si)}
-function sugInner(di,ei,si){const e=D[di][4][ei],ss=sets(e),s=ss[si];if(!s||si>=ss.length-1)return'';const v=get(K(di,ei,si))||{};if(!v.ok)return'';const kg=num(v.kg),rf=num(v.rpe),rp=/[-/]/.test(String(s.rpe||''))?null:num(s.rpe);if(!kg||rf==null||rp==null)return'';const d=Math.max(-2,Math.min(2,rf-rp));if(Math.abs(d)<1)return'';
- const acc=e[1]==='A',st=acc?1:2.5,x=Math.max(st,Math.round(kg*(acc?0.04:0.025)*Math.abs(d)/st)*st);
- return `<em class="sg">${d>0?'RPE acima do prescrito: reduza cerca de '+br(x)+' kg na próxima série':'RPE abaixo do prescrito: pode subir cerca de '+br(x)+' kg na próxima série'}</em>`}
+function sugInner(di,ei,si){const e=D[di][4][ei],ss=sets(e),s=ss[si],nx=ss[si+1];if(!s||!nx||String(nx.kg)!==String(s.kg)||String(nx.r)!==String(s.r))return'';const v=get(K(di,ei,si))||{};if(!v.ok)return'';const kg=num(v.kg),rf=num(v.rpe),rp=/[-/]/.test(String(s.rpe||''))?null:num(s.rpe);if(!kg||rf==null||rp==null)return'';const d=rf-rp;if(Math.abs(d)<1)return'';
+ const st=e[1]==='A'?1:2.5,rd=x=>Math.max(st,Math.round(x/st)*st);
+ if(d>0)return `<em class="sg">RPE acima do prescrito: reduza entre ${br(rd(kg*0.1))} e ${br(rd(kg*0.2))} kg (10 a 20% da carga) na próxima série para completar o volume</em>`;
+ return `<em class="sg">RPE abaixo do prescrito: pode subir cerca de ${br(rd(kg*0.025*Math.min(2,-d)))} kg na próxima série</em>`}
 function lstSpan(di,ei,si){return `<span class="lst">${lstInner(di,ei,si)}</span>`}
 function updLst(row){const[a,b,c]=row.dataset.k.split(',');const el=row.querySelector('.lst');if(el)el.innerHTML=lstInner(+a,+b,+c)}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -609,7 +612,7 @@ function renderAq(){
  const ms=aqMenores();if(!ms.includes(+AQS.menor))AQS.menor=ms[1];
  $('aqm').innerHTML=ms.map(x=>`<option value="${x}">${fk(x)}</option>`).join('');$('aqm').value=String(AQS.menor);
  $('aqv').innerHTML=['S','B','D','O','A'].map(m=>`<button data-m="${m}" aria-pressed="${AQS.mov===m}">${AQN[m]}</button>`).join('');
- $('aqk').value=AQS.kg;$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';$('aqe').value=AQS.ae||'pino';$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
+ $('aqk').value=AQS.kg;{const n=$('aqn'),on=AQS.ctx&&AQS.exn;n.hidden=!on;if(on)n.innerHTML='Exercício: <b>'+esc(AQS.exn)+'</b>'+(AQS.eqn?' · '+esc(AQS.eqn):'')}$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';$('aqe').value=AQS.ae||'pino';$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
  const c=aqCalc();$('aqr').textContent=AQRM[AQS.mov]?'1RM atual de '+AQN[AQS.mov]+': '+fk(AQRM[AQS.mov])+' kg.':'';
  aqPaint()}
 ['aqt','aqM','aqm','aqb'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{const k={aqt:'tipo',aqM:'maior',aqm:'menor',aqb:'bar'}[id];AQS[k]=e.target.value;aqSave();renderAq()}));
@@ -617,8 +620,9 @@ document.getElementById('aqk').addEventListener('input',e=>{AQS.kg=e.target.valu
 document.getElementById('aqv').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;AQS.mov=b.dataset.m;aqSave();renderAq()});
 day.addEventListener('click',ev=>{const w=ev.target.closest('[data-wu]');if(!w)return;const[a,b]=w.dataset.wu.split(',').map(Number);const e=D[a][4][b];const l=e[3][0]||[];
  let kgv=avgr(l[2]);if(kgv==null&&e[1]==='A'){const L=lastOf(e[0],a);if(L&&L.length)kgv=L[L.length-1].kg}
+ {const t0=num((get(K(a,b,0))||{}).kg);if(t0)kgv=t0}
  if(kgv!=null&&e[1]!=='A')kgv=Math.round(kgv/2.5)*2.5;
- AQS.mov=e[1];AQS.kg=kgv!=null?String(kgv).replace('.',','):'';AQS.re=String(avgr(String(l[1]||'').split(/[-/]/)[0])||'');AQS.rp=String(l[3]||'').replace('.',',');{const q=String(e[2]||'').toLowerCase();if(e[1]==='A'||e[1]==='O')AQS.ae=/barra|halter/.test(q)?'barra':'pino'}{const M=aqMem()[e[0]];if(M){AQS.ae=M.ae;AQS.as=M.as}}AQS.ctx={w:WK,di:a,ei:b};AQS.exn=e[0];AQFROM=true;aqSave();goSec('aq')});
+ AQS.mov=e[1];AQS.kg=kgv!=null?String(kgv).replace('.',','):'';AQS.re=String(avgr(String(l[1]||'').split(/[-/]/)[0])||'');AQS.rp=String(l[3]||'').replace('.',',');{const q=String(e[2]||'').toLowerCase();if(e[1]==='A'||e[1]==='O')AQS.ae=/barra|halter/.test(q)?'barra':'pino'}{const M=aqMem()[e[0]];if(M){AQS.ae=M.ae;AQS.as=M.as}}AQS.ctx={w:WK,di:a,ei:b};AQS.exn=e[0];AQS.eqn=e[2]||'';AQFROM=true;aqSave();goSec('aq')});
 document.getElementById('aqre').addEventListener('input',e=>{AQS.re=e.target.value;aqSave();aqPaint()});document.getElementById('aqrp').addEventListener('input',e=>{AQS.rp=e.target.value;aqSave();aqPaint()});
 document.getElementById('aqe').addEventListener('change',e=>{AQS.ae=e.target.value;aqSave();aqMemSave();renderAq()});document.getElementById('aqs').addEventListener('change',e=>{AQS.as=e.target.value;aqSave();aqMemSave();aqPaint()});
 document.getElementById('aqx').onclick=()=>goSec('treino');
