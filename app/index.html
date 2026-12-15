@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script>
+<head><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script><script>(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s.indexOf('script.google.com/macros')>-1&&s.indexOf('a=pin')<0&&s.indexOf('&k=')<0){var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.t){if(!/[?&]n=/.test(s))s+='&n='+encodeURIComponent(t.n);s+='&k='+encodeURIComponent(t.t);u=s}}}catch(e){}return of.call(this,u,o)}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RPE6 App</title><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta name="claude:search" content="Painel de uma equipe de powerlifting em tema escuro, com rankings por Dots, recordes, calendário de campeonatos, comparação de atletas, perfis com gráficos de evolução, selos de feitos e ferramentas de treino como aquecimento, porcentagens e calculadora de Dots. Também chamado de painel da equipe ou mini aplicativo da equipe."><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0d0e10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RPE6 App">
@@ -574,7 +574,7 @@ details.apnotel{width:100%;border:1px solid #ffffff2e;border-radius:12px;backgro
 .apptop{background:linear-gradient(135deg,#000 0%,#190306 36%,#6a0810 70%,#c4121b 100%)!important}
 .apbtn{background:linear-gradient(180deg,#ea2530,#a30c14)!important;box-shadow:0 4px 14px #d4141e66!important}
 .hd2 .bx.c-red{background-color:#1a0306;background-image:linear-gradient(160deg,#000,#2a0408 70%,#5a0a10);border-color:#d4141e}.hd2 .bx.c-red small.k{color:#ff4b52}
-.hd2 .bx.c-gold{background:linear-gradient(160deg,#000,#2a2208 75%,#4a3a0c);border-color:#f0c24a88}.hd2 .bx.c-gold small.k{color:#f0c24a}
+.hd2 .bx.c-gold{background:linear-gradient(160deg,#000,#2a0507 75%,#4a080d);border-color:#b3121a}.hd2 .bx.c-gold small.k{color:#fff}
 .hd2 .bx.c-blue{background:linear-gradient(160deg,#000,#07182c 75%,#0d2c52);border-color:#6bb6ff88}.hd2 .bx.c-blue small.k{color:#6bb6ff}
 .hd2 .bx.c-green{background:linear-gradient(160deg,#000,#07261a 75%,#0c4a30);border-color:#4fd18b88}.hd2 .bx.c-green small.k{color:#4fd18b}
 .hd2 .bx.c-pink{background:linear-gradient(160deg,#000,#2a0a1c 75%,#4e1236);border-color:#ff7ab888}.hd2 .bx.c-pink small.k{color:#ff7ab8}.hd2 .bx.c-pink .bdi b{color:#ff7ab8}
@@ -726,7 +726,7 @@ function perfilBody(nm){var a=ATHP[nm];if(!a)return '<div class="muted">Atleta n
  else{h+='<div class="muted">'+esc(a.ig||'')+' · Treinador: '+esc(a.tr||'—')+'</div>'}
  h+='<div class="muted">Categoria '+esc(a.cat)+(a.ci?' · '+esc(a.ci)+(a.idade!=null&&a.idade!==''?' ('+a.idade+' anos)':''):'')+(a.nasc?' · Nascimento '+esc(a.nasc):'')+'</div>';
  h+='<div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap"><span>1RM S '+fkg(a.S)+'</span><span>1RM B '+fkg(a.B)+'</span><span>1RM D '+fkg(a.D)+'</span><span>Total '+fkg(a.tot)+'</span><span>Dots '+(a.dots?String(a.dots.toFixed(2)).replace('.',','):'—')+'</span></div></div>';
- h+=(window.__pfCard?window.__pfCard(nm):'')+marcHtml(nm);var asc=rs.slice().reverse();h+=evoHtml(asc);
+ h+=marcHtml(nm);var asc=rs.slice().reverse();h+=evoHtml(asc);
  h+='<div class="pbox"><div class="t">COMPETIÇÕES ('+rs.length+')</div>';
  if(!rs.length)h+='<div class="muted">Sem competições registradas.</div>';
  rs.slice(0,8).forEach(function(r){var l=[];if(r.sq)l.push('S '+String(r.sq).replace('.',','));if(r.bn)l.push('B '+String(r.bn).replace('.',','));if(r.dl)l.push('D '+String(r.dl).replace('.',','));if(r.tot)l.push('total '+r.tot+' kg');h+='<div>'+esc(r.l)+' · '+r.d+' · '+esc(l.join(' · ')||'sem cargas')+'</div>'});
@@ -1188,7 +1188,7 @@ function perfHeader(nm){var a=ATHP[nm],m=selMeta(nm),dl=a.dots?nivelDe(a.dots):-
  var f=function(x){return x?String(x).replace('.',','):''};
  return '<div class="pbox wide phd" style="--nc:'+nc+'"><div class="phtop"><div class="phav" style="--nc:'+nc+'">'+avHtml(nm,1)+'</div><div><div class="n">'+esc(nm)+' '+bk+'</div><div class="chips">'+ch.join('')+'</div></div></div><div class="tiles">'+tl('Agachamento',f(a.S),'kg','#ff5a47')+tl('Supino',f(a.B),'kg','#6bb6ff')+tl('Terra',f(a.D),'kg','#f0c24a')+tl('Total',f(a.tot),'kg','#4fd18b')+tl('Dots',a.dots?String(a.dots.toFixed(2)).replace('.',','):'','', '#c78bff')+'</div>'+
  (a.old?'<div class="gnote">Dados da planilha antiga, aguardando cadastro. Sem Instagram, nascimento e categoria de idade.</div>':(a.nasc?'<div class="gnote">Nascimento '+esc(a.nasc)+'</div>':''))+'</div>'}
-var _pb=perfilBody;perfilBody=function(nm){var h=_pb(nm);if(!ATHP[nm])return h;var i1=h.indexOf('<div class="profile">')+21,i2=h.indexOf('<div class="pbox',i1+10);if(i1>20&&i2>i1)h=h.slice(0,i1)+perfHeader(nm)+nivelHtml(nm)+h.slice(i2);var i=h.indexOf('<div class="pbox"><div class="t">COMPETI');var sh=selosHtml(nm);
+var _pb=perfilBody;perfilBody=function(nm){var h=_pb(nm);if(!ATHP[nm])return h;var i1=h.indexOf('<div class="profile">')+21,i2=h.indexOf('<div class="pbox',i1+10);if(i1>20&&i2>i1)h=h.slice(0,i1)+perfHeader(nm)+nivelHtml(nm)+(window.__pfCard?window.__pfCard(nm):'')+h.slice(i2);var i=h.indexOf('<div class="pbox"><div class="t">COMPETI');var sh=selosHtml(nm);
  var me=lsg('rpe6me')==nm;var btn='<div class="pbox wide" style="flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap"><button class="mebtn" data-me="'+esc(nm)+'">'+(me?'Este é o meu perfil (toque para remover)':'Este sou eu: abrir direto no meu perfil')+'</button></div>';
  return i>=0?h.slice(0,i)+sh+h.slice(i)+btn:h+sh+btn};
 CUSTOM.selos=function(b){var names=Object.keys(ATHP);
@@ -1945,12 +1945,12 @@ function pfDec(x){try{var b=x.replace(/-/g,'+').replace(/_/g,'/');while(b.length
 function pfEnc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 window.__pfData=pfCache();
 var pfs=document.createElement('style');pfs.textContent='.pfc{background:linear-gradient(160deg,#120204,#050000);border:1px solid #b3121a;border-radius:14px;padding:14px;margin:10px 0}.pfc.w{border-color:#ffffffaa}.pfc .pb{margin:0 0 8px;font-size:14.5px;color:#fff}.pfc .tg{display:inline-block;background:#8e0f16;border-radius:8px;padding:4px 9px;font-size:12.5px;margin:3px 4px 0 0;color:#fff}.pfc.w .tg{background:#ffffff1f}.pfc a{color:#fff}.pfc .eb{margin-top:10px}.pfm{position:fixed;inset:0;z-index:96;background:#000d;overflow:auto;padding:14px}.pfm .in{max-width:420px;margin:0 auto;background:linear-gradient(160deg,#0b0b0d,#2a0507);border:1px solid #b3121a;border-radius:18px;padding:16px;color:#fff}.pfm h3{margin:0 0 4px}.pfm .sb{color:#bbb;font-size:13px;margin:0 0 8px}.pfm label{display:block;font-size:13px;color:#ccc;margin:12px 0 4px}.pfm input[type=text],.pfm input[type=url]{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #ffffff44;background:#000;color:#fff;font-size:14px}.pfm .pfch{display:flex!important;flex-direction:row!important;gap:6px;flex-wrap:wrap}.pfm input[type=checkbox]{accent-color:#d3171f;width:auto}.pfm .cp{width:auto!important;flex:0 0 auto;padding:8px 13px;border-radius:18px;border:1px solid #ffffff44;font-size:13px;background:none;color:#fff}.pfm .cp.on{background:linear-gradient(135deg,#8e0f16,#d3171f);border-color:#d3171f}.pfm .vs{display:flex;align-items:center;gap:6px;font-size:12px;color:#aaa;margin-top:4px}.pfm .bt{width:100%;padding:13px;border-radius:12px;border:0;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;background:linear-gradient(135deg,#8e0f16,#d3171f);color:#fff}.pfm .bt.g{background:#ffffff14}';document.head.appendChild(pfs);
-window.__pfCard=function(nm){var d=window.__pfData[nm],me=meN()===nm,h='';
+window.__pfCard=function(nm,hd){var d=window.__pfData[nm],me=meN()===nm,h='';
  if(d){var hid=d.h||[];var vis=function(k){return me||hid.indexOf(k)<0};var tg='';
   Object.keys(PFL).forEach(function(k){if(k!='b'&&d[k]&&vis(k))tg+='<span class="tg">'+esc(PFL[k])+': '+esc(d[k])+'</span>'});
   if(d.ig&&/^https?:\/\//i.test(d.ig)&&vis('ig'))tg+='<span class="tg"><a href="'+esc(d.ig)+'" target="_blank" rel="noopener">Instagram: abrir perfil</a></span>';
   if((d.b&&vis('b'))||tg)h+='<div class="pfc'+(d.cor=='Branco'?' w':'')+'">'+(d.b&&vis('b')?'<p class="pb">'+esc(d.b)+'</p>':'')+tg+(me?'<div style="font-size:11.5px;color:#999;margin-top:6px">Campos ocultos aparecem só para você.</div>':'')+'</div>'}
- if(me)h+='<div class="pfc"><button type="button" class="shbtn eb" data-pfedit="1" style="margin:0">'+(d?'Editar meu perfil':'Personalizar meu perfil')+'</button></div>';return h};
+ if(me&&!hd)h+='<div class="pfc"><div class="shrow" style="margin:0"><button type="button" class="shbtn" data-pfedit="1">Personalizar meu perfil</button><button type="button" class="shbtn" data-share="perfil">Compartilhar perfil</button><button type="button" class="shbtn" data-share="selos">Compartilhar selos</button><button type="button" class="shbtn" data-foto="1">Trocar minha foto</button></div></div>';return h};
 function pfOpen(n){var d=JSON.parse(JSON.stringify(window.__pfData[n]||{}));d.h=d.h||[];var m=document.createElement('div');m.className='pfm';
  var h='<div class="in"><h3>Editar meu perfil</h3><p class="sb">Tudo opcional. Desmarque "Mostrar à equipe" para ocultar um campo.</p>';
  PFK.forEach(function(f){var k=f[0];h+='<label>'+f[1]+'</label>';
@@ -1967,7 +1967,8 @@ function pfOpen(n){var d=JSON.parse(JSON.stringify(window.__pfData[n]||{}));d.h=
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pfedit]');if(!b)return;e.stopPropagation();var n=meN();if(!n){msg('Toque em "Este sou eu" primeiro.');return}pfOpen(n)},true);
 fetch(U+'?a=gs').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.g){var g={};Object.keys(j.g).forEach(function(k){var o=pfDec(j.g[k]);if(o)g[k]=o});window.__pfData=g;try{localStorage.setItem('rpe6pf',JSON.stringify(g))}catch(e){}}}).catch(function(){});
 
-var pfBusy=0;function pfInj(){if(pfBusy)return;var hb=document.querySelector('.hb button[data-go="more"]');if(!hb)return;var row=hb.parentNode;if(row.previousElementSibling&&row.previousElementSibling.classList.contains('pfw'))return;var n=meN();if(!n)return;pfBusy=1;var w=document.createElement('div');w.className='pfw';w.innerHTML=window.__pfCard(n);row.before(w);pfBusy=0}
+var pfBusy=0;function pfInj(){if(pfBusy)return;pfBusy=1;try{var n=meN();if(n){var fb=document.querySelector('.shrow [data-foto]');if(fb&&!fb.parentNode.querySelector('[data-pfedit]')){var pb=document.createElement('button');pb.type='button';pb.className='shbtn';pb.setAttribute('data-pfedit','1');pb.textContent='Personalizar meu perfil';fb.parentNode.insertBefore(pb,fb)}
+var hb=document.querySelector('.hb button[data-go="more"]');if(hb){var row=hb.parentNode;if(!(row.previousElementSibling&&row.previousElementSibling.classList.contains('pfw'))){var w=document.createElement('div');w.className='pfw';w.innerHTML=window.__pfCard(n,1);row.before(w)}}}}finally{pfBusy=0}}
 new MutationObserver(function(){pfInj()}).observe(document.body,{childList:true,subtree:true});setTimeout(pfInj,1500);
 
 function pfGate(){var n=meN();if(!n||document.querySelector('.pnm'))return;try{var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.n===n&&t.t)return}catch(e){}tok(n,1).then(function(){setTimeout(function(){location.reload()},600)}).catch(function(){})}
