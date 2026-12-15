@@ -48,7 +48,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
 <style>
-:root{--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
+:root{--body:'Barlow',system-ui,sans-serif;--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Barlow',system-ui,sans-serif;font-size:18px;line-height:1.55}
@@ -378,7 +378,8 @@ if(v==='1'){load();return}if(v==='0')return;
 window.addEventListener('load',function(){setTimeout(function(){var b=document.createElement('div');b.id='ckb';b.innerHTML='<p>Usamos cookies de medição (Google Analytics) apenas para entender como o site é usado e melhorá-lo. Nenhum dado pessoal é divulgado.</p><button id="cka">Aceitar</button><button class="n" id="ckn">Recusar</button>';document.body.appendChild(b);
 function f(x){try{localStorage.setItem(K,x)}catch(e){}b.remove();if(x==='1')load()}
 document.getElementById('cka').onclick=function(){f('1')};document.getElementById('ckn').onclick=function(){f('0')}},2500)})})();</script>
-<script id="trk">(function(){function t(n,x){try{var o={event:n};for(var k in x)o[k]=x[k];window.dataLayer=window.dataLayer||[];window.dataLayer.push(o);if(typeof window.clarity==='function')window.clarity('event',n)}catch(e){}}window.rpe6Track=t;
+<script id="trk">(function(){function t(n,x){try{var o={event:n};for(var k in x)o[k]=x[k];window.dataLayer=window.dataLayer||[];window.dataLayer.push(o);if(typeof window.clarity==='function')window.clarity('event',n)}catch(e){}}window.rpe6Track=t;window.rpe6Open=function(u,e){window.open(u,'_blank','noopener');try{var f=e&&e.target&&e.target.closest?e.target.closest('form'):null;if(!f)return;var p=f.querySelector('.wa-fb');if(!p){p=document.createElement('p');p.className='wa-fb';p.setAttribute('role','status');f.appendChild(p)}p.textContent='Se o WhatsApp não abriu, ';var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='toque aqui para enviar a mensagem';p.appendChild(a);p.appendChild(document.createTextNode('.'))}catch(x){}};
+var kb=function(){var a=document.activeElement,on=!!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));document.documentElement.classList.toggle('kbd',on)};document.addEventListener('focusin',kb);document.addEventListener('focusout',function(){setTimeout(kb,120)});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev],a[href="#contato"]');if(!a)return;var n=a.getAttribute('data-ev');if(n)t(n);if(a.getAttribute('href')==='#contato')t('quero_treinar_clique',{treinador:a.getAttribute('data-treinador')||''})});
 var once={};document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('#lead,#evform');if(!f||once[f.id])return;once[f.id]=1;t(f.id==='lead'?'anamnese_iniciada':'evento_iniciado')});
 })();</script>
@@ -901,7 +902,7 @@ var l=['Olá, Gabriel! Quero treinar com a RPE6 Strength Club.','','Nome: '+g('n
 if(g('insta'))l.push('Instagram: '+g('insta'));if(g('origem'))l.push('Conheci a equipe por: '+g('origem'));
 l.push('Tempo de treino: '+g('tempo'));if(g('melhorar'))l.push('Quero melhorar: '+g('melhorar'));l.push('O que almejo com a equipe: '+g('objetivo'));
 if(g('treinador'))l.push('Treinador de preferência: '+g('treinador'));if(g('comp'))l.push('Competição: '+g('comp'));if(g('peso'))l.push('Peso corporal: '+g('peso'));if(g('lesoes'))l.push('Lesões, dores ou restrições: '+g('lesoes'));if(g('numeros'))l.push('Números atuais: '+g('numeros'));if(g('antes'))l.push('Experiência com treinador: '+g('antes'));
-rpe6Track('anamnese_enviada',{treinador:g('treinador')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
+rpe6Track('anamnese_enviada',{treinador:g('treinador')});rpe6Open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),e);});})();
 </script>
 <script>
 (function(){var hs=document.getElementById('hs');if(!hs||hs.classList.contains('mos'))return;var im=[].slice.call(hs.children),i=0;
@@ -918,7 +919,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
 if(!g('nome')||!g('duvida')){er.hidden=false;return;}er.hidden=true;
 var l=['Olá, Gabriel! Tenho uma dúvida sobre a RPE6 Strength Club.','','Nome: '+g('nome')];
 if(g('assunto'))l.push('Assunto: '+g('assunto'));l.push('Página do site: '+pg);l.push('Dúvida: '+g('duvida'));
-rpe6Track('duvida_enviada',{pagina:pg,assunto:g('assunto')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});});})();
+rpe6Track('duvida_enviada',{pagina:pg,assunto:g('assunto')});rpe6Open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),e);});});})();
 </script>
 <script>
 (function(){var f=document.getElementById('evform');if(!f)return;
@@ -929,7 +930,7 @@ if(g('nomeev'))l.push('Nome do evento: '+g('nomeev'));l.push('Cidade: '+g('cidad
 if(g('mod'))l.push('Tipo de evento: '+g('mod'));if(g('exp'))l.push('Já organizou evento: '+g('exp'));
 var n=[].slice.call(f.querySelectorAll('input[name=n]:checked')).map(function(c){return c.value});if(n.length)l.push('Precisa da equipe: '+n.join('; '));
 if(g('data'))l.push('Data prevista: '+g('data'));if(g('atletas'))l.push('Atletas esperados: '+g('atletas'));if(g('verba'))l.push('Patrocínio ou orçamento: '+g('verba'));if(g('mais'))l.push('Mais detalhes: '+g('mais'));
-rpe6Track('evento_enviado',{tipo:g('mod')});window.open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');});})();
+rpe6Track('evento_enviado',{tipo:g('mod')});rpe6Open('https://wa.me/5512981521537?text='+encodeURIComponent(l.join('\n')),e);});})();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-treinador]");if(!a)return;var s=document.querySelector("#lead [name=treinador]");if(s)s.value=a.getAttribute("data-treinador")});</script>
 
@@ -1157,6 +1158,15 @@ g.forEach(function(arr){var n=arr.length;arr.forEach(function(x,i){var l=Math.ma
 details.cx{border-left:0;border-right:0;border-radius:0}
 details.cx .cxb>.wrap.block{padding-left:8px!important;padding-right:8px!important}
 details.cx .cxb .trainer,details.cx .cxb .band,details.cx .cxb .vidblock{margin-left:-8px;margin-right:-8px;width:calc(100% + 16px);box-sizing:border-box}
+}
+</style>
+<style id="mob">
+.wa-fb{margin:14px 0 0;font-size:16px;color:var(--muted)}.wa-fb a{color:#fff;text-decoration:underline;display:inline-block;padding:10px 0}
+input,select,textarea{scroll-margin-bottom:120px;scroll-margin-top:90px}
+@media (max-width:760px){
+html.kbd .tabbar,html.kbd .fab{display:none!important}
+.atl a,.card>a,.fc a{display:inline-flex;align-items:center;min-height:44px}
+footer li a{display:inline-block;padding:13px 0}
 }
 </style>
 </body>
