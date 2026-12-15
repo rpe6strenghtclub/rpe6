@@ -197,6 +197,12 @@ body{padding-bottom:200px}.tm{bottom:140px}
 .rxt,.rr{grid-template-columns:64px 34px 40px minmax(0,1fr) 62px}.rr .kg b{white-space:nowrap;font-size:25px}.st input[data-f=kg]::placeholder{font-size:17px}
 .rr>*{justify-self:center;text-align:center}.rxt span,.sh span,.sh span:first-child{text-align:center}.rxh,.rxn,.st .lst{text-align:center}.rr .lb{justify-self:center}
 .rxt,.rr{grid-template-columns:70px 34px 40px minmax(0,1fr) 62px}
+.tabs button.dn{background:linear-gradient(180deg,#154a30,#0a2417);border-color:#2fb873}
+.tabs button.ms{background:linear-gradient(180deg,#4a1016,#220608);border-color:#c4222d}
+.tabs .hj::after{background:#4a7fe0;color:#fff}.tabs button.hj{border-color:#4a7fe0}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#3a3a42,#222226);border-color:#fff;box-shadow:0 0 0 1px #fff,0 4px 14px #0008}
+.tabs button.dn[aria-selected=true]{background:linear-gradient(180deg,#1f7a4c,#0f3d26)}.tabs button.ms[aria-selected=true]{background:linear-gradient(180deg,#8a1a22,#3a0b0f)}
+.tabs button[aria-selected=true] small{color:#e9e9ec}
 </style></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -385,7 +391,7 @@ function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
  return `<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+av}
 function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
  day.innerHTML=head(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`);fxReset()}
-function drawTabs(){tabs.innerHTML=D.map((d,i)=>{const s=stats(i);return `<button role="tab" class="${i===hj&&WK===CUR?'hj ':''}${d[2]==='Day off'?'off ':''}${s.t&&s.d===s.t?'dn':''}"><b>${d[0]}</b><small>${d[2]}</small><small>${d[4].length?d[4].length+' exerc.':'—'}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
+function drawTabs(){tabs.innerHTML=D.map((d,i)=>{const s=stats(i);return `<button role="tab" class="${i===hj&&WK===CUR?'hj ':''}${d[2]==='Day off'?'off ':''}${s.t&&s.d===s.t?'dn':(s.t&&((WK===CUR&&i<hj)||WK<CUR)?'ms':'')}"><b>${d[0]}</b><small>${d[2]}</small><small>${d[4].length?d[4].length+' exerc.':'—'}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
 let cur=hj;
 function refreshHead(){const h=day.querySelector('.dh');const tmp=document.createElement('div');tmp.innerHTML=head(cur);while(day.firstChild&&!day.firstChild.classList?.contains('ex'))day.firstChild.remove();day.prepend(...tmp.childNodes)}
 function updE1(di,ei){const art=day.querySelectorAll('.ex')[ei];const b=art&&art.querySelector('.e1 b');if(b){const x=e1(di,ei);b.textContent=x?br(x)+' kg':'—';b.parentNode.hidden=!(x&&x>RM1[D[di][4][ei][1]])}}
