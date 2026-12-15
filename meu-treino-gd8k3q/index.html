@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -220,6 +220,13 @@ body{padding-bottom:200px}.tm{bottom:140px}
 .rendc small{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#ff8f96}.rendc h2{font-size:32px;margin:6px 0 4px}.rendc p{margin:0 0 14px;font-size:17px;color:#d6d6da}.rendc p b{font:700 26px Oswald;color:var(--gd)}.rendc .sb{width:100%}
 .cpd{grid-column:2/-1;min-height:34px;border-radius:9px;border:1px solid #2a2a2e;background:#101012;color:#b9b9be;font:600 12px Inter;margin:2px 0 4px}
 .xsb{display:flex;gap:8px;justify-content:center;padding:6px 14px 10px}.xsb button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #2a2a2e;background:#101012;color:#e9e9ec;font:600 13px Inter}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+header{background:#000;border-bottom:1px solid #2a0a0e}
+select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
+.card:not([style*="--c"]),.prog div,.leg,.sumg div{background:linear-gradient(160deg,#3d0a0f 0,#140305 55%,#060102 100%);border-color:#4a1016}
+.aqv{grid-template-columns:repeat(3,1fr)}.aqv button{min-height:50px;font-size:15px;padding:0 6px}
+.pc{zoom:1.5;margin:2px 5px 2px 0}.aql b{font-size:24px}.aql span{font-size:17px;color:#fff}.aql em{margin-top:4px}.aql{padding:12px 0;row-gap:4px}
+.sa{font-size:13px}
 </style></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -265,11 +272,11 @@ body{padding-bottom:200px}.tm{bottom:140px}
  <div class="sh2"><h2>Aquecimento</h2><button class="aqx" id="aqx" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Voltar ao treino</button></div>
  <div class="card" style="--c:#e0b043"><div class="ct">Sua academia</div>
   <div class="aqg">
-   <label>Tipo de anilha<select id="aqt"><option value="nao">Não olímpica (20, 10, 5, 4, 2, 1)</option><option value="oli">Olímpica (25, 20, 15, 10, 5, 2,5, 1,25)</option></select></label>
+   <label>Tipo de anilha<select id="aqt"><option value="nao">Não olímpica</option><option value="oli">Olímpica</option></select></label>
    <label>Maior anilha (kg)<select id="aqM"><option>25</option><option>20</option><option>15</option><option>10</option></select></label>
    <label>Menor anilha (kg)<select id="aqm"></select></label>
-   <label>Barra (kg)<select id="aqb"><option value="20">20 (olímpica masculina)</option><option value="15">15 (olímpica feminina)</option><option value="10">10 (fora do padrão)</option></select></label>
-  </div></div>
+   <label>Barra (kg)<select id="aqb"><option value="20">20 kg masculina</option><option value="15">15 kg feminina</option><option value="10">10 kg</option></select></label>
+  </div><small class="pzn" id="aqh" style="display:block;margin-top:8px;text-align:center"></small></div>
  <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div><div class="aqn" id="aqn" hidden></div>
   <div class="aqv" id="aqv"></div>
   <label class="aqk">Carga da série principal (kg)<input id="aqk" inputmode="decimal" placeholder="ex.: 140"></label>
@@ -628,6 +635,7 @@ function renderAq(){
  const ms=aqMenores();if(!ms.includes(+AQS.menor))AQS.menor=ms[1];
  $('aqm').innerHTML=ms.map(x=>`<option value="${x}">${fk(x)}</option>`).join('');$('aqm').value=String(AQS.menor);
  $('aqv').innerHTML=['S','B','D','O','A'].map(m=>`<button data-m="${m}" aria-pressed="${AQS.mov===m}">${AQN[m]}</button>`).join('');
+ $('aqh').textContent='Anilhas: '+(AQS.tipo==='nao'?'25, 20, 10, 5, 4, 2, 1':'25, 20, 15, 10, 5, 2,5, 1,25')+' kg';
  $('aqk').value=AQS.kg;{const n=$('aqn'),on=AQS.ctx&&AQS.exn;n.hidden=!on;if(on)n.innerHTML='Exercício: <b>'+esc(AQS.exn)+'</b>'+(AQS.eqn?' · '+esc(AQS.eqn):'')}$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';$('aqe').value=AQS.ae||'pino';$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
  const c=aqCalc();$('aqr').textContent=AQRM[AQS.mov]?'1RM atual de '+AQN[AQS.mov]+': '+fk(AQRM[AQS.mov])+' kg.':'';
  aqPaint()}
@@ -660,6 +668,7 @@ function aqPaint0(){const o=document.getElementById('aqo');
 let sec='treino';
 function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo'){renderEvo();renderEvx()}else renderAq()}
 function goSec(n){if(sec==='treino')TSCR=scrollY;if(n==='treino'&&sec!=='treino')FXKEEP=fx;if(n!=='aq')AQFROM=false;sec=n;document.querySelector('header').hidden=n!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x.dataset.s===n));['treino','evo','res','aq'].forEach(m=>document.getElementById('s-'+m).hidden=m!==sec);renderCurrent();syncAq();scrollTo(0,n==='treino'?TSCR:0)}
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const n0=b.dataset.s;if(sec==='treino')TSCR=scrollY;if(n0==='treino'&&sec!=='treino')FXKEEP=fx;if(n0!=='aq')AQFROM=false;if(n0==='aq'&&!AQFROM)AQS.ctx=null;sec=n0;document.querySelector('header').hidden=sec!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','aq'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();syncAq();scrollTo(0,sec==='treino'?TSCR:0)};
 const roE=new ResizeObserver(()=>{if(sec==='evo'){renderEvo();renderEvx()}});roE.observe(document.body);
 if(location.hostname.endsWith('rpe6.com.br')){document.getElementById('pv').textContent='Página privada. O treino vem da sua planilha e o que você registra é salvo na aba REGISTROS.';liveInit().then(()=>pull());flush()}
