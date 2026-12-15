@@ -140,6 +140,17 @@ body{padding-bottom:150px}.tm{bottom:80px;visibility:hidden;pointer-events:none;
 .blk i{font-style:normal;text-align:center;border-radius:8px;padding:8px 0;background:#141416;border:1px solid #242427;font:600 13px Oswald}.blk i.dn{background:#0e3a22;border-color:#1d6a40;color:#6fe3a5}.blk i.nw{background:linear-gradient(180deg,#f0c35a,#a87c17);color:#1a1204;border-color:#f0c35a}
 .fs{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px}.fs::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--c);margin-top:5px}.fs small{display:block;color:var(--mu);font-size:12px}
 .fq{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:8px 0;font-size:14px}.fq .bar{margin:0;height:12px}.fq b{font:700 18px Oswald}
+
+.tec{margin:0 14px 12px;border-left:2px solid var(--c);padding-left:10px}.tec span{display:block;font:600 11px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--c);margin-bottom:2px}
+.tec a{color:#f2d27a;font-size:14px;text-decoration:underline;text-underline-offset:3px}.tec p{margin:0;font-size:14px;color:#d2d2d6}
+.wuin{margin-top:8px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid #3a2f12;background:linear-gradient(180deg,#1c1608,#0f0b03);color:var(--gd);font-weight:600;font-size:12px}
+.aqg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aqg label,.aqk{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#b9b9be}
+.aqg select,.aqk input{min-height:44px;border-radius:10px;border:1px solid #2b2b30;background:#0b0b0c;color:#fff;font-size:15px;padding:0 10px}
+.aqv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.aqv button{min-height:44px;border-radius:10px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#ddd;font-weight:700}
+.aqv button[aria-pressed=true]{background:linear-gradient(180deg,var(--rd),var(--rd2));color:#fff;border-color:#ff5560}
+.aql{display:grid;grid-template-columns:78px 1fr;gap:2px 10px;padding:9px 0;border-bottom:1px solid #1f1f22}.aql b{font:600 20px Oswald,sans-serif;color:#fff}.aql span{font-size:13px;color:#d6d6da;align-self:center}.aql em{grid-column:1/3;font-style:normal;font-size:12px;color:#8d8d94}
+.aql.pr b{color:var(--gd)}
+@media(max-width:380px){.aqg{grid-template-columns:1fr}}
 </style></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -166,7 +177,7 @@ body{padding-bottom:150px}.tm{bottom:80px;visibility:hidden;pointer-events:none;
 <main class="wrap"><div id="day"></div>
 
 </main>
-<footer><div class="wrap">Treino lido da planilha GABRIEL DUQUES (última aba: 07/12/26). Os dados da página são uma cópia da planilha; na versão final ela lê a planilha sozinha. As abas seguem o plano novo: inferior, superior, inferior, superior, day off, SBD, day off. Sem aquecimento nesta versão.</div></footer></section>
+<footer><div class="wrap">Treino lido da planilha GABRIEL DUQUES. O que você registra é salvo na aba REGISTROS.</div></footer></section>
 <section id="s-evo" hidden><main class="wrap">
  <div class="sh2"><h2>Evolução das marcas</h2><span class="simtag">Exemplo: a aba MARCAS da planilha ainda está vazia</span></div>
  <div class="kp" id="evk"></div>
@@ -179,13 +190,23 @@ body{padding-bottom:150px}.tm{bottom:80px;visibility:hidden;pointer-events:none;
  <div id="resm"></div>
  <div class="card" style="--c:#4a7fe0;margin-top:10px"><div class="ct">Dia a dia</div><div id="resd"></div></div>
 </main></section>
-<section id="s-plano" hidden><main class="wrap">
- <div class="sh2"><h2>Planejamento</h2></div>
- <div class="card" style="--c:#4a7fe0"><div class="ct">Macrociclo 1</div><div id="plb"></div><small class="pzn">A semana vai de 1 a 4. Ao fechar 4 semanas o bloco sobe 1, sem limite. O macrociclo muda quando você mudar.</small></div>
- <div class="card" style="--c:#c78bff;margin-top:10px"><div class="ct">Competição</div><div class="cp"><b>Nenhuma marcada</b><small>Fase desta semana: BASE, com muito volume e muito acessório. Ao marcar uma competição, as fases abaixo contam de trás para frente a partir dela.</small></div><div id="plf"></div></div>
- <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Frequência semanal x meta</div><div id="plq"></div></div>
+<section id="s-aq" hidden><main class="wrap">
+ <div class="sh2"><h2>Aquecimento</h2></div>
+ <div class="card" style="--c:#e0b043"><div class="ct">Sua academia</div>
+  <div class="aqg">
+   <label>Tipo de anilha<select id="aqt"><option value="nao">Não olímpica (20, 10, 5, 4, 2, 1)</option><option value="oli">Olímpica (25, 20, 15, 10, 5, 2,5, 1,25)</option></select></label>
+   <label>Maior anilha (kg)<select id="aqM"><option>25</option><option>20</option><option>15</option><option>10</option></select></label>
+   <label>Menor anilha (kg)<select id="aqm"></select></label>
+   <label>Barra (kg)<select id="aqb"><option value="20">20 (olímpica masculina)</option><option value="15">15 (olímpica feminina)</option><option value="10">10 (fora do padrão)</option></select></label>
+  </div></div>
+ <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div>
+  <div class="aqv" id="aqv"></div>
+  <label class="aqk">Carga da série principal (kg)<input id="aqk" inputmode="decimal" placeholder="ex.: 140"></label>
+  <small id="aqr" class="pzn"></small></div>
+ <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
+  <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
-<nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><i>▣</i>Treino</button><button data-s="evo"><i>↗</i>Evolução</button><button data-s="res"><i>≡</i>Resumo</button><button data-s="plano"><i>◷</i>Plano</button></nav>
+<nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><i>▣</i>Treino</button><button data-s="evo"><i>↗</i>Evolução</button><button data-s="res"><i>≡</i>Resumo</button><button data-s="aq"><i>◔</i>Aquecimento</button></nav>
 <div class="tm" id="tm" role="status"><div class="g"><small>Descanso</small><b id="tmv">0:00</b></div><button id="tm30">+30 s</button><button id="tmx">Pular</button></div>
 <script>
 {
@@ -300,14 +321,14 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button></div>`}).join('');
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';
  return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${e[0]}</h3><div class="eq">${e[2]}</div></div>
- ${e[1]!=='A'?`<div class="e1"><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}</div>
+ ${e[1]!=='A'?`<div class="e1"><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}${'SBD'.includes(e[1])?`<button class="wuin" data-wu="${di},${ei}">Aquecimento</button>`:''}</div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
  <div class="rep" data-k="${di},${ei}"><button data-rep>Repetir esta série na seguinte</button></div>
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div>
- <details class="ex2"><summary>Execução padrão</summary><p>${esc(X[e[4]]||e[4]||'')}</p></details></article>`}
+ ${(()=>{const t=esc(X[e[4]]||e[4]||''),u=/^https:\/\//.test(e[7]||'')?esc(e[7]):'';if(!t&&!u)return'';return `<div class="tec"><span>Técnica padrão</span>${u?`<a href="${u}" target="_blank" rel="noopener">▶ ${t||'Ver vídeo'}</a>`:`<p>${t}</p>`}</div>`})()}</article>`}
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
  let av='';if(d[5])av=`<div class="av"><b>${off?'Plano novo: day off.':'Plano novo: '+d[2]+'.'}</b> ${d[3]}. O treino abaixo é o que está hoje na planilha${off?', só para conferência':''}.</div>`;
  return `<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+av}
@@ -357,7 +378,7 @@ function conv(L){const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1).toLowerCase
  return L.dias.map(d=>{const nm=cap(d.dia),off=!d.ex.length;
   const low=d.ex.some(e=>e.m==='S'||e.m==='D'||/hack|cadeira|leg press|panturrilha|flexora|extensora/i.test(e.n));
   const tags=d.tags.map((t,i)=>i?t.toLowerCase():cap(t));
-  return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):''])]})}
+  return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):'',e.ot||'',e.vd||''])]})}
 async function apiTreino(w){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):''));return r.json()}
 function applyLive(j){if(!j||!j.ok)return false;WDATA[j.semana]=conv(j);SRC[j.semana]='planilha';PER[j.semana]=perOf(j.semana);return true}
 function useLive(j,first){if(!applyLive(j))return;LIVEW=j.semanas||[];
@@ -400,15 +421,47 @@ function renderEvo(){const T=EV.S.map((v,i)=>v+EV.B[i]+EV.D[i]);const t0=T[0],t1
  line(document.getElementById('evs'),[{v:EV.S,c:C.S},{v:EV.B,c:C.B},{v:EV.D,c:C.D}],EV.m,120,300);
  line(document.getElementById('evt'),[{v:T,c:'#e0b043'}],EV.m,Math.floor(t0/20)*20-20,Math.ceil(t1/20)*20+20);
  document.getElementById('evp').innerHTML=[["Deadlift","1RM","287,5 kg","Nov",C.D],["Squat","1RM","242,5 kg","Out",C.S],["Bench","1RM","145 kg","Set",C.B],["Bench","5 reps","120 kg","Dez",C.B],["Deadlift","5 reps","205 kg","14/12",C.D]].map(r=>`<div class="pr" style="--c:${r[4]}"><span class="tg2">${r[0]}</span><span>${r[1]}<small> · ${r[3]}</small></span><b>${r[2]}</b></div>`).join('')}
-function renderPlano(){const w=PER[WK]||[1,1,2];let b='';for(let bl=1;bl<=3;bl++){b+=`<div class="blk"><span>Bloco ${bl}</span>${[1,2,3,4].map(n=>`<i class="${bl<w[1]||bl===w[1]&&n<w[2]?'dn':bl===w[1]&&n===w[2]?'nw':''}">S${n}</i>`).join('')}</div>`}
- document.getElementById('plb').innerHTML=b;
- document.getElementById('plf').innerHTML=[["BASE","o resto","Longe da competição: muito volume e muito acessório.","#4a7fe0"],["ESPECÍFICO","6 semanas","Cortar variações muito diferentes; priorizar o lift e variações próximas.","#e0b043"],["COMPETITIVO","2 semanas","Cargas altas e poucas reps, perto do formato da competição.","#ea2530"],["TAPERING","2 semanas","Diminuir o volume mantendo a intensidade.","#c78bff"],["DELOAD","1 semana","Semana da competição: descanso para chegar inteiro.","#7d8794"],["TRANSIÇÃO","2 semanas","Depois da competição: muito acessório, lifts principais 1 a 2x.","#2fb873"]].map(f=>`<div class="fs" style="--c:${f[3]}"><div><b>${f[0]}</b> · ${f[1]}<small>${f[2]}</small></div></div>`).join('');
- const cnt={S:0,B:0,D:0};D.forEach(d=>{const seen=new Set();d[4].forEach(e=>{if(cnt[e[1]]!==undefined&&!seen.has(e[1])&&/primário|secundário|terciário|quaternário|Bench|Squat|Deadlift|Close|Long/.test((e[5]||'')+e[0])){seen.add(e[1]);cnt[e[1]]++}})});
- const M=[["Supino",'B',4,4,C.B],["Terra",'D',2,2,C.D],["Agachamento",'S',2,3,C.S]];
- document.getElementById('plq').innerHTML=M.map(m=>`<div class="fq"><span>${m[0]}</span><div class="bar" style="--c:${m[4]};--c2:${m[4]}"><i style="width:${Math.min(100,cnt[m[1]]/m[3]*100)}%"></i></div><b>${cnt[m[1]]}x <small style="font-size:12px;color:var(--mu)">meta ${m[2]===m[3]?m[2]:m[2]+'-'+m[3]}</small></b></div>`).join('')+`<small class="pzn">Dias da semana ${WK} com o movimento. A meta é a que você definiu.</small>`}
+
+/* ===== Aquecimento (porta da aba AQUECIMENTO da planilha) ===== */
+const AQRM={S:242.5,B:145,D:287.5,O:80},AQN={S:'Squat',B:'Bench',D:'Deadlift',O:'OHP'};
+let AQS={tipo:'nao',maior:25,menor:1,bar:20,mov:'B',kg:''};try{Object.assign(AQS,JSON.parse(localStorage.getItem('rpe6aq')||'{}'))}catch(e){}
+const aqSave=()=>{try{localStorage.setItem('rpe6aq',JSON.stringify(AQS))}catch(e){}};
+const aqEm=p=>({25:'🟥',20:'🟦',15:'🟨',10:'🟩',5:'⬜',2.5:'⬛',1.25:'▫️'}[p]||'▪️');
+const mr=(x,m)=>Math.round(x/m+1e-9)*m,fk=v=>String(Math.round(v*100)/100).replace('.',',');
+function aqMenores(){return AQS.tipo==='nao'?[2,1,0.5]:[2.5,1.25,0.5]}
+function aqCalc(){const main=num(AQS.kg);if(!main)return null;const nao=AQS.tipo==='nao',bar=+AQS.bar,menor=+AQS.menor,dl=AQS.mov==='D';
+ const g=nao?(menor>=2?2:menor>=1?1:0.5):(menor>=2.5?2.5:menor>=1.25?1.25:menor>=0.5?0.5:0.25);
+ const pl=(nao?[25,20,10,5,4,2,1,0.5]:[25,20,15,10,5,2.5,1.25,0.5,0.25]).filter(p=>p<=+AQS.maior&&p>=g);
+ const rd=main>=60?Math.ceil((nao?4:5)/(2*g))*(2*g):2*g;
+ const rm=AQRM[AQS.mov],it=rm?main/rm:1;
+ const last=mr((it>=0.9?0.95:it>=0.8?0.92:0.88)*main,2*g);
+ const out=[];const s1=dl?bar+40:bar;out.push({kg:s1,r:6});let mx=s1;
+ if(!dl){const v=bar+40<=0.67*main?bar+40:Math.max(bar+10,mr(0.5*main,rd));if(v<0.7*main&&v>s1){out.push({kg:v,r:6});mx=Math.max(mx,v)}}
+ {const v=bar+80<=0.62*main?bar+80:mr(0.72*main,rd);if(v>mx&&v<last){out.push({kg:v,r:3});mx=Math.max(mx,v)}}
+ const base=mx,dist=last-base,n=dist<=0?0:Math.max(1,Math.min(5,Math.round(dist/(0.09*main))));
+ const T=[[1],[0.55,1],[0.45,0.8,1],[0.38,0.68,0.88,1],[0.3,0.55,0.75,0.9,1]];
+ for(let k=1;k<=n;k++){const v=k===n?last:mr(base+T[n-1][k-1]*dist,rd);if(v>mx){out.push({kg:v,r:1});mx=v}}
+ const lado=kg=>{const l=(kg-bar)/2;if(l<=0)return'só a barra';const run=list=>{let rest=l,txt='';list.forEach(p=>{const q=Math.floor(Math.round(rest/p*1e6)/1e6);if(q>0){txt+=(aqEm(p)+fk(p)+' ').repeat(q);rest-=q*p}});return{rest,txt:txt.trim()}};
+  const a=run(pl),b=run(pl.filter(p=>p!==5)),r=b.rest<a.rest-0.001?b:a;return r.txt+(r.rest>0.001?' (+'+fk(r.rest*2)+' kg sem anilha)':'')};
+ return{rows:out.map(o=>({...o,p:lado(o.kg)})),main,mp:lado(main),it,rm}}
+function renderAq(){
+ const $=id=>document.getElementById(id);
+ $('aqt').value=AQS.tipo;$('aqM').value=String(AQS.maior);$('aqb').value=String(AQS.bar);
+ const ms=aqMenores();if(!ms.includes(+AQS.menor))AQS.menor=ms[1];
+ $('aqm').innerHTML=ms.map(x=>`<option value="${x}">${fk(x)}</option>`).join('');$('aqm').value=String(AQS.menor);
+ $('aqv').innerHTML=['S','B','D','O'].map(m=>`<button data-m="${m}" aria-pressed="${AQS.mov===m}">${AQN[m]}</button>`).join('');
+ $('aqk').value=AQS.kg;
+ const c=aqCalc();$('aqr').textContent=AQRM[AQS.mov]?'1RM atual de '+AQN[AQS.mov]+': '+fk(AQRM[AQS.mov])+' kg.':'';
+ $('aqo').innerHTML=c?c.rows.map((r,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r.kg)} kg × ${r.r}</span><em>${esc(r.p)}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(c.main)} kg · ${Math.round(c.it*100)}% do 1RM</span><em>${esc(c.mp)}</em></div>`:'<p class="pzn">Digite a carga da série principal para ver o aquecimento.</p>'}
+['aqt','aqM','aqm','aqb'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{const k={aqt:'tipo',aqM:'maior',aqm:'menor',aqb:'bar'}[id];AQS[k]=e.target.value;aqSave();renderAq()}));
+document.getElementById('aqk').addEventListener('input',e=>{AQS.kg=e.target.value;aqSave();const keep=document.activeElement;const c=aqCalc();document.getElementById('aqo').innerHTML=c?c.rows.map((r,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r.kg)} kg × ${r.r}</span><em>${esc(r.p)}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(c.main)} kg · ${Math.round(c.it*100)}% do 1RM</span><em>${esc(c.mp)}</em></div>`:'<p class="pzn">Digite a carga da série principal para ver o aquecimento.</p>'});
+document.getElementById('aqv').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;AQS.mov=b.dataset.m;aqSave();renderAq()});
+day.addEventListener('click',ev=>{const w=ev.target.closest('[data-wu]');if(!w)return;const[a,b]=w.dataset.wu.split(',').map(Number);const e=D[a][4][b];const l=e[3][0]||[];const kg=num(String(l[2]||'').split('-')[0]);AQS.mov=e[1];AQS.kg=kg?String(kg).replace('.',','):'';aqSave();goSec('aq')});
+
 let sec='treino';
-function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo')renderEvo();else renderPlano()}
-document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sec=b.dataset.s;[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','plano'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();scrollTo(0,0)};
+function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo')renderEvo();else renderAq()}
+function goSec(n){sec=n;[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x.dataset.s===n));['treino','evo','res','aq'].forEach(m=>document.getElementById('s-'+m).hidden=m!==sec);renderCurrent();scrollTo(0,0)}
+document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sec=b.dataset.s;[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','aq'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();scrollTo(0,0)};
 const roE=new ResizeObserver(()=>{if(sec==='evo')renderEvo()});roE.observe(document.body);
 if(location.hostname.endsWith('rpe6.com.br')){document.getElementById('pv').textContent='Página privada. O treino vem da sua planilha e o que você registra é salvo na aba REGISTROS.';liveInit().then(()=>pull());flush()}
 }
