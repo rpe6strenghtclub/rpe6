@@ -215,6 +215,10 @@ body{padding-bottom:200px}.tm{bottom:140px}
 .aqg[hidden],label[hidden]{display:none}.und{white-space:nowrap}
 .aqn{text-align:center;font-size:14px;color:#d6d6da;margin:-2px 0 10px;padding:8px;border-radius:10px;background:#0c0c0e;border:1px solid #1c1c1e}.aqn[hidden]{display:none}.aqn b{color:#fff}
 .wuin{min-height:44px;padding:0 16px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.rend{position:fixed;inset:0;z-index:40;background:#000d;display:grid;place-items:center;padding:16px}.rend[hidden]{display:none}
+.rendc{width:min(360px,100%);background:#0a0a0b;border:2px solid var(--rd);border-radius:20px;padding:22px;text-align:center;box-shadow:0 0 40px #ea253055}
+.rendc small{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#ff8f96}.rendc h2{font-size:32px;margin:6px 0 4px}.rendc p{margin:0 0 14px;font-size:17px;color:#d6d6da}.rendc p b{font:700 26px Oswald;color:var(--gd)}.rendc .sb{width:100%}
+.cpd{grid-column:2/-1;min-height:34px;border-radius:9px;border:1px solid #2a2a2e;background:#101012;color:#b9b9be;font:600 12px Inter;margin:2px 0 4px}
 </style></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -273,7 +277,7 @@ body{padding-bottom:200px}.tm{bottom:140px}
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
   <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
-<div id="ses"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
+<div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button></nav>
 <div class="tm" id="tm" role="status"><div class="tch" id="tch"><small>Descanso: escolha o tempo</small><div class="tco"><button data-t="90">1:30</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button data-t="300">5:00</button><button data-t="600">10:00</button></div></div><div class="trun"><div class="g"><small id="tml">Descanso</small><b id="tmv">0:00</b></div><button id="tmc">Trocar</button><button id="tm30">+30 s</button></div><button id="tmx">Fechar</button></div>
 <script>
@@ -388,13 +392,12 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="Carga série ${si+1}" data-f="kg" placeholder="${esc(s.kg||'kg')}" value="${esc(v.kg??'')}" style="${lcs(v.kg,e[1])}">
   <input inputmode="numeric" aria-label="Reps feitas série ${si+1}" data-f="r" placeholder="${esc(s.r)}" value="${esc(v.r??'')}">
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
-  <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}</div>`}).join('');
+  <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('');
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';
  return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${e[0]}</h3><div class="eq">${e[2]}</div></div>
  ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}<button class="wuin" data-wu="${di},${ei}">Aquecimento</button></div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
- <div class="rep" data-k="${di},${ei}"><button data-rep>Repetir esta série na seguinte</button></div>
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
  ${(()=>{const t=esc(X[e[4]]||e[4]||''),u=/^https:\/\//.test(e[7]||'')?esc(e[7]):'';if(!t&&!u)return'';return `<div class="tec"><span>Técnica padrão</span>${t?`<p>${t}</p>`:''}${u?`<a class="vd" href="${u}" target="_blank" rel="noopener">Toque aqui para ver o vídeo</a>`:''}</div>`})()}
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
@@ -411,9 +414,9 @@ function updE1(di,ei){const art=day.querySelectorAll('.ex')[ei];const b=art&&art
 day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.obs){const[a,b]=t.dataset.obs.split(',');put(K(a,b,'obs'),t.value);return}
  const row=t.closest('.st');if(!row)return;const[a,b,c]=row.dataset.k.split(',');const v=get(K(a,b,c))||{};v[t.dataset.f]=t.value;put(K(a,b,c),v);updE1(+a,+b)});
 let tmT=0,tmI,tmE=0;const tm=document.getElementById('tm'),tmv=document.getElementById('tmv');
-function tick(){tmT=Math.max(0,Math.ceil((tmE-Date.now())/1000));tmv.textContent=Math.floor(tmT/60)+':'+String(tmT%60).padStart(2,'0');if(tmT<=0){clearInterval(tmI);tm.classList.remove('on');restEnd()}}
+function tick(){if(!tmE)return;tmT=Math.max(0,Math.ceil((tmE-Date.now())/1000));tmv.textContent=Math.floor(tmT/60)+':'+String(tmT%60).padStart(2,'0');if(tmT<=0){clearInterval(tmI);tm.classList.remove('on');const en=tmE;tmE=0;restEnd(en)}}
 function rest(s){clearInterval(tmI);tmE=Date.now()+s*1000;tm.classList.add('on');tick();tmI=setInterval(tick,500)}
-document.getElementById('tm30').onclick=()=>{tmE+=30000;tick()};document.getElementById('tmx').onclick=()=>{clearInterval(tmI);tmE=0;tm.classList.remove('ch','on')};
+document.getElementById('tm30').onclick=()=>{if(tmE){tmE+=30000;tick()}};document.getElementById('tmx').onclick=()=>{clearInterval(tmI);tmE=0;tm.classList.remove('ch','on')};
 let chT=0;const tch=document.getElementById('tch');function askRest(){clearInterval(tmI);clearTimeout(chT);tm.classList.add('on','ch');chT=setTimeout(()=>{if(tm.classList.contains('ch'))tm.classList.remove('on','ch')},25000)}
 tch.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;clearTimeout(chT);tm.classList.remove('ch');rest(+b.dataset.t)};
 day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
@@ -441,10 +444,13 @@ function lcInfo(kgs,m){const rm=RM1[m];if(!rm)return null;const v=String(kgs||''
 /* desfazer */
 const UND=[];
 function snapEx(a,b){const n=sets(D[a][4][b]).length,o=[];for(let i=0;i<n;i++){const k=K(a,b,i);o.push([k,localStorage.getItem(k)])}return o}
-day.addEventListener('click',ev=>{let a,b,lab;const okb=ev.target.closest('[data-ok]'),rb=ev.target.closest('[data-rep]'),ab=ev.target.closest('.acc button');
- if(okb){[a,b]=okb.closest('.st').dataset.k.split(',');lab='série'}else if(rb){[a,b]=rb.parentNode.dataset.k.split(',')}else if(ab){[a,b]=ab.parentNode.dataset.k.split(',')}else return;
- UND.push({w:WK,s:snapEx(+a,+b),lab:okb?(okb.closest('.st').classList.contains('d')?'série desmarcada':'série concluída'):rb?'série repetida':'ajuste de carga'});if(UND.length>20)UND.shift();sesUi()},true);
+day.addEventListener('click',ev=>{let a,b,lab;const okb=ev.target.closest('[data-ok]'),rb=ev.target.closest('[data-rep]'),ab=ev.target.closest('.acc button'),cb=ev.target.closest('[data-cpd]');
+ if(cb){[a,b]=cb.closest('.st').dataset.k.split(',')}else if(okb){[a,b]=okb.closest('.st').dataset.k.split(',');lab='série'}else if(rb){[a,b]=rb.parentNode.dataset.k.split(',')}else if(ab){[a,b]=ab.parentNode.dataset.k.split(',')}else return;
+ UND.push({w:WK,s:snapEx(+a,+b),lab:cb?'cópia da série':okb?(okb.closest('.st').classList.contains('d')?'série desmarcada':'série concluída'):rb?'série repetida':'ajuste de carga'});if(UND.length>20)UND.shift();sesUi()},true);
 let toT=0;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toT);toT=setTimeout(()=>el.hidden=true,2600)}
+day.addEventListener('click',ev=>{const cb=ev.target.closest('[data-cpd]');if(!cb)return;const[a,b,c]=cb.closest('.st').dataset.k.split(',').map(Number),ss=sets(D[a][4][b]),src=get(K(a,b,c))||{},sp=ss[c];
+ for(let i=c+1;i<ss.length;i++){const v=get(K(a,b,i))||{};['kg','r','rpe'].forEach(f=>{let x=src[f];if(x==null||x===''){x=sp[f];if(f==='kg'&&/[-/]/.test(String(x||'')))x=''}if(x!=null&&x!=='')v[f]=String(x)});put(K(a,b,i),v)}
+ const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Série copiada para as '+(ss.length-c-1)+' abaixo')});
 function undo(){const u=UND.pop();if(!u)return;if(u.w!==WK){sesUi();return}const y=scrollY,keep=fx;
  u.s.forEach(([k,raw])=>{if(raw==null)localStorage.removeItem(k);else{try{localStorage.setItem(k,raw)}catch(e){}}HC=null;put(k,get(k)||{})});
  FXKEEP=keep;renderCurrent();scrollTo(0,y);sesUi();toast('Ação desfeita: '+u.lab+(UND.length?' ('+UND.length+' restantes)':''))}
@@ -469,7 +475,12 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function parseRest(t){t=String(t||'').toLowerCase().replace(/\s/g,'');if(!t)return null;let m=t.match(/^(\d+)min(?:(\d+)s?)?/);if(m)return +m[1]*60+(+m[2]||0);m=t.match(/^(\d+)s/);if(m)return +m[1];return null}
 function autoRest(a,b){const sec=parseRest((D[a][4][b]||[])[8]);if(sec){document.getElementById('tml').textContent='Descanso da planilha';rest(sec)}else{document.getElementById('tml').textContent='Descanso';askRest()}}
 document.getElementById('tmc').onclick=()=>{clearTimeout(chT);tm.classList.add('ch');chT=setTimeout(()=>tm.classList.remove('ch'),12000)};
-function restEnd(){vib([200,100,200,100,300]);if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Descanso encerrado',{body:'Hora da próxima série.',tag:'rest'})}catch(e){}}}
+let rendI=0,rendT=0;const rend=document.getElementById('rend');
+function rendUp(){const t=Math.max(0,Math.floor((Date.now()-rendT)/1000)),el=document.getElementById('rendt');if(el)el.textContent=t<2?'agora':'há '+fmt(t)}
+function rendClose(){rend.hidden=true;clearInterval(rendI)}
+function restEnd(en){rendT=en||Date.now();vib([300,150,300,150,500]);rend.innerHTML='<div class="rendc"><small>Descanso encerrado</small><h2>Hora da próxima série</h2><p>Terminou <b id="rendt">agora</b></p><button class="sb" data-rend>Fechar</button></div>';rend.hidden=false;rendUp();clearInterval(rendI);rendI=setInterval(rendUp,1000);
+ if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Descanso encerrado',{body:'Hora da próxima série.',tag:'rest'})}catch(e){}}}
+rend.onclick=e=>{if(e.target===rend||e.target.closest('[data-rend]'))rendClose()};
 document.addEventListener('visibilitychange',()=>{if(tmE&&!document.hidden)tick()});
 /* foco: um exercício por vez */
 let fx=0;const fxn=document.getElementById('fxn');
@@ -483,7 +494,7 @@ function fxApply(){const arts=day.querySelectorAll('.ex'),n=arts.length;arts.for
 function fxGo(d){const n=day.querySelectorAll('.ex').length;fx=Math.max(0,Math.min(n-1,fx+d));fxApply();scrollTo({top:Math.max(0,fxn.getBoundingClientRect().top+scrollY-110)})}
 fxn.onclick=e=>{const b=e.target.closest('[data-fx]');if(b&&!b.disabled)fxGo(+b.dataset.fx)};
 day.addEventListener('click',ev=>{const f=ev.target.closest('.fxf [data-fx]');if(f){fxGo(1);return}
- const row=ev.target.closest('.st');if(!row)return;updLst(row);if(ev.target.closest('[data-ok]')&&row.classList.contains('d')){vib(row.querySelector('.prb')?[60,40,60,40,120]:40)}
+ if(!rend.hidden&&ev.target.closest('[data-ok]'))rendClose();const row=ev.target.closest('.st');if(!row)return;updLst(row);if(ev.target.closest('[data-ok]')&&row.classList.contains('d')){vib(row.querySelector('.prb')?[60,40,60,40,120]:40)}
  const[a,b]=row.dataset.k.split(',');if(+a===cur&&day.querySelector('.ex'))fxApply2()});
 function fxApply2(){const keep=fx;fxApply();fx=keep}
 day.addEventListener('input',ev=>{const row=ev.target.closest('.st');if(row)updLst(row)});
