@@ -522,7 +522,7 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <section class="panel wrap block" id="equipe">
 <h2>Treinadores da RPE6</h2>
 <div class="trainers">
-<div class="trainer"><img src="assets/gabriel-campeao.jpg" width="900" height="1260" alt="Gabriel Duques com troféu de campeão e medalha" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role lider">Líder e fundador da equipe</p><ul class="hl"><li><b>Árbitro da IPF</b> e organizador de campeonatos</li><li><b>+100 pódios</b> de alunos em regionais e <b>+10</b> em federados</li><li><b>7 anos</b> de atuação na Educação Física</li><li><b>Coordenador e assistente técnico</b> do time de supino de São José dos Campos</li><li>Formado em Educação Física, <b>especialista em biomecânica</b></li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-gabriel" aria-expanded="false" aria-controls="mais-gabriel">Saiba mais</button><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
+<div class="trainer"><img class="tp" src="assets/gabriel-campeao.jpg" width="720" height="1140" alt="Gabriel Duques com troféu de campeão e medalha" loading="lazy"><div><h3 class="tname">Gabriel Duques</h3><p class="role lider">Líder e fundador da equipe</p><ul class="hl"><li><b>Árbitro e atleta da IPF</b>, organizador de campeonatos</li><li><b>+100 pódios</b> de alunos em regionais e <b>+10</b> em federados</li><li><b>7 anos</b> de atuação na Educação Física</li><li><b>Coordenador e assistente técnico</b> do time de supino de São José dos Campos</li><li>Formado em Educação Física, <b>especialista em biomecânica</b></li></ul><p class="row" style="margin:18px 0 0"><button type="button" class="btn" data-more="mais-gabriel" aria-expanded="false" aria-controls="mais-gabriel">Saiba mais</button><a class="btn" href="#contato" data-treinador="Gabriel Duques">Quero treinar com o Gabriel</a><a class="btn ghost" href="https://www.instagram.com/gabduques" target="_blank" rel="noopener">Instagram do Gabriel</a></p></div></div>
 <div class="tpanel" id="mais-gabriel" hidden><div class="vidblock">
 <div class="vtxt"><p class="eyebrow">Nossa missão</p><h2>Mais do que uma equipe, um sonho</h2><p class="muted" style="margin:0">Levar o esporte de força, e a sensação que ele propõe, para o maior número de pessoas possível.</p></div>
 <video controls playsinline preload="metadata" poster="assets/apresentacao-gabriel.jpg" aria-label="Vídeo de apresentação da RPE6 Strength Club com Gabriel Duques"><source src="assets/apresentacao-gabriel.mp4" type="video/mp4"></video>
@@ -1149,7 +1149,6 @@ g.forEach(function(arr){var n=arr.length;arr.forEach(function(x,i){var l=Math.ma
 .trainer .row .btn{width:100%;white-space:nowrap;font-size:clamp(15px,4.4vw,19px);padding:14px 8px}
 .trainer .hl li{font-size:16.5px}
 }
-@media (max-width:760px){.trainer>img[src$="gabriel-campeao.jpg"]{inset:0 auto auto 0;height:auto;aspect-ratio:5/7;object-fit:cover;object-position:50% 30%}.trainer:has(>img[src$="gabriel-campeao.jpg"])>div:last-child{padding-top:500px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 450px,rgba(0,0,0,.88) 520px,rgba(0,0,0,.96) 100%)}}
 </style>
 <style id="fw">
 @media (max-width:760px){
@@ -1168,7 +1167,8 @@ html.kbd .tabbar,html.kbd .fab{display:none!important}
 .atl a,.card>a,.fc a{display:inline-flex;align-items:center;min-height:44px}
 footer li a{display:inline-block;padding:13px 0}
 }
-@media (min-width:761px){.trainer>img[src$="gabriel-campeao.jpg"]{object-position:50% 6%}}
+@media (min-width:761px){.trainer>img.tp[src*="gabriel-campeao"]{object-position:50% 12%}}
+@media (max-width:760px){.trainer>img[src*="gabriel-campeao"]{height:540px}.trainer:has(>img[src*="gabriel-campeao"])>div:last-child{padding-top:250px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 140px,rgba(0,0,0,.55) 240px,rgba(0,0,0,.88) 340px,#000 470px)}}
 </style>
 </body>
 </html>
