@@ -241,6 +241,9 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 #swp button.rc{border-color:#2fb873;color:#8fe3a8}#swp button.cl{background:#000;color:#9a9aa2}
 .chg{margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1px solid #e0a21a;background:linear-gradient(160deg,#3a2a06,#150f03);text-align:center;font-size:14px;color:#f3dfae}
 .chg b{display:block;margin-bottom:4px;color:#ffd36b;font:700 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}.chg div{margin:3px 0}.chg button{margin-top:8px;min-height:40px;padding:0 18px;border-radius:10px;border:1px solid #6b5316;background:#1c1608;color:#ffd36b;font-weight:700}
+
+.chg .hot{color:#fff;background:#6b1218;border-radius:8px;padding:6px 8px}
+.refw{margin:8px auto 0;display:block;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid #333;background:linear-gradient(180deg,#1b1b1e,#101012);color:#ddd;font-weight:600;font-size:13px}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -262,7 +265,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
   <div class="card" style="--c:var(--gd)"><div class="ct">Metas</div><div id="goals"></div></div>
  </div>
 </div></header><div class="simb" id="simb"><b>Modo simulado.</b> Dados de exemplo preenchidos como se você tivesse feito o treino: reps feitas, RPE feito e observações. Nada disso é salvo no seu treino real. Toque de novo no botão para sair.</div>
-<section id="s-treino"><div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><div class="wb"><button id="wprev" aria-expanded="false">Outras semanas</button></div></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div></div></div>
+<section id="s-treino"><div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><div class="wb"><button id="wprev" aria-expanded="false">Outras semanas</button></div></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div><button class="refw" id="refw">Atualizar treino</button></div></div>
 <nav><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div></nav>
 <main class="wrap"><details class="leg"><summary>Legenda das cores</summary><div class="legb"><b>RPE</b><div><i style="background:#8fe3a8">5</i><i style="background:#2fb873">6</i><i style="background:#f2e27a">7</i><i style="background:#e0a21a">8</i><i style="background:#ff8a8a">9</i><i style="background:#e0212e">10</i></div><b>Carga em % do 1RM</b><div><i style="background:#f6efa6">&lt;70</i><i style="background:#e8c13a">70-80</i><i style="background:#ff9a8a">80-88</i><i style="background:#ee3a3a">88-95</i><i style="background:#d4101c">95+</i></div><b>Dias</b><div><i style="background:#2fb873">feito</i><i style="background:#c4222d">não feito</i><i style="background:#4a7fe0">hoje</i></div></div></details><div id="fxn"></div><div id="day"></div>
 
@@ -378,25 +381,32 @@ const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(
 const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec',AKEY='857815ef8316380f4f4a09e8';
 const SRC={};let LIVEW=[];const RM1={S:242.5,B:145,D:287.5};
 let Q={};try{Q=JSON.parse(localStorage.getItem('rpe6queue'))||{}}catch(e){}
-const qsave=()=>{try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}};
+const IDBN='rpe6db';
+function idbOpen(){return new Promise((ok,no)=>{try{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore('q');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function idbSet(v){try{const d=await idbOpen();d.transaction('q','readwrite').objectStore('q').put(JSON.stringify(v),'queue')}catch(e){}}
+async function idbGet(){try{const d=await idbOpen();return await new Promise(ok=>{const r=d.transaction('q').objectStore('q').get('queue');r.onsuccess=()=>{try{ok(JSON.parse(r.result||'{}'))}catch(e){ok({})}};r.onerror=()=>ok({})})}catch(e){return{}}}
+const qsave=()=>{try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}idbSet(Q)};
 let qT=0;
 function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,16).replace('T',' ')}
 function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1],a=+p[2],b=+p[3],c=p[4];const dd=(WDATA[w]||[])[a];if(!dd||!dd[4][b])return;
- const ex=dd[4][b][0],id=w+'|'+a+'|'+b+'|'+c;
- if(c==='obs')Q[id]={t:stamp(),w,d:dd[0],e:ex,s:'',kg:'',r:'',rpe:'',ok:'',tp:'obs',o:String(v||''),id};
- else Q[id]={t:stamp(),w,d:dd[0],e:ex,s:+c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:v.ok?'SIM':'',tp:'serie',o:(x=>x?'TROCA: '+x:'')(SUBN(a,b)),id};
+ const ex=dd[4][b][0],cd=dd[4][b][9]||'',id=w+'|'+a+'|'+b+'|'+c+(cd?'|'+cd:''),qk=cd?w+'|'+cd+'|'+c:id;
+ if(c==='obs')Q[qk]={t:stamp(),w,d:dd[0],e:ex,s:'',kg:'',r:'',rpe:'',ok:'',tp:'obs',o:String(v||''),id};
+ else Q[qk]={t:stamp(),w,d:dd[0],e:ex,s:+c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:v.ok?'SIM':'',tp:'serie',o:(x=>x?'TROCA: '+x:'')(SUBN(a,b)),id};
  qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
 async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);
  try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})});
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
 async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};
- j.rows.forEach(x=>{if(x[12])last[x[12]]=x});
- Object.keys(last).forEach(id=>{const x=last[id],p=id.split('|'),key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+ j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
+ Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
  if(ch&&!DEMO)renderCurrent()}catch(e){}}
 window.addEventListener('online',flush);
+idbGet().then(o=>{let n=0;Object.keys(o||{}).forEach(k=>{if(!Q[k]){Q[k]=o[k];n++}});if(n){qsave();flush()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Object.keys(Q).length)flush()});
+function findPos(w,cd){const d=WDATA[w]||[];for(let a=0;a<d.length;a++)for(let b=0;b<d[a][4].length;b++)if(d[a][4][b][9]===cd)return[a,b];return null}
 const put=(k,v)=>{HC=null;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(!DEMO)enqueue(k,v)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{const v=parseFloat(String(s||'').replace(',','.'));return isNaN(v)?null:v};
@@ -412,7 +422,7 @@ function stats(di){let t=0,d=0,ton=0;D[di][4].forEach((e,ei)=>sets(e).forEach((s
 function e1(di,ei){const e=D[di][4][ei];if(e[1]==='A')return null;let best=null;sets(e).forEach((s,si)=>{const v=get(K(di,ei,si))||{};const kg=num(v.kg)||(/[-/]/.test(String(s.kg))?null:num(s.kg)),r=num(v.r),rp=num(v.rpe);if(v.ok&&kg&&r&&rp){const p=pct(r,rp);if(p){const x=kg/p*100;if(!best||x>best)best=x}}});return best}
 function SUBN(di,ei){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+WK+'|'+di+'|'+ei)||'null');const e=D[di]&&D[di][4][ei];return o&&e&&o.o===e[0]?o.n:''}catch(x){return''}}
 function swAlts(name){const g=GRP[name];if(!g)return[];const w=name.toLowerCase().split(/\s+/).filter(x=>x.length>3);return Object.keys(GRP).filter(n=>GRP[n]===g&&n!==name).map(n=>({n,k:w.some(x=>n.toLowerCase().includes(x))?0:1})).sort((a,b)=>a.k-b.k).slice(0,8).map(x=>x.n)}
-function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}a=a.filter(c=>c.w===WK);if(!a.length)return'';return '<div class="chg"><b>A planilha foi alterada</b>'+a.map(c=>'<div>'+esc(c.day)+': '+(c.rem.length?'saiu '+esc(c.rem.join(', ')):'')+(c.rem.length&&c.add.length?' · ':'')+(c.add.length?'entrou '+esc(c.add.join(', ')):'')+'</div>').join('')+'<button data-chgx>Entendi</button></div>'}
+function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}a=a.filter(c=>c.w===WK);if(!a.length)return'';return '<div class="chg"><b>A planilha foi alterada</b>'+a.map(c=>(c.rem.length||c.add.length?'<div>'+esc(c.day)+': '+(c.rem.length?'saiu '+esc(c.rem.join(', ')):'')+(c.rem.length&&c.add.length?' · ':'')+(c.add.length?'entrou '+esc(c.add.join(', ')):'')+'</div>':'')+(c.mod||[]).map(m=>'<div'+(m.logged?' class="hot"':'')+'>'+esc(c.day)+', '+esc(m.n)+': '+esc(m.from||'sem prescrição')+' → '+esc(m.to||'sem prescrição')+(m.logged?' (já tem registro)':'')+'</div>').join('')).join('')+'<button data-chgx>Entendi</button></div>'}
 function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  const rm1=RM1[e[1]];let anyR=false,rpeTxt='';
  const rx='<div class="rxh">Prescrição</div><div class="rxt"><span></span><span>Séries</span><span>Reps</span><span>Carga (kg)</span><span>RPE prescrito</span></div>'+e[3].map((l,k)=>{const mult=e[3].length>1,lab=mult?(k===0?'Top set':'Back-off'):'Prescrito';const kgs=String(l[2]||''),rg=/[-/]/.test(kgs);if(rg){anyR=true;rpeTxt=l[3]||rpeTxt}const lc=lcInfo(kgs,e[1]),rc=rpeCol(l[3]);
@@ -423,7 +433,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('')+`<div class="xsb"><button data-addset data-k="${di},${ei}">+ Adicionar série</button>${e.xs?`<button data-rmset data-k="${di},${ei}">Remover série extra</button>`:''}</div>`;
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
- return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
+ return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
  ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}<button class="wuin" data-wu="${di},${ei}">Aquecimento</button></div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
@@ -543,7 +553,7 @@ let SES=null;try{SES=JSON.parse(localStorage.getItem('rpe6ses'))}catch(e){}
 const ses=document.getElementById('ses'),sumEl=document.getElementById('sum');
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
 function sesUi(){const q=Object.keys(Q).length,on=navigator.onLine!==false,q0=Object.values(Q).map(x=>x.t?new Date(String(x.t).replace(' ','T')).getTime():NaN).filter(x=>!isNaN(x)),age=q0.length?(Date.now()-Math.min(...q0))/6e4:0,stall=q>0&&age>=10,key=(SES?1:0)+'|'+q+'|'+on+'|'+UND.length+'|'+(stall?1:0);
- if(ses._k!==key){ses._k=key;const sy=stall?`<button class="sy w rt" data-retry>Envio parado (${q}). Tentar</button>`:q?`<span class="sy w">${on?'Enviando':'Offline, salvo'} (${q})</span>`:'<span class="sy">Sincronizado</span>';
+ if(ses._k!==key){ses._k=key;const sy=stall?`<button class="sy w rt" data-retry>Envio parado (${q}). Tentar</button>`:q?`<span class="sy w">${on?'':'Sem internet: '}${q} ${q>1?'registros aguardando envio':'registro aguardando envio'}</span>`:'<span class="sy">Sincronizado</span>';
   ses.innerHTML=sy+(UND.length?'<button class="und" data-und>Desfazer ('+UND.length+')</button>':'')+(SES?'<button class="sb run" data-ses="end"><b class="tt"></b>Finalizar</button>':'<button class="sb" data-ses="go">Iniciar treino</button>')}
  const t=ses.querySelector('.tt');if(t&&SES)t.textContent=fmt(Math.max(0,Math.floor((Date.now()-SES.t0)/1000)))}
 setInterval(sesUi,1000);sesUi();
@@ -579,8 +589,8 @@ function renderEvx(){const el=document.getElementById('evx');if(!el)return;const
  mv.forEach(([m,nm,col,goal])=>{const pts=P[m],svg=document.getElementById('evx-'+m);if(!svg)return;const vs=pts.map(x=>x[1]);const mn=Math.floor((Math.min(RM1[m],...vs)-10)/10)*10,mx=Math.ceil((Math.max(goal||0,...vs)+5)/10)*10;
   line(svg,[{v:vs,c:col}],pts.map(x=>x[0].slice(0,5)),mn,mx,[{v:RM1[m],c:'#8d8d92',t:'1RM'}].concat(goal?[{v:goal,c:'#e9e9ec',t:'Meta'}]:[]))})}
 const GRP={};Object.entries({"Agachamento": ["High Bar Squat", "Low Bar Squat", "Stiletto Squat", "Pause Squat", "Double Pause Squat", "Tempo Squat", "Complex Squat", "Pin Squat", "Box Squat", "Safety Bar Squat", "Squat Contra Band", "Smith Squat", "Smith Stiletto Squat", "Zercher Squat"], "Supino": ["Bench Press", "DB Bench Press", "Long Pause Bench Press", "Double Pause Bench Press", "Segment Bench Press", "Tempo Bench Press", "Spoto Press", "Close Grip Bench Press", "Wide Grip Bench Press", "Larsen Press", "Incline Bench Press", "Decline Bench Press", "Incline DB Press", "Decline DB Press", "Pin Bench Press", "Board Press", "Bench Press Contra Band"], "Terra": ["Sumo Deadlift", "Conventional Deadlift", "Pause Deadlift", "Deficit Pause Deadlift", "Segment Deadlift", "Double Pause Deadlift", "Tempo Deadlift", "Eccentric Deadlift", "Deficit Deadlift", "Block Pull", "Rack Pull", "Romanian Deadlift", "Stiff Deadlift", "Zercher Deadlift", "Deadlift Contra Band"], "Inferiores": ["Belt Squat", "Sissy Squat", "Leg Press", "Hack Linear", "Hack Pendulo", "Cadeira Extensora", "Cadeira Flexora", "Mesa Flexora", "Cadeira Adutora", "Cadeira Abdutora", "Panturrilha em Pé", "Panturrilha Sentado", "Banco Romano", "Agachamento Bulgaro", "Afundo", "Abdução de Quadril", "Extensão de Quadril", "Extensão de Quadril Cruzada", "Coice", "Elevação Pelvica", "Good Morning", "Agachamento Taça", "Agachamento Taça com Calço", "Passada", "Step-Up", "Flexão Nórdica", "Flexão Nórdica Reversa", "Glute Ham Raise", "Reverse Hyper", "Panturrilha no Leg Press"], "Costas": ["Pendlay Row", "Remada Aberta", "Remada Fechada", "Serrote", "Remada Cavalinho", "Puxada Aberta", "Puxada Fechada", "Barra Fixa Aberta", "Barra Fixa Supinada", "Barra Fixa Graviton", "Pulldown", "Pullover", "Remada Curvada", "Seal Row"], "Ombros": ["Desenvolvimento Halter", "Desenvolvimento Militar", "Elevação Lateral", "Elevação Frontal", "Encolhimento", "Desenvolvimento Máquina", "Face Pull", "Crucifixo Inverso", "Wall Ball Slide", "Elevação Y", "Manguito Rotador"], "Peito": ["Crucifixo Reto", "Crucifixo Inclinado 45°", "Crucifixo Inclinado 30°", "Crucifixo Máquina", "Flexão de Braço", "Crossover"], "Tríceps": ["Triceps Testa", "Triceps Francês", "Triceps Polia", "Triceps Paralela", "Graviton Paralela", "JM Press"], "Bíceps": ["Rosca Direta", "Rosca Máquina", "Rosca Alternada", "Rosca Martelo", "Rosca Scott", "Rosca Concentrada", "Rosca Bayesian", "Rosca Inclinada", "Rosca Inversa", "Rosca de Punho", "Pegada Estática"], "Abdominal": ["Prancha Frontal", "Prancha Lateral", "Abdominal Supra", "Abdominal Infra", "Hanging Leg Raise", "Abdominal na Polia", "Abdominal Declinado", "Abdominal Remador", "Abdominal Canivete", "Abdominal Bicicleta", "Roda Abdominal", "Pallof Press", "Rotação na Polia", "Dead Bug", "Bird Dog", "Farmer's Walk", "Suitcase Carry"]}).forEach(([g,a])=>a.forEach(n=>{GRP[n]=g}));
-const GC={Agachamento:'#ea2530',Supino:'#4a7fe0',Terra:'#e0b043',Inferiores:'#ff7a45',Costas:'#2fb873',Ombros:'#9b6bff',Peito:'#6fa8ff','Tríceps':'#ff8fb1','Bíceps':'#f2d27a',Abdominal:'#9a9aa1'};
-function renderSW(){const c={};D.forEach(d=>d[4].forEach(e=>{const g=GRP[e[0]]||({S:'Agachamento',B:'Supino',D:'Terra'})[e[1]];if(!g)return;c[g]=(c[g]||0)+sets(e).length}));
+const GC={Agachamento:'#ea2530',Supino:'#4a7fe0',Terra:'#e0b043',Inferiores:'#ff7a45',Costas:'#2fb873',Ombros:'#9b6bff',Peito:'#6fa8ff','Tríceps':'#ff8fb1','Bíceps':'#f2d27a',Abdominal:'#9a9aa1','Sem cadastro':'#ff8a8a'};
+function renderSW(){const c={};D.forEach(d=>d[4].forEach(e=>{const g=GRP[e[0]]||({S:'Agachamento',B:'Supino',D:'Terra'})[e[1]]||(e[10]?'Sem cadastro':null);if(!g)return;c[g]=(c[g]||0)+sets(e).length}));
  const ks=Object.keys(GC).filter(k=>c[k]);const mx=Math.max(1,...ks.map(k=>c[k]));
  document.getElementById('sw').innerHTML=ks.map(k=>`<div class="swr"><b style="color:${GC[k]}">${k}</b><div class="bar" style="--c:${GC[k]};--c2:${GC[k]}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${c[k]}</b></span></div>`).join('')||'<small class="pzn">Sem treino nesta semana.</small>';
  document.getElementById('swn').textContent='Séries por grupo muscular na semana.'}
@@ -602,14 +612,30 @@ function conv(L){const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1).toLowerCase
  return L.dias.map(d=>{const nm=cap(d.dia),off=!d.ex.length;
   const low=d.ex.some(e=>e.m==='S'||e.m==='D'||/hack|cadeira|leg press|panturrilha|flexora|extensora/i.test(e.n));
   const tags=d.tags.map((t,i)=>i?t.toLowerCase():cap(t));
-  return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):'',e.ot||'',e.vd||'',e.dc||''])]})}
-async function apiTreino(w){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):''));return r.json()}
+  return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):'',e.ot||'',e.vd||'',e.dc||'',e.id||'',e.nc?1:0])]})}
+async function apiTreino(w,nc){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):'')+(nc?'&nc=1':''));return r.json()}
+
+function remapIds(w,nn){const nm={};nn.forEach((d,a)=>d[4].forEach((e,b)=>{if(e[9])nm[e[9]]=a+'|'+b}));if(!Object.keys(nm).length)return;
+ const mk='rpe6ids|'+w;let om=null;try{om=JSON.parse(localStorage.getItem(mk)||'null')}catch(e){}
+ if(om){const pre=['rpe6tr','rpe6xs','rpe6sub','rpe6aqd'],mv=[];Object.keys(om).forEach(cd=>{if(nm[cd]!==om[cd])mv.push({cd,o:om[cd],n:nm[cd]})});
+  if(mv.length){const keys=Object.keys(localStorage),out=[];
+   mv.forEach(m=>pre.forEach(p=>{const base=p+'|'+w+'|'+m.o;keys.forEach(k=>{if(k===base||k.startsWith(base+'|'))out.push({k,v:localStorage.getItem(k),suf:k.slice(base.length),p,m})})}));
+   out.forEach(x=>localStorage.removeItem(x.k));
+   out.forEach(x=>{try{if(x.m.n)localStorage.setItem(x.p+'|'+w+'|'+x.m.n+x.suf,x.v);else localStorage.setItem('rpe6arc|'+w+'|'+x.m.cd+'|'+x.p+x.suf,x.v)}catch(e){}});HC=null}}
+ try{localStorage.setItem(mk,JSON.stringify(nm))}catch(e){}}
+function presc(e){return e[3].map(l=>[l[0]&&l[1]?l[0]+'x'+l[1]:'',l[2]?l[2]+' kg':'',l[3]?'@'+l[3]:''].filter(Boolean).join(' ')).join(' + ')}
+function hasLog(w,a,b){const pre='rpe6tr|'+w+'|'+a+'|'+b+'|';return Object.keys(localStorage).some(k=>{if(!k.startsWith(pre))return false;try{const v=JSON.parse(localStorage.getItem(k));return v&&(v.ok||v.kg||v.r||v.rpe)}catch(e){return false}})}
+function chkChanges(w,nn){const key='rpe6exs2|'+w;let old=null;try{old=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ const cur=nn.map(d=>d[4].map(e=>({c:e[9]||'',n:e[0],p:presc(e)})));
+ if(old){const ch=[];cur.forEach((ds,di)=>{const o=(old[di]||[]).slice(),mod=[],add=[];
+   ds.forEach((e,bi)=>{let k=o.findIndex(x=>e.c&&x.c===e.c);if(k<0)k=o.findIndex(x=>!x.c&&!e.c&&x.n===e.n);if(k<0){add.push(e.n);return}const x=o.splice(k,1)[0];
+    if(x.n!==e.n||x.p!==e.p)mod.push({n:e.n,from:(x.n!==e.n?x.n+': ':'')+x.p,to:e.p,logged:hasLog(w,di,bi)})});
+   const rem=o.map(x=>x.n);if(rem.length||add.length||mod.length)ch.push({w,day:nn[di][1],rem,add,mod})});
+  if(ch.length){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}try{localStorage.setItem('rpe6chg',JSON.stringify(l.concat(ch).slice(-30)))}catch(e){}}}
+ try{localStorage.setItem(key,JSON.stringify(cur))}catch(e){}}
 function applyLive(j){if(!j||!j.ok)return false;HC=null;
  if(j.cab&&j.cab.marks){const m=j.cab.marks;['S','B','D'].forEach(k=>{const v=num(m[k]);if(v){RM1[k]=v;OneRM[k]=v;AQRM[k]=v}});const o=num(m.OHP);if(o)AQRM.O=o}
-try{const nn=conv(j),cn=nn.map(d=>d[4].map(e=>e[0])),key='rpe6exs|'+j.semana,old=JSON.parse(localStorage.getItem(key)||'null');
- if(old){const ch=[];cn.forEach((ds,di)=>{const o=old[di]||[],rem=o.filter(n=>ds.indexOf(n)<0),add=ds.filter(n=>o.indexOf(n)<0);if(rem.length||add.length)ch.push({w:j.semana,day:nn[di][1],rem,add})});
-  if(ch.length){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}localStorage.setItem('rpe6chg',JSON.stringify(l.concat(ch).slice(-30)))}}
- localStorage.setItem(key,JSON.stringify(cn))}catch(e){}
+try{const nn=conv(j);remapIds(j.semana,nn);chkChanges(j.semana,nn)}catch(e){}
 WDATA[j.semana]=conv(j);SRC[j.semana]='planilha';PER[j.semana]=perOf(j.semana);return true}
 function useLive(j,first){if(!applyLive(j))return;LIVEW=j.semanas||[];
  const extra=Object.keys(WDATA).filter(w=>LIVEW.indexOf(w)<0&&wkIdx(w)>wkIdx(j.semana));
@@ -617,6 +643,9 @@ function useLive(j,first){if(!applyLive(j))return;LIVEW=j.semanas||[];
  if(first||WK===CUR||WK===j.semana){CUR=j.semana;setWeek(CUR)}else{CUR=j.semana;setWeek(WK)}}
 const _sw=setWeek;
 setWeek=async function(w){if(LIVEW.indexOf(w)>=0&&SRC[w]!=='planilha'){try{applyLive(await apiTreino(w))}catch(e){}}_sw(w)};
+document.getElementById('refw').onclick=async()=>{const b=document.getElementById('refw');b.disabled=true;b.textContent='Atualizando...';
+ try{const j=await apiTreino(WK,true);if(j.ok){if(j.semana===CUR){try{localStorage.setItem('rpe6lv',JSON.stringify(j))}catch(e){}useLive(j,false)}else{applyLive(j);setWeek(WK)}toast('Treino atualizado da planilha')}else toast('Não consegui ler a planilha ('+(j.erro||'erro')+')')}catch(e){toast('Sem conexão para atualizar')}
+ b.disabled=false;b.textContent='Atualizar treino'};
 async function liveInit(){if(!location.hostname.endsWith('rpe6.com.br'))return;
  try{const c=JSON.parse(localStorage.getItem('rpe6lv')||'null');if(c)useLive(c,true)}catch(e){}
  {const wn=document.getElementById('wnote');if(!/^Treino lido/.test(wn.textContent))wn.textContent='Atualizando o treino da planilha...'}
