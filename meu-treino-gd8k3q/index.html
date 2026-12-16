@@ -273,6 +273,22 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .shw{margin:6px 0;padding:10px;border-radius:12px;border:1px solid #6b5316;background:#120d02;color:#f0d9a0;font-size:13px;text-align:center}
 #shl .shr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:8px 0;border-bottom:1px solid #1c1c1e;font-size:14px;text-align:center}#shl .shr b{color:#fff}#shl .tg{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--gd)}#shl .tg.x{color:#ea8a8a}
 #shl button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #333;background:#16161a;color:#fff;font:600 13px Inter}
+
+#pf{position:fixed;inset:0;z-index:72;background:#000;overflow:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}#pf[hidden]{display:none}
+#pf .pw{max-width:560px;margin:0 auto;text-align:center}#pf h4{margin:10px 0 4px;font:700 22px Oswald,sans-serif}#pf .pn{font-size:13px;color:#9a9aa2;margin:0 0 6px}
+#pf .pb2{display:block;width:100%;min-height:50px;margin:8px 0;border-radius:12px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 15px Inter}
+#pf .pt{display:flex;gap:8px;justify-content:center;margin:10px 0}#pf .pt button{flex:1;min-height:44px;border-radius:12px;border:1px solid #2b2b30;background:#101012;color:#cfcfd4;font:600 14px Inter}#pf .pt button[aria-pressed=true]{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530;color:#fff}
+#pf .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}#pf .pk div{border-radius:12px;padding:10px 6px;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);border:1px solid #2b1014}#pf .pk span{display:block;font-size:11px;color:#9a9aa2;text-transform:uppercase;letter-spacing:.05em}#pf .pk b{font:700 20px Oswald,sans-serif;color:#fff}
+#pf .pl{margin:8px 0;padding:8px 0;border-bottom:1px solid #1c1c1e;font-size:14px;color:#d6d6da}#pf .pl b{color:#fff}
+#pf svg{width:100%;height:240px;margin:6px 0}
+.lastx{padding:8px 14px;text-align:center;font-size:13px;color:#b9b9be;border-bottom:1px solid #1d1d20;background:#020202}.lastx b{color:#fff}
+.wsum{padding:14px 0;text-align:center}.wsum .wk{border-radius:16px;border:1px solid #6b1218;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);padding:16px 12px;margin-bottom:12px}
+.wsum h3{margin:0 0 4px;font:700 22px Oswald,sans-serif;text-transform:uppercase;color:#fff}.wsum .sub{font-size:13px;color:#9a9aa2;margin-bottom:10px}
+.wsum .kp{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.wsum .kp div{border-radius:12px;padding:10px 6px;background:#0b0b0c;border:1px solid #1d1d20}.wsum .kp span{display:block;font-size:11px;color:#9a9aa2;text-transform:uppercase;letter-spacing:.05em}.wsum .kp b{font:700 20px Oswald,sans-serif;color:#fff}
+.wsum .dy{border-radius:14px;border:1px solid #1d1d20;background:#0b0b0c;padding:10px 10px 4px;margin-bottom:10px}.wsum .dy h4{margin:0 0 6px;font:700 16px Oswald,sans-serif;text-transform:uppercase;color:#fff}.wsum .dy h4 small{font:500 12px Inter;color:#9a9aa2;text-transform:none;margin-left:6px}
+.wsum .xr{padding:8px 0;border-top:1px solid #17171a;font-size:14px;color:#d6d6da}.wsum .xr b{display:block;color:#fff}.wsum .xr .no{color:#8d8d92}.wsum .xr .pr{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#ea2530;color:#fff;font-size:11px;font-weight:700}
+.wsum .xr .ob{margin-top:6px;padding:8px;border-radius:10px;background:#101012;font-size:13px;text-align:left;color:#cfcfd4}.wsum button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 14px Inter;margin:4px}.wsum button.go{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
+#wsb{display:block;margin:8px auto 0;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #6b1218;background:#140305;color:#fff;font:600 14px Inter}#wsb[hidden]{display:none}
 #prq .cl{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#9a9aa2;font-size:22px;line-height:1}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
@@ -295,7 +311,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
   <div class="card" style="--c:var(--gd)"><div class="ct">Metas</div><div id="goals"></div></div>
  </div>
 </div></header><div class="simb" id="simb"><b>Modo simulado.</b> Dados de exemplo preenchidos como se você tivesse feito o treino: reps feitas, RPE feito e observações. Nada disso é salvo no seu treino real. Toque de novo no botão para sair.</div>
-<section id="s-treino"><div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><div class="wb"><button id="wprev" aria-expanded="false">Outras semanas</button></div></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div><button class="refw" id="refw">Atualizar treino</button></div></div>
+<section id="s-treino"><div class="wbar"><div class="wrap"><div class="wsel"><div><small id="wlab">Semana atual</small><b id="wnm">14/12/26</b></div><div class="wb"><button id="wprev" aria-expanded="false">Outras semanas</button></div></div><div id="wlist" hidden></div><div id="wnote" class="wn"></div><button class="refw" id="refw">Atualizar treino</button><button id="wsb" hidden></button></div></div>
 <nav><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div></nav>
 <main class="wrap"><details class="leg"><summary>Legenda das cores</summary><div class="legb"><b>RPE</b><div><i style="background:#8fe3a8">5</i><i style="background:#2fb873">6</i><i style="background:#f2e27a">7</i><i style="background:#e0a21a">8</i><i style="background:#ff8a8a">9</i><i style="background:#e0212e">10</i></div><b>Carga em % do 1RM</b><div><i style="background:#f6efa6">&lt;70</i><i style="background:#e8c13a">70-80</i><i style="background:#ff9a8a">80-88</i><i style="background:#ee3a3a">88-95</i><i style="background:#d4101c">95+</i></div><b>Dias</b><div><i style="background:#2fb873">feito</i><i style="background:#c4222d">não feito</i><i style="background:#4a7fe0">hoje</i></div></div></details><div id="fxn"></div><div id="day"></div>
 
@@ -334,7 +350,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
   <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
-<div id="swp" hidden></div><div id="prp" hidden></div><div id="prq" hidden role="dialog" aria-modal="true"></div><div id="asb" hidden role="status"></div><div id="fin" hidden role="alertdialog" aria-modal="true"></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
+<div id="swp" hidden></div><div id="pf" hidden></div><div id="prp" hidden></div><div id="prq" hidden role="dialog" aria-modal="true"></div><div id="asb" hidden role="status"></div><div id="fin" hidden role="alertdialog" aria-modal="true"></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button></nav>
 <div class="tm" id="tm" role="status"><div class="tch" id="tch"><small>Descanso: escolha o tempo</small><div class="tco"><button data-t="90">1:30</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button data-t="300">5:00</button><button data-t="600">10:00</button></div></div><div class="trun"><div class="g"><small id="tml">Descanso</small><b id="tmv">0:00</b></div><button id="tmc">Trocar</button><button id="tm30">+30 s</button></div><button id="tmx">Fechar</button></div>
 <script>
@@ -467,7 +483,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
  return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}</div>
  ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}</div>
- <div class="acts"><button class="wuin" data-wu="${di},${ei}">Aquecimento</button><button class="prbtn" data-prr="${di},${ei}">Meus PRs${(n=>n?' ('+n+')':'')(prCount(sbn||e[0]))}</button>${e[1]==='A'&&GRP[e[0]]?`<button class="swb" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
+ <div class="acts"><button class="wuin" data-wu="${di},${ei}">Aquecimento</button><button class="pfb" data-pf="${di},${ei}">Desempenho</button><button class="prbtn" data-prr="${di},${ei}">Meus PRs${(n=>n?' ('+n+')':'')(prCount(sbn||e[0]))}</button>${e[1]==='A'&&GRP[e[0]]?`<button class="swb" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>${lastLine(di,ei)}
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
@@ -477,7 +493,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
  let av='';if(d[5])av=`<div class="av"><b>${off?'Plano novo: day off.':'Plano novo: '+d[2]+'.'}</b> ${d[3]}. O treino abaixo é o que está hoje na planilha${off?', só para conferência':''}.</div>`;
  return chgHtml()+`<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+av}
-function show(i){applyXs();[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
+function show(i){if(wsumOn()){showWsum();return}document.querySelector('#s-treino nav').style.display='';applyXs();[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
  day.innerHTML=head(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`);fxReset()}
 function drawTabs(){applyXs();tabs.innerHTML=D.map((d,i)=>{const s=stats(i);return `<button role="tab" class="${i===hj&&WK===CUR?'hj ':''}${d[2]==='Day off'?'off ':''}${s.t&&s.d===s.t?'dn':(s.t&&((WK===CUR&&i<hj)||WK<CUR)?'ms':'')}"><b>${d[0]}</b><small>${d[2]}</small><small>${d[4].length?d[4].length+' exerc.':'—'}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
 let cur=hj;
@@ -728,11 +744,48 @@ const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
 function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
  document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
  document.getElementById('wnote').textContent=SRC[w]==='planilha'?'Treino lido da planilha em tempo real.':{'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w]||'';
- wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0)}
+ wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0);wsbUi()}
+
+/* ===== resumo da semana anterior e desempenho por exercício ===== */
+var WSOFF={};
+function wsumOn(){return !DEMO&&WK!==CUR&&wkIdx(WK)<wkIdx(CUR)&&!(WSOFF&&WSOFF[WK])}
+function wkDay(w,di){const[a,b,c]=w.split('/').map(Number);return new Date(2000+c,b-1,a+di)}
+function dmy(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')}
+function fmtSets(L){const g=[];L.slice().sort((x,y)=>x.si-y.si).forEach(h=>{const k=h.kg+'|'+h.r;let o=g.find(x=>x.k===k);if(!o){o={k,n:0,kg:h.kg,r:h.r,rp:null};g.push(o)}o.n++;if(h.rpe!=null&&(o.rp==null||h.rpe>o.rp))o.rp=h.rpe});
+ return g.map(o=>o.n+'×'+o.r+' · '+br(o.kg)+' kg'+(o.rp!=null?' · RPE '+fm(o.rp):'')).join('  +  ')}
+function sessOf(nm){const m={};H().filter(h=>h.n===nm).forEach(h=>{const k=h.w+'|'+h.di,o=m[k]||(m[k]={w:h.w,di:h.di,o:h.o,L:[]});o.L.push(h)});return Object.values(m).sort((x,y)=>x.o-y.o)}
+function lastLine(di,ei){try{if(DEMO)return'';const nm=exNm(di,ei),o0=wkIdx(WK)*10+di,L=sessOf(nm).filter(x=>x.o<o0);if(!L.length)return'';const x=L[L.length-1];return '<div class="lastx">Última vez ('+dmy(wkDay(x.w,x.di))+'): <b>'+esc(fmtSets(x.L))+'</b></div>'}catch(e){return''}}
+function wsumHtml(w){const dd=WDATA[w]||[];let tot=0,done=0,vol=0,prs=0,html='';
+ const pk=new Set();Object.keys(localStorage).forEach(k=>{if(!k.startsWith('rpe6prs|'+w+'|'))return;try{const m=JSON.parse(localStorage.getItem(k)),q=k.split('|'),v=JSON.parse(localStorage.getItem('rpe6tr|'+w+'|'+q[2]+'|'+q[3]+'|'+q[4])||'null');if(m&&m.pr&&v&&v.ok){prs++;pk.add(q[2]+'|'+q[3])}}catch(e){}});
+ const hs=H().filter(h=>h.w===w);
+ dd.forEach((d,di)=>{if(!d[4].length)return;let rows='';d[4].forEach((e,ei)=>{const ss=sets(e);tot+=ss.length;const L=hs.filter(h=>h.di===di&&h.ei===ei);done+=L.length;L.forEach(h=>vol+=h.kg*h.r);
+   const nm=subOf(w,di,ei,e[0]);let ob='';const so=localStorage.getItem('rpe6tr|'+w+'|'+di+'|'+ei+'|obs');try{const t=so?JSON.parse(so):'';if(t)ob+='<div><b>Você:</b> '+esc(String(t))+'</div>'}catch(x){if(so)ob+='<div><b>Você:</b> '+esc(so)+'</div>'}
+   if(e[6])ob='<div><b>Treinador:</b> '+esc(e[6])+'</div>'+ob;
+   rows+='<div class="xr"><b>'+esc(nm)+(pk.has(di+'|'+ei)?'<span class="pr">PR</span>':'')+'</b>'+(L.length?esc(fmtSets(L)):'<span class="no">Sem registro</span>')+(ob?'<div><button data-wob>Observações</button><div class="ob" hidden>'+ob+'</div></div>':'')+'</div>'});
+  html+='<div class="dy"><h4>'+esc(d[1])+'<small>'+dmy(wkDay(w,di))+' · '+esc(d[2])+'</small></h4>'+rows+'</div>'});
+ let tm=0,tn=0;try{SHL.filter(x=>x.w===w&&x.ok).forEach(x=>{tm+=x.t1-x.t0;tn++})}catch(e){}
+ return '<div class="wsum"><div class="wk"><h3>Semana de '+w+'</h3><div class="sub">Resumo do que você fez</div><div class="kp"><div><span>Séries feitas</span><b>'+done+' / '+tot+'</b></div><div><span>Volume</span><b>'+Math.round(vol).toLocaleString('pt-BR')+' kg</b></div><div><span>PRs</span><b>'+prs+'</b></div><div><span>Tempo de treino</span><b>'+(tn?Math.round(tm/60000)+' min':'—')+'</b></div></div><button class="go" data-wsd>Ver semana detalhada</button></div>'+(html||'<p class="pzn">Sem treino nesta semana.</p>')+'</div>'}
+function showWsum(){const nav=document.querySelector('#s-treino nav');nav.style.display='none';day.innerHTML=wsumHtml(WK);fxn.innerHTML='';document.getElementById('wsb').hidden=true}
+function wsbUi(){const b=document.getElementById('wsb');if(!b)return;const past=!DEMO&&WK!==CUR&&wkIdx(WK)<wkIdx(CUR);b.hidden=!(past&&WSOFF[WK]);b.textContent='Voltar ao resumo da semana'}
+document.getElementById('wsb').onclick=()=>{WSOFF[WK]=false;show(0)};
+var PFR='mes',PFK=null;
+function openPf(a,b,r){PFK=[a,b];if(r)PFR=r;const nm=exNm(a,b),el=document.getElementById('pf'),now=Date.now(),lim={mes:30,ano:365,tudo:1e9}[PFR];
+ const S=sessOf(nm).filter(x=>(now-wkDay(x.w,x.di).getTime())/864e5<=lim),top=x=>x.L.reduce((m,h)=>h.kg>m.kg||(h.kg===m.kg&&h.r>m.r)?h:m,x.L[0]);
+ const vol=S.reduce((t,x)=>t+x.L.reduce((q,h)=>q+h.kg*h.r,0),0),best=S.length?S.map(top).reduce((m,h)=>h.kg>m.kg?h:m):null;
+ let tr='';if(S.length>=2){const f=top(S[0]),l=top(S[S.length-1]),d=l.kg-f.kg;tr='Tendência: '+(d>0?'subiu ':d<0?'caiu ':'manteve ')+(d?br(Math.abs(d))+' kg ':'')+'na carga mais pesada, de '+br(f.kg)+' kg ('+dmy(wkDay(S[0].w,S[0].di))+') para '+br(l.kg)+' kg ('+dmy(wkDay(S[S.length-1].w,S[S.length-1].di))+').'}else tr=S.length?'Só 1 treino neste período. A tendência aparece com o segundo.':'Nenhum treino deste exercício neste período.';
+ el.innerHTML='<div class="pw"><button class="pb2" data-pfx>Voltar</button><h4>Desempenho</h4><p class="pn">'+esc(nm)+'</p><div class="pt">'+[['mes','Último mês'],['ano','Último ano'],['tudo','Tudo']].map(x=>'<button data-pfr="'+x[0]+'" aria-pressed="'+(x[0]===PFR)+'">'+x[1]+'</button>').join('')+'</div>'
+  +'<div class="pk"><div><span>Treinos</span><b>'+S.length+'</b></div><div><span>Melhor carga</span><b>'+(best?br(best.kg)+' × '+best.r:'—')+'</b></div><div><span>Volume</span><b>'+Math.round(vol).toLocaleString('pt-BR')+' kg</b></div></div>'
+  +(S.length>=2?'<svg id="pfs" role="img" aria-label="Carga mais pesada por treino"></svg>':'')+'<p class="pn">'+esc(tr)+'</p>'
+  +S.slice().reverse().map(x=>'<div class="pl"><b>'+dmy(wkDay(x.w,x.di))+'</b> · '+esc(fmtSets(x.L))+'</div>').join('')+'</div>';el.hidden=false;
+ if(S.length>=2){const v=S.map(x=>top(x).kg),mn=Math.floor((Math.min(...v)-5)/5)*5,mx=Math.ceil((Math.max(...v)+5)/5)*5,lb=S.map((x,i)=>S.length<=7||i===0||i===S.length-1?dmy(wkDay(x.w,x.di)):'');try{line(document.getElementById('pfs'),[{v,c:'#ea2530'}],lb,mn,mx,[])}catch(e){}}}
+document.getElementById('pf').addEventListener('click',ev=>{const el=document.getElementById('pf');if(ev.target.closest('[data-pfx]')){el.hidden=true;return}const r=ev.target.closest('[data-pfr]');if(r&&PFK)openPf(PFK[0],PFK[1],r.dataset.pfr)});
+day.addEventListener('click',ev=>{const pb=ev.target.closest('[data-pf]');if(pb){const[a,b]=pb.dataset.pf.split(',').map(Number);openPf(a,b);return}
+ if(ev.target.closest('[data-wsd]')){WSOFF[WK]=true;show(0);wsbUi();scrollTo(0,0);return}
+ const ob=ev.target.closest('[data-wob]');if(ob){const x=ob.parentNode.querySelector('.ob');x.hidden=!x.hidden}});
 const sb=document.getElementById('simbtn'),sbn=document.getElementById('simb');
 sb.onclick=()=>{DEMO=!DEMO;sb.setAttribute('aria-pressed',DEMO);sb.textContent=DEMO?'Sair da simulação':'Simular treino preenchido';sbn.classList.toggle('on',DEMO);renderCurrent()};
 wp.onclick=()=>{wl.hidden=!wl.hidden;wp.setAttribute('aria-expanded',!wl.hidden)};
-wl.onclick=e=>{const b=e.target.closest('[data-w]');if(b)setWeek(b.dataset.w)};
+wl.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setWeek(b.dataset.w);wl.hidden=true;wp.setAttribute('aria-expanded','false');{const w0=document.querySelector('.wsum');if(w0)scrollTo({top:Math.max(0,w0.getBoundingClientRect().top+scrollY-70)})}};
 setWeek(CUR);
 
 /* ===== Treino lido da planilha (Apps Script) ===== */
