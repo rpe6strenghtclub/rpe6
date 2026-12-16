@@ -252,6 +252,11 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 #prp .pg input{width:100%;min-height:44px;border-radius:10px;border:1px solid #2b2b30;background:#020202;color:#fff;font-size:16px;text-align:center}
 #prp .pb2{display:block;width:100%;min-height:50px;margin:8px 0;border-radius:12px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 15px Inter}#prp .pb2.sv{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
 #toast.prt{background:linear-gradient(180deg,#ea2530,#a30c14);color:#fff;font-weight:700}
+
+.prq{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid #6b1218;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);text-align:center}
+.prq b{display:block;font:700 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}.prq span{display:block;font-size:13px;color:#d6d6da;margin:4px 0 10px}
+.prq div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prq button{min-height:44px;border-radius:10px;border:1px solid #333;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font-weight:600;font-size:13px}
+.prq button[data-prq=go]{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}.prq .nv{width:100%;margin-top:8px;min-height:38px;background:none;border:0;color:#9a9aa2;font-size:12px;text-decoration:underline}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -441,7 +446,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('')+`<div class="xsb"><button data-addset data-k="${di},${ei}">+ Adicionar série</button>${e.xs?`<button data-rmset data-k="${di},${ei}">Remover série extra</button>`:''}</div>`;
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
- return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div><button class="prbtn" data-prr="${di},${ei}">Qual é o seu PR aqui?${(n=>n?' ('+n+(n>1?' marcas':' marca')+')':'')(prCount(sbn||e[0]))}</button>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
+ return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${prInvite(di,ei)}<button class="prbtn" data-prr="${di},${ei}">Qual é o seu PR aqui?${(n=>n?' ('+n+(n>1?' marcas':' marca')+')':'')(prCount(sbn||e[0]))}</button>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
  ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}<button class="wuin" data-wu="${di},${ei}">Aquecimento</button></div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
@@ -516,13 +521,14 @@ day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.f==='rpe')t.sty
 day.addEventListener('click',ev=>{const row=ev.target.closest('.st');if(row&&ev.target.closest('[data-ok]'))row.querySelectorAll('[data-f=rpe]').forEach(i=>{i.style.cssText=rcs(i.value)})});
 function avgr(x){const t=String(x??'').replace(',','.');if(/[-/]/.test(t)){const q=t.split(/[-/]/).map(parseFloat).filter(v=>!isNaN(v));return q.length?q.reduce((a,b)=>a+b)/q.length:null}const v=parseFloat(t);return isNaN(v)?null:v}
 function nzh(x){const t=String(x??'').replace(',','.');if(/[-/]/.test(t))return null;const v=parseFloat(t);return isNaN(v)?null:v}
+function subOf(w,di,ei,e0){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+di+'|'+ei)||'null');return o&&o.o===e0?o.n:e0}catch(x){return e0}}
 function hist(){const out=[];const keys=new Set(Object.keys(SEED));try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rpe6tr|'))keys.add(k)}}catch(e){}
- keys.forEach(k=>{const p=k.split('|');if(p.length!==5||p[4]==='obs')return;const w=p[1],di=+p[2],ei=+p[3],si=+p[4];const d=(WDATA[w]||[])[di],e=d&&d[4][ei];if(!e)return;const v=get(k);if(!v||!v.ok)return;const s=sets(e)[si]||{};const kg=num(v.kg)??nzh(s.kg),r=num(v.r)??nzh(s.r);if(!kg||!r)return;out.push({w,o:wkIdx(w)*10+di,di,ei,si,n:e[0],m:e[1],kg,r,rpe:num(v.rpe)})});return out}
+ keys.forEach(k=>{const p=k.split('|');if(p.length!==5||p[4]==='obs')return;const w=p[1],di=+p[2],ei=+p[3],si=+p[4];const d=(WDATA[w]||[])[di],e=d&&d[4][ei];if(!e)return;const v=get(k);if(!v||!v.ok)return;const s=sets(e)[si]||{};const kg=num(v.kg)??nzh(s.kg),r=num(v.r)??nzh(s.r);if(!kg||!r)return;out.push({w,o:wkIdx(w)*10+di,di,ei,si,n:subOf(w,di,ei,e[0]),m:e[1],kg,r,rpe:num(v.rpe)})});return out}
 function H(){if(DEMO)return[];if(!HC)HC=hist();return HC}
 function lastOf(name,di){const o0=wkIdx(WK)*10+di;let b=-1;H().forEach(h=>{if(h.n===name&&h.o<o0&&h.o>b)b=h.o});if(b<0)return null;return H().filter(h=>h.n===name&&h.o===b).sort((x,y)=>x.si-y.si)}
 function prOf(h){if(h.m==='A')return false;const pr=H().filter(x=>x.n===h.n&&x.o<h.o);if(!pr.length)return false;const b=pr.filter(x=>x.r>=h.r);return !b.length||h.kg>Math.max(...b.map(x=>x.kg))}
 function isPR(di,ei,si){try{const m=JSON.parse(localStorage.getItem('rpe6prs|'+WK+'|'+di+'|'+ei+'|'+si)||'null');return !!(m&&m.pr&&(get(K(di,ei,si))||{}).ok)}catch(e){return false}}
-function lstInner(di,ei,si){const e=D[di][4][ei],L=lastOf(e[0],di);let h='';if(L){const x=L[si]||L[L.length-1];h='Última: '+br(x.kg)+' × '+x.r}return h+(isPR(di,ei,si)?'<b class="prb">PR</b>':'')+sugInner(di,ei,si)}
+function lstInner(di,ei,si){const e=D[di][4][ei],L=lastOf(exNm(di,ei),di);let h='';if(L){const x=L[si]||L[L.length-1];h='Última: '+br(x.kg)+' × '+x.r}return h+(isPR(di,ei,si)?'<b class="prb">PR</b>':'')+sugInner(di,ei,si)}
 function sugInner(di,ei,si){const e=D[di][4][ei],ss=sets(e),s=ss[si],nx=ss[si+1];if(!s||!nx||String(nx.kg)!==String(s.kg)||String(nx.r)!==String(s.r))return'';const v=get(K(di,ei,si))||{};if(!v.ok)return'';const kg=num(v.kg),rf=num(v.rpe),rp=/[-/]/.test(String(s.rpe||''))?null:num(s.rpe);if(!kg||rf==null||rp==null)return'';const d=rf-rp;if(Math.abs(d)<1)return'';
  const st=e[1]==='A'?1:2.5,rd=x=>Math.max(st,Math.round(x/st)*st);
  if(d>0)return `<em class="sg">RPE acima do prescrito: reduza entre ${br(rd(kg*0.1))} e ${br(rd(kg*0.2))} kg (10 a 20% da carga) na próxima série para completar o volume</em>`;
@@ -534,6 +540,10 @@ function prGet(n){try{return JSON.parse(localStorage.getItem('rpe6pr|'+prNm(n))|
 function prCount(n){return Object.keys(prGet(n)).length}
 function prSet(n,o,reps){try{if(Object.keys(o).length)localStorage.setItem('rpe6pr|'+prNm(n),JSON.stringify(o));else localStorage.removeItem('rpe6pr|'+prNm(n))}catch(e){}
  if(DEMO)return;reps.forEach(r=>{const id='prref|'+prNm(n)+'|'+r;Q[id]={t:stamp(),w:'',d:'',e:n,s:r,kg:o[r]!=null?String(o[r]):'',r:'',rpe:'',ok:'',tp:'prref',o:'',id}});qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
+const PRQS=new Set();
+function histBest(nm,r,w,di,ei,si){let b=null;H().forEach(h=>{if(h.n===nm&&h.r===r&&!(h.w===w&&h.di===di&&h.ei===ei&&h.si===si)&&(b==null||h.kg>b))b=h.kg});return b}
+function prInvite(di,ei){const nm=exNm(di,ei),k=prNm(nm);if(DEMO||PRQS.has(k)||prCount(nm)||localStorage.getItem('rpe6prq|'+k)==='n'||H().some(h=>h.n===nm))return'';
+ return '<div class="prq"><b>Primeira vez neste exercício no app</b><span>Quer registrar seu PR por repetições?</span><div><button data-prq="go" data-k="'+di+','+ei+'">Registrar agora</button><button data-prq="later" data-k="'+di+','+ei+'">Responder depois</button></div><button class="nv" data-prq="never" data-k="'+di+','+ei+'">Não perguntar mais deste exercício</button></div>'}
 function exNm(a,b){return SUBN(a,b)||D[a][4][b][0]}
 function prToast(t){const el=document.getElementById('toast');el.textContent=t;el.className='toast prt';el.hidden=false;clearTimeout(toT);toT=setTimeout(()=>{el.hidden=true;el.className='toast'},5500)}
 function prEval(row){const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6prs|'+WK+'|'+a+'|'+b+'|'+c,v=get(K(a,b,c))||{};let m=null;try{m=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
@@ -542,13 +552,18 @@ function prEval(row){const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6pr
  if(m)return;
  const kg=nzh(v.kg),r=nzh(v.r);if(!kg||kg<=0||!r||r<1||r>12||Math.round(r)!==r)return;
  const o=prGet(nm),cur=o[r];
- if(cur==null){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:null,kg,pr:false}))}catch(e){}return}
+ if(cur==null){const hb=histBest(nm,r,WK,a,b,c),pr=hb!=null&&kg>hb;o[r]=Math.max(kg,hb||0);prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:null,kg:o[r],pr}))}catch(e){}
+  if(pr){HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (melhor anterior no app '+br(hb)+' kg)')}return}
  if(kg>cur){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:cur,kg,pr:true}))}catch(e){}HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (marca anterior '+br(cur)+' kg)')}}
 function prReconcile(){Object.keys(localStorage).filter(k=>k.startsWith('rpe6prs|')).forEach(k=>{const p=k.split('|'),w=p[1],a=+p[2],b=+p[3],c=p[4];const v=(()=>{try{return JSON.parse(localStorage.getItem('rpe6tr|'+w+'|'+a+'|'+b+'|'+c)||'null')}catch(e){return null}})();
  if(v&&v.ok)return;let m=null;try{m=JSON.parse(localStorage.getItem(k))}catch(e){}const e=((WDATA[w]||[])[a]||[])[4],ex=e&&e[b];if(m&&ex){const nm=(()=>{try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+a+'|'+b)||'null');return o&&o.o===ex[0]?o.n:ex[0]}catch(x){return ex[0]}})(),o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}}localStorage.removeItem(k)})}
-day.addEventListener('click',ev=>{const pb=ev.target.closest('[data-prr]');if(!pb)return;const[a,b]=pb.dataset.prr.split(',').map(Number),nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');
+function openPr(a,b){const nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');PRQS.add(prNm(nm));
  let g='';for(let r=1;r<=12;r++)g+='<label>'+r+(r>1?' reps':' rep')+'<input inputmode="decimal" data-r="'+r+'" placeholder="kg" value="'+(o[r]!=null?esc(String(o[r]).replace('.',',')):'')+'"></label>';
- el.dataset.nm=nm;el.innerHTML='<div class="pw"><button class="pb2" data-prx>Voltar</button><h4>Qual é o seu PR aqui?</h4><p class="pn">'+esc(nm)+'</p><p class="pn">Carga (kg) para cada faixa de repetições. Todas opcionais: preencha só as que lembrar. Cada faixa é independente.</p><div class="pg">'+g+'</div><button class="pb2 sv" data-prs>Salvar marcas</button></div>';el.hidden=false;el.scrollTop=0});
+ el.dataset.nm=nm;el.innerHTML='<div class="pw"><button class="pb2" data-prx>Voltar</button><h4>Qual é o seu PR aqui?</h4><p class="pn">'+esc(nm)+'</p><p class="pn">Carga (kg) para cada faixa de repetições. Todas opcionais: preencha só as que lembrar. Cada faixa é independente.</p><div class="pg">'+g+'</div><button class="pb2 sv" data-prs>Salvar marcas</button></div>';el.hidden=false;el.scrollTop=0}
+day.addEventListener('click',ev=>{const pb=ev.target.closest('[data-prr]');if(pb){const[a,b]=pb.dataset.prr.split(',').map(Number);openPr(a,b);return}
+ const q=ev.target.closest('[data-prq]');if(!q)return;const[a,b]=q.dataset.k.split(',').map(Number),nm=exNm(a,b);
+ if(q.dataset.prq==='go'){openPr(a,b);return}PRQS.add(prNm(nm));if(q.dataset.prq==='never'){try{localStorage.setItem('rpe6prq|'+prNm(nm),'n')}catch(e){}}
+ const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y)});
 document.getElementById('prp').addEventListener('click',ev=>{const el=document.getElementById('prp');if(ev.target.closest('[data-prx]')){el.hidden=true;return}
  if(ev.target.closest('[data-prs]')){const nm=el.dataset.nm,old=prGet(nm),nw={},ch=[];el.querySelectorAll('input[data-r]').forEach(i=>{const r=+i.dataset.r,v=nzh(i.value);if(v&&v>0)nw[r]=v;if((nw[r]??null)!==(old[r]??null))ch.push(r)});
   prSet(nm,nw,ch);el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Marcas de '+nm+' salvas')}});
