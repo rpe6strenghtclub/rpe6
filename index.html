@@ -1232,8 +1232,8 @@ function close(){put();pg.classList.remove('on');d.body.style.overflow='';if(/^#
 hub.addEventListener('click',function(e){var b=e.target.closest('[data-hub]');if(b){var hid=b.dataset.hub;show(hid,C[hid].s[0][0])}});
 d.getElementById('hpb').onclick=close;
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&pg.classList.contains('on'))close()});
-function route(){var m=/^#cx-(.+)$/.exec(location.hash);if(!m)return;var id=m[1];for(var h in C){if(C[h].s.some(function(s){return s[0]===id})){show(h,id);return}}}
+function route(){var m=/^#(?:cx-)?(.+)$/.exec(location.hash);if(!m){if(pg.classList.contains('on'))close();return}var id=m[1];if(id==='inicio'){if(pg.classList.contains('on'))close();window.scrollTo(0,0);return}for(var h in C){if(C[h].s.some(function(s){return s[0]===id})){show(h,id);return}}}
 addEventListener('hashchange',route);route();
-d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#cx-"]');if(a){setTimeout(route,0)}});
+d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){setTimeout(route,0)}});
 })()</script></body>
 </html>
