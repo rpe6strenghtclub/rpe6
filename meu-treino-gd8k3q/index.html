@@ -227,7 +227,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .aqv{grid-template-columns:repeat(3,1fr)}.aqv button{min-height:50px;font-size:15px;padding:0 6px}
 .pc{zoom:1.5;margin:2px 5px 2px 0}.aql b{font-size:24px}.aql span{font-size:17px;color:#fff}.aql em{margin-top:4px}.aql{padding:12px 0;row-gap:4px}
 .sa{font-size:13px}
-</style></head><body>
+</style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
  <div class="brr"><div class="br">RPE6 Strength Club · Meu treino</div><button class="sim" id="simbtn" aria-pressed="false">Simular treino preenchido</button></div>
@@ -266,6 +266,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
  <div class="sh2"><h2>Resumo da semana</h2><span class="simtag" id="resw"></span></div>
  <div id="resm"></div>
  <div class="card" style="--c:#4a7fe0;margin-top:10px"><div class="ct">Dia a dia</div><div id="resd"></div></div>
+ <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Aviso de fim de descanso</div><p class="pzn" id="pushst">Verificando...</p><button class="sb" id="pushbtn" hidden>Ativar avisos</button></div>
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Backup dos registros</div><p class="pzn">Baixa um arquivo com tudo o que está salvo neste aparelho (séries, observações e aquecimento).</p><button class="sb" id="bk">Exportar backup</button></div>
 </main></section>
 <section id="s-aq" hidden><main class="wrap">
@@ -426,15 +427,15 @@ day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.obs){const[a,b]
  const row=t.closest('.st');if(!row)return;const[a,b,c]=row.dataset.k.split(',');const v=get(K(a,b,c))||{};v[t.dataset.f]=t.value;put(K(a,b,c),v);updE1(+a,+b)});
 let tmT=0,tmI,tmE=0;const tm=document.getElementById('tm'),tmv=document.getElementById('tmv');
 function tick(){if(!tmE)return;tmT=Math.max(0,Math.ceil((tmE-Date.now())/1000));tmv.textContent=Math.floor(tmT/60)+':'+String(tmT%60).padStart(2,'0');if(tmT<=0){clearInterval(tmI);tm.classList.remove('on');const en=tmE;tmE=0;restEnd(en)}}
-function rest(s){clearInterval(tmI);tmE=Date.now()+s*1000;tm.classList.add('on');tick();tmI=setInterval(tick,500)}
-document.getElementById('tm30').onclick=()=>{if(tmE){tmE+=30000;tick()}};document.getElementById('tmx').onclick=()=>{clearInterval(tmI);tmE=0;tm.classList.remove('ch','on')};
+function rest(s){clearInterval(tmI);tmE=Date.now()+s*1000;tm.classList.add('on');tick();tmI=setInterval(tick,500);pushSched(s);wlSync()}
+document.getElementById('tm30').onclick=()=>{if(tmE){tmE+=30000;tick();pushSched(Math.max(1,Math.ceil((tmE-Date.now())/1000)))}};document.getElementById('tmx').onclick=()=>{clearInterval(tmI);tmE=0;tm.classList.remove('ch','on');pushCancel();wlSync()};
 let chT=0;const tch=document.getElementById('tch');function askRest(){clearInterval(tmI);clearTimeout(chT);tm.classList.add('on','ch');chT=setTimeout(()=>{if(tm.classList.contains('ch'))tm.classList.remove('on','ch')},25000)}
 tch.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;clearTimeout(chT);tm.classList.remove('ch');rest(+b.dataset.t)};
 day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
  if(okb){const row=okb.closest('.st');const[a,b,c]=row.dataset.k.split(',');const v=get(K(a,b,c))||{};v.ok=!v.ok;
   const s=sets(D[a][4][b])[c];row.querySelectorAll('input').forEach(i=>{if(v.ok&&!i.value){const ph={kg:s.kg,r:s.r,rpe:s.rpe}[i.dataset.f];if(ph&&!(i.dataset.f==='kg'&&/[-/]/.test(String(ph)))){i.value=ph;v[i.dataset.f]=ph}}});
   put(K(a,b,c),v);row.classList.toggle('d',v.ok);updE1(+a,+b);refreshHead();drawTabs();tabs.children[cur].setAttribute('aria-selected',true);
-  if(v.ok)autoRest(+a,+b);return}
+  if(v.ok){RCTX={a:+a,b:+b,c:+c};autoRest(+a,+b)}return}
  const rb=ev.target.closest('[data-rep]');if(rb){const[a,b]=rb.parentNode.dataset.k.split(',');const ss=sets(D[a][4][b]);const art=rb.closest('.ex');const rows=[...art.querySelectorAll('.st')];
   let last=-1;ss.forEach((x,si)=>{const v=get(K(a,b,si))||{};if(v.ok||v.kg||v.r||v.rpe)last=si});
   if(last<0||last>=ss.length-1)return;const src=get(K(a,b,last))||{},v=get(K(a,b,last+1))||{};
@@ -490,7 +491,7 @@ document.getElementById('tmc').onclick=()=>{clearTimeout(chT);tm.classList.add('
 let rendI=0,rendT=0;const rend=document.getElementById('rend');
 function rendUp(){const t=Math.max(0,Math.floor((Date.now()-rendT)/1000)),el=document.getElementById('rendt');if(el)el.textContent=t<2?'agora':'há '+fmt(t)}
 function rendClose(){rend.hidden=true;clearInterval(rendI)}
-function restEnd(en){rendT=en||Date.now();vib([300,150,300,150,500]);rend.innerHTML='<div class="rendc"><small>Descanso encerrado</small><h2>Hora da próxima série</h2><p>Terminou <b id="rendt">agora</b></p><button class="sb" data-rend>Fechar</button></div>';rend.hidden=false;rendUp();clearInterval(rendI);rendI=setInterval(rendUp,1000);
+function restEnd(en){pushCancel();wlSync();rendT=en||Date.now();vib([300,150,300,150,500]);rend.innerHTML='<div class="rendc"><small>Descanso encerrado</small><h2>Hora da próxima série</h2><p>Terminou <b id="rendt">agora</b></p><button class="sb" data-rend>Fechar</button></div>';rend.hidden=false;rendUp();clearInterval(rendI);rendI=setInterval(rendUp,1000);
  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Descanso encerrado',{body:'Hora da próxima série.',tag:'rest'})}catch(e){}}}
 rend.onclick=e=>{if(e.target===rend||e.target.closest('[data-rend]'))rendClose()};
 document.addEventListener('visibilitychange',()=>{if(tmE&&!document.hidden)tick()});
@@ -520,12 +521,28 @@ function sesUi(){const q=Object.keys(Q).length,on=navigator.onLine!==false,q0=Ob
  const t=ses.querySelector('.tt');if(t&&SES)t.textContent=fmt(Math.max(0,Math.floor((Date.now()-SES.t0)/1000)))}
 setInterval(sesUi,1000);sesUi();
 ses.onclick=e=>{if(e.target.closest('[data-retry]')){flush();toast('Tentando enviar de novo');return}if(e.target.closest('[data-und]')){undo();return}const b=e.target.closest('[data-ses]');if(!b)return;
- if(b.dataset.ses==='go'){SES={t0:Date.now(),w:WK,di:cur};try{localStorage.setItem('rpe6ses',JSON.stringify(SES))}catch(x){}try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(x){}vib(30);sesUi();return}
+ if(b.dataset.ses==='go'){SES={t0:Date.now(),w:WK,di:cur};try{localStorage.setItem('rpe6ses',JSON.stringify(SES))}catch(x){}askPush();vib(30);sesUi();wlSync();return}
  const hs=H().filter(h=>h.w===SES.w&&h.di===SES.di),vol=hs.reduce((a,h)=>a+h.kg*h.r,0),prs=hs.filter(prOf),dur=Math.floor((Date.now()-SES.t0)/1000);
  sumEl.innerHTML=`<div class="sumc"><h2>Treino concluído</h2><div class="sumg"><div><span>Tempo</span><b>${fmt(dur)}</b></div><div><span>Séries</span><b>${hs.length}</b></div><div><span>Volume</span><b>${Math.round(vol).toLocaleString('pt-BR')} kg</b></div><div><span>PRs</span><b>${prs.length}</b></div></div>${prs.length?'<ul>'+prs.map(h=>`<li>${esc(h.n)}: ${br(h.kg)} kg × ${h.r}</li>`).join('')+'</ul>':''}${hs.length?'':'<p class="pzn">Nenhuma série concluída foi registrada nesta sessão.</p>'}<button class="sb" data-sum="x">Fechar</button></div>`;sumEl.hidden=false;
- SES=null;try{localStorage.removeItem('rpe6ses')}catch(x){}vib(80);sesUi()};
+ SES=null;try{localStorage.removeItem('rpe6ses')}catch(x){}vib(80);sesUi();wlSync()};
 sumEl.onclick=e=>{if(e.target===sumEl||e.target.closest('[data-sum]'))sumEl.hidden=true};
 document.getElementById('bk').onclick=()=>{const o={gerado:new Date().toISOString(),dados:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rpe6')&&k!=='rpe6lv')o.dados[k]=localStorage.getItem(k)}const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-meu-treino-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup exportado')};
+
+/* ===== tela ligada e aviso de fim de descanso com o app fechado ===== */
+let RCTX=null,WL=null,pushId=null,osPerm=false;const OSID='97211c03-7b07-4197-b5b5-7a21d02bd24f';
+async function wlSync(){const on=!!SES||!!tmE;try{if(on&&'wakeLock' in navigator&&!WL&&!document.hidden){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}else if(!on&&WL){const w=WL;WL=null;await w.release()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wlSync()});
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+if(location.hostname.endsWith('rpe6.com.br')){OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OSID,serviceWorkerPath:'meu-treino-gd8k3q/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/meu-treino-gd8k3q/'},notifyButton:{enable:false}});await OS.login('treino-gd');osPerm=!!OS.Notifications.permission;OS.Notifications.addEventListener('permissionChange',v=>{osPerm=!!v;pushUi()});pushUi()}catch(e){}})}
+function askPush(){try{OneSignalDeferred.push(async OS=>{try{if(!OS.Notifications.permission)await OS.Notifications.requestPermission();osPerm=!!OS.Notifications.permission;pushUi()}catch(e){}})}catch(e){}}
+function pushUi(){const b=document.getElementById('pushbtn'),t=document.getElementById('pushst');if(!b)return;t.textContent=osPerm?'Ativado: você recebe o aviso mesmo com o app fechado.':'Desativado. Ative para ser avisado quando o descanso acabar com o app fechado.';b.hidden=osPerm}
+document.getElementById('pushbtn').onclick=askPush;
+async function pushCancel(){const id=pushId;pushId=null;if(!id)return;try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
+let pushTk=0;
+async function pushSched(sec){await pushCancel();if(!osPerm||DEMO||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
+ let m='Hora da próxima série',c=RCTX;try{if(c){const e=D[c.a][4][c.b],ss=sets(e),nx=ss[c.c+1];if(nx){m=e[0]+': série '+(c.c+2)+' de '+ss.length+(nx.kg&&!/[-/]/.test(String(nx.kg))?' · '+nx.kg+' kg':'')+(nx.r?' × '+nx.r:'')}else m=e[0]+': última série feita. Próximo exercício.'}}catch(e){}
+ try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+(sec+4)+'&t='+encodeURIComponent('Descanso encerrado')+'&m='+encodeURIComponent(m));const j=await r.json();if(j.ok&&j.id){if(tk!==pushTk||!tmE){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else pushId=j.id}}catch(e){}}
+wlSync();
 /* e1RM por movimento */
 function renderEvx(){const el=document.getElementById('evx');if(!el)return;const wk=[...new Set(H().map(h=>h.w))].sort((a,b)=>wkIdx(a)-wkIdx(b));
  const mv=[['S','Agachamento',C.S,null],['B','Supino',C.B,150],['D','Terra',C.D,300]],P={};let html='';
