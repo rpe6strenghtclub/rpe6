@@ -1944,7 +1944,7 @@ SHK.td=function(){var n=shMe();if(!n)return null;if(!window.__trTd)return null;v
  x.fillStyle='#fff';x.font='800 64px '+SB;x.fillText(n.toUpperCase(),70,1262);
  x.fillStyle='#bbb';var fs2=42,tx=nm.join(' · ');x.font='400 '+fs2+'px '+SB;while(x.measureText(tx).width>940&&fs2>26){fs2-=2;x.font='400 '+fs2+'px '+SB}x.fillText(tx,70,1332);
  var A=st.streak>0?[st.streak,st.streak==1?'SEMANA SEGUIDA':'SEMANAS SEGUIDAS']:[st.total,st.total==1?'TREINO REGISTRADO':'TREINOS REGISTRADOS'],B=[Math.min(st.thisw,MINW)+'/'+MINW,'TREINOS NA SEMANA'];
- [A,B].forEach(function(q,i){var px=70+i*500;x.fillStyle='#fff';x.font='800 150px '+SF;x.fillText(String(q[0]),px,1590);x.fillStyle='#aaa';x.font='500 30px '+SB;try{x.letterSpacing='3px'}catch(er){}x.fillText(q[1],px,1650);try{x.letterSpacing='0px'}catch(er){}});
+ [A].forEach(function(q,i){var px=70+i*500;x.fillStyle='#fff';x.font='800 150px '+SF;x.fillText(String(q[0]),px,1590);x.fillStyle='#aaa';x.font='500 30px '+SB;try{x.letterSpacing='3px'}catch(er){}x.fillText(q[1],px,1650);try{x.letterSpacing='0px'}catch(er){}});
  x.textAlign='center';x.fillStyle='#ccc';x.font='500 34px '+SB;try{x.letterSpacing='3px'}catch(er){}x.fillText('rpe6.com.br',540,1800);try{x.letterSpacing='0px'}catch(er){}
  return Promise.resolve(c)};
 document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('.trsc button');if(!q)return;var o={};[].forEach.call(q.parentNode.children,function(k){if(k===q)k.classList.toggle('on');o[k.dataset.k]=k.classList.contains('on')});window.__tdSel=o});
