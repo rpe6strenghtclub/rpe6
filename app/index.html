@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta name="rpe6-build" content="1797387461"><script>(function(){var V='1797387461';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/name="rpe6-build" content="(\d+)"/.exec(t);if(m&&m[1]!==V){var k='rpe6rl'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}})()</script><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script><script>(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s.indexOf('script.google.com/macros')>-1&&s.indexOf('a=pin')<0&&s.indexOf('&k=')<0){var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.t){if(!/[?&]n=/.test(s))s+='&n='+encodeURIComponent(t.n);s+='&k='+encodeURIComponent(t.t);u=s}}}catch(e){}return of.call(this,u,o)}})()</script>
+<head><meta name="rpe6-build" content="1797443077"><script>(function(){var V='1797443077';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/name="rpe6-build" content="(\d+)"/.exec(t);if(m&&m[1]!==V){var k='rpe6rl'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}})()</script><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script><script>(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s.indexOf('script.google.com/macros')>-1&&s.indexOf('a=pin')<0&&s.indexOf('&k=')<0){var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.t){if(!/[?&]n=/.test(s))s+='&n='+encodeURIComponent(t.n);s+='&k='+encodeURIComponent(t.t);u=s}}}catch(e){}return of.call(this,u,o)}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>RPE6 App</title><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta name="claude:search" content="Painel de uma equipe de powerlifting em tema escuro, com rankings por Dots, recordes, calendário de campeonatos, comparação de atletas, perfis com gráficos de evolução, selos de feitos e ferramentas de treino como aquecimento, porcentagens e calculadora de Dots. Também chamado de painel da equipe ou mini aplicativo da equipe."><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0d0e10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RPE6 App">
@@ -2155,7 +2155,7 @@ busy=1;$('fcg').disabled=true;
 media(function(x){bar(x)}).then(function(j){var d={k:kind,c:cap,t:tag};if(j){if(file.type.indexOf('image/')==0)d.i=j.url;else d.v=j.url}
 if(isPR){d.m=$('fpm').value;d.ca=carga;d.r=$('fpr2').value||'1'}
 var p=fetch(WK+'/post?n='+encodeURIComponent(t.n)+'&k='+encodeURIComponent(t.t),{method:'PUT',body:JSON.stringify(d)}).then(function(r){return r.json()});
-if(!isPR)return p;
+if(!isPR)return p.then(function(r){try{fetch(U,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({a:'fp',n:t.n,k:t.t,c:cap,kd:kind,md:(d.v?'v':d.i?'i':'')})}).catch(function(){})}catch(e){}return r});
 var dt=$('fpd').value.split('-').reverse().join('/');
 var body={a:'px',n:t.n,k:t.t,t:tag||t.n,m:d.m,c:carga,r:d.r,pa:$('fpa').value,w:$('fpw').value,ev:$('fpe').value,d:dt,l:d.v||''};
 return p.then(function(){return fetch(U,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(body)})}).then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)throw 'O post foi publicado, mas o PR não entrou na planilha. Avise o Gabriel.'})
@@ -2365,5 +2365,44 @@ function chips(){var b=fv.querySelector('[data-f]');if(b&&b.parentNode&&!b.paren
 chips();new MutationObserver(chips).observe(fv,{childList:true,subtree:true});
 }catch(e){}})();</script>
 
+<script>/*cadastros novos entram direto no app*/
+(function(){
+var URL_='https://script.google.com/macros/s/AKfycbyBIU-6acRaLYw68aJAIYsehKMYl3RMdAZQxX6RNm4udgix4ZDehFpmAx_32A5G9cpT/exec';
+function nz(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean)}
+function ed1(a,b){if(a==b)return true;if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&i<b.length&&a[i]==b[i])i++;if(a.length==b.length)return a.slice(i+1)==b.slice(i+1);return a.length>b.length?a.slice(i+1)==b.slice(i):b.slice(i+1)==a.slice(i)}
+function same(sh,full){var A=nz(sh),B=nz(full);return A.length>0&&A.every(function(t){return B.some(function(u){return t==u||(t.length>3&&ed1(t,u))})})}
+function pn(v){v=String(v==null?'':v).toLowerCase().replace(',','.');var m=/x\s*(\d+(?:\.\d+)?)/.exec(v);if(!m)m=/(\d+(?:\.\d+)?)/.exec(v);return m?+m[1]:null}
+function fk(x){return String(Math.round(x*10)/10).replace('.',',')+' kg'}
+function fd(x){return x.toFixed(2).replace('.',',')}
+function num(x){return parseFloat(String(x).replace(',','.'))||0}
+function srt(a,ix){a.sort(function(x,y){return num(y[ix])-num(x[ix])})}
+function grp(i){return i<=17?'Sub-júnior':i<=23?'Júnior':i<=39?'Open':i<=49?'M1':i<=59?'M2':i<=69?'M3':'M4'}
+function add(c){
+ var full=String(c[0]||'').trim();if(!full)return false;
+ var ks=Object.keys(ATHP).concat(typeof STRONGP!='undefined'?Object.keys(STRONGP):[]);
+ for(var i=0;i<ks.length;i++){var a=ATHP[ks[i]]||STRONGP[ks[i]];if(same(ks[i],full)||same(a&&a.n||'',full)||same(full,a&&a.n||''))return false}
+ var sx=/^f/i.test(c[1])?'F':'M',cat=String(c[4]||'').replace(/\s/g,''),mc=/^([-+])(\d+)$/.exec(cat);if(!mc)return false;
+ var bw=mc[1]=='+'?130:+mc[2],label=cat+' '+(sx=='M'?'Masc':'Fem'),S=pn(c[5]),B=pn(c[6]),D=pn(c[7]);
+ var tot=S&&B&&D?S+B+D:null,dots=tot&&typeof dotsCalc=='function'?Math.round(dotsCalc(sx,bw,tot)*100)/100:null;
+ var nm=String(c[8]||'').split('/'),age=null;if(nm.length==3){var by=+nm[2],bm=+nm[1],bd=+nm[0],t=new Date();age=t.getFullYear()-by-((t.getMonth()+1<bm||(t.getMonth()+1==bm&&t.getDate()<bd))?1:0)}
+ var ci=age==null?'Open':grp(age),tk=full.split(/\s+/),key=tk[0]+(tk.length>1?' '+tk[tk.length-1]:'');
+ if(ATHP[key]){key=tk[0]+' '+(tk[1]||'')}if(ATHP[key])key=full;
+ ATHP[key]={n:full,sx:sx,cat:label,ci:ci,idade:age==null?null:age,ig:String(c[2]||'').trim(),tr:String(c[3]||'').trim(),nasc:String(c[8]||''),S:S,B:B,D:D,tot:tot,dots:dots,old:false,ap:false};
+ AGE[key]=ci;AGE[full]=ci;
+ var sexw=sx=='M'?'Masc':'Fem',SK=sx=='M'?'MASCULINO':'FEMININO';
+ if(tot){[T.geral,sx=='M'?T.masc:T.fem].forEach(function(a){if(a){a.push([key,label,fk(tot),'Treino',fd(dots)]);srt(a,4)}})}
+ [['sq',S],['bn',B],['dl',D]].forEach(function(l){if(l[1]&&L[l[0]]&&L[l[0]].T){L[l[0]].T.push([key,label,sexw,'Treino',fk(l[1])]);L[l[0]].T.sort(function(x,y){return num(y[4])-num(x[4])})}});
+ var ix=IDX[ci]||(IDX[ci]=[]);ix.push([key,label,(age==null?'—':age+' anos'),tot?fk(tot):'—',tot&&dots!=null?fd(dots):'—']);srt(ix,4);
+ var row=[key,label,tot?fk(tot):'—',tot&&dots!=null?fd(dots):'—'];
+ if(PW.Geral&&PW.Geral[SK]){PW.Geral[SK].push(row.slice());srt(PW.Geral[SK],3)}
+ if(PW[cat]&&PW[cat][SK]){PW[cat][SK].push(row.slice());srt(PW[cat][SK],3)}
+ return true}
+function run(list){var n=0;try{(list||[]).forEach(function(c){try{if(add(c))n++}catch(e){}})}catch(e){}
+ if(n){try{if(typeof RKDONE!='undefined'&&RKDONE&&typeof renderSec=='function')renderSec('rank',LASTID.rank)}catch(e){}try{window.dispatchEvent(new Event('rpe6cad'))}catch(e){}}return n}
+window.__cadMerge=run;
+function go(){try{fetch(URL_+'?a=ca').then(function(r){return r.json()}).then(function(j){if(j&&j.ok)run(j.c)}).catch(function(){})}catch(e){}}
+if(document.readyState=='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
+})();
+</script>
 </body>
 </html>
