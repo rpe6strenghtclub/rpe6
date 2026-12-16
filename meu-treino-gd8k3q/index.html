@@ -244,6 +244,14 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 
 .chg .hot{color:#fff;background:#6b1218;border-radius:8px;padding:6px 8px}
 .refw{margin:8px auto 0;display:block;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid #333;background:linear-gradient(180deg,#1b1b1e,#101012);color:#ddd;font-weight:600;font-size:13px}
+
+.prbtn{margin-top:8px;margin-left:0;display:block;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid #6b1218;background:linear-gradient(180deg,#2a0a0e,#120305);color:#ff8a8a;font-weight:600;font-size:12px}
+#prp{position:fixed;inset:0;z-index:72;background:#000;overflow:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}#prp[hidden]{display:none}
+#prp .pw{max-width:560px;margin:0 auto}#prp h4{margin:10px 0 4px;text-align:center;font:700 22px Oswald,sans-serif}#prp .pn{text-align:center;font-size:13px;color:#9a9aa2;margin:0 0 4px}
+#prp .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}#prp .pg label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#b9b9be;border-radius:12px;padding:10px 8px;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);border:1px solid #2b1014}
+#prp .pg input{width:100%;min-height:44px;border-radius:10px;border:1px solid #2b2b30;background:#020202;color:#fff;font-size:16px;text-align:center}
+#prp .pb2{display:block;width:100%;min-height:50px;margin:8px 0;border-radius:12px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 15px Inter}#prp .pb2.sv{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
+#toast.prt{background:linear-gradient(180deg,#ea2530,#a30c14);color:#fff;font-weight:700}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -303,7 +311,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
   <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
-<div id="swp" hidden></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
+<div id="swp" hidden></div><div id="prp" hidden></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button></nav>
 <div class="tm" id="tm" role="status"><div class="tch" id="tch"><small>Descanso: escolha o tempo</small><div class="tco"><button data-t="90">1:30</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button data-t="300">5:00</button><button data-t="600">10:00</button></div></div><div class="trun"><div class="g"><small id="tml">Descanso</small><b id="tmv">0:00</b></div><button id="tmc">Trocar</button><button id="tm30">+30 s</button></div><button id="tmx">Fechar</button></div>
 <script>
@@ -398,7 +406,7 @@ async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)retu
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
 async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
- Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+ Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
@@ -433,7 +441,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('')+`<div class="xsb"><button data-addset data-k="${di},${ei}">+ Adicionar série</button>${e.xs?`<button data-rmset data-k="${di},${ei}">Remover série extra</button>`:''}</div>`;
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
- return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
+ return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div><button class="prbtn" data-prr="${di},${ei}">Qual é o seu PR aqui?${(n=>n?' ('+n+(n>1?' marcas':' marca')+')':'')(prCount(sbn||e[0]))}</button>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
  ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}<button class="wuin" data-wu="${di},${ei}">Aquecimento</button></div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
@@ -503,7 +511,7 @@ day.addEventListener('click',ev=>{const cb=ev.target.closest('[data-cpd]');if(!c
 day.addEventListener('click',ev=>{const ab=ev.target.closest('[data-addset]'),rb=ev.target.closest('[data-rmset]');if(!ab&&!rb)return;const[a,b]=(ab||rb).dataset.k.split(',').map(Number),key='rpe6xs|'+WK+'|'+a+'|'+b;let n=+localStorage.getItem(key)||0;if(rb){const idx=sets(D[a][4][b]).length-1;localStorage.removeItem(K(a,b,idx));HC=null;n=Math.max(0,n-1)}else n++;try{localStorage.setItem(key,n)}catch(e){}const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y)});
 function undo(){const u=UND.pop();if(!u)return;if(u.w!==WK){sesUi();return}const y=scrollY,keep=fx;
  u.s.forEach(([k,raw])=>{if(raw==null)localStorage.removeItem(k);else{try{localStorage.setItem(k,raw)}catch(e){}}HC=null;put(k,get(k)||{})});
- FXKEEP=keep;renderCurrent();scrollTo(0,y);sesUi();toast('Ação desfeita: '+u.lab+(UND.length?' ('+UND.length+' restantes)':''))}
+ prReconcile();FXKEEP=keep;renderCurrent();scrollTo(0,y);sesUi();toast('Ação desfeita: '+u.lab+(UND.length?' ('+UND.length+' restantes)':''))}
 day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.f==='rpe')t.style.cssText=rcs(t.value);else if(t.dataset.f==='kg'){const row=t.closest('.st');if(row){const m=D[+row.dataset.k.split(',')[0]][4][+row.dataset.k.split(',')[1]][1];t.style.cssText=lcs(t.value,m)}}});
 day.addEventListener('click',ev=>{const row=ev.target.closest('.st');if(row&&ev.target.closest('[data-ok]'))row.querySelectorAll('[data-f=rpe]').forEach(i=>{i.style.cssText=rcs(i.value)})});
 function avgr(x){const t=String(x??'').replace(',','.');if(/[-/]/.test(t)){const q=t.split(/[-/]/).map(parseFloat).filter(v=>!isNaN(v));return q.length?q.reduce((a,b)=>a+b)/q.length:null}const v=parseFloat(t);return isNaN(v)?null:v}
@@ -513,12 +521,37 @@ function hist(){const out=[];const keys=new Set(Object.keys(SEED));try{for(let i
 function H(){if(DEMO)return[];if(!HC)HC=hist();return HC}
 function lastOf(name,di){const o0=wkIdx(WK)*10+di;let b=-1;H().forEach(h=>{if(h.n===name&&h.o<o0&&h.o>b)b=h.o});if(b<0)return null;return H().filter(h=>h.n===name&&h.o===b).sort((x,y)=>x.si-y.si)}
 function prOf(h){if(h.m==='A')return false;const pr=H().filter(x=>x.n===h.n&&x.o<h.o);if(!pr.length)return false;const b=pr.filter(x=>x.r>=h.r);return !b.length||h.kg>Math.max(...b.map(x=>x.kg))}
-function isPR(di,ei,si){const h=H().find(x=>x.w===WK&&x.di===di&&x.ei===ei&&x.si===si);return !!h&&prOf(h)}
+function isPR(di,ei,si){try{const m=JSON.parse(localStorage.getItem('rpe6prs|'+WK+'|'+di+'|'+ei+'|'+si)||'null');return !!(m&&m.pr&&(get(K(di,ei,si))||{}).ok)}catch(e){return false}}
 function lstInner(di,ei,si){const e=D[di][4][ei],L=lastOf(e[0],di);let h='';if(L){const x=L[si]||L[L.length-1];h='Última: '+br(x.kg)+' × '+x.r}return h+(isPR(di,ei,si)?'<b class="prb">PR</b>':'')+sugInner(di,ei,si)}
 function sugInner(di,ei,si){const e=D[di][4][ei],ss=sets(e),s=ss[si],nx=ss[si+1];if(!s||!nx||String(nx.kg)!==String(s.kg)||String(nx.r)!==String(s.r))return'';const v=get(K(di,ei,si))||{};if(!v.ok)return'';const kg=num(v.kg),rf=num(v.rpe),rp=/[-/]/.test(String(s.rpe||''))?null:num(s.rpe);if(!kg||rf==null||rp==null)return'';const d=rf-rp;if(Math.abs(d)<1)return'';
  const st=e[1]==='A'?1:2.5,rd=x=>Math.max(st,Math.round(x/st)*st);
  if(d>0)return `<em class="sg">RPE acima do prescrito: reduza entre ${br(rd(kg*0.1))} e ${br(rd(kg*0.2))} kg (10 a 20% da carga) na próxima série para completar o volume</em>`;
  return `<em class="sg">RPE abaixo do prescrito: pode subir cerca de ${br(rd(kg*0.025*Math.min(2,-d)))} kg na próxima série</em>`}
+
+/* ===== PR de referência por exercício (1 a 12 reps) ===== */
+function prNm(n){return String(n||'').trim().toLowerCase().replace(/\|/g,'/')}
+function prGet(n){try{return JSON.parse(localStorage.getItem('rpe6pr|'+prNm(n))||'{}')||{}}catch(e){return{}}}
+function prCount(n){return Object.keys(prGet(n)).length}
+function prSet(n,o,reps){try{if(Object.keys(o).length)localStorage.setItem('rpe6pr|'+prNm(n),JSON.stringify(o));else localStorage.removeItem('rpe6pr|'+prNm(n))}catch(e){}
+ if(DEMO)return;reps.forEach(r=>{const id='prref|'+prNm(n)+'|'+r;Q[id]={t:stamp(),w:'',d:'',e:n,s:r,kg:o[r]!=null?String(o[r]):'',r:'',rpe:'',ok:'',tp:'prref',o:'',id}});qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
+function exNm(a,b){return SUBN(a,b)||D[a][4][b][0]}
+function prToast(t){const el=document.getElementById('toast');el.textContent=t;el.className='toast prt';el.hidden=false;clearTimeout(toT);toT=setTimeout(()=>{el.hidden=true;el.className='toast'},5500)}
+function prEval(row){const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6prs|'+WK+'|'+a+'|'+b+'|'+c,v=get(K(a,b,c))||{};let m=null;try{m=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ const nm=exNm(a,b);
+ if(!v.ok){if(m){const o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}localStorage.removeItem(k)}return}
+ if(m)return;
+ const kg=nzh(v.kg),r=nzh(v.r);if(!kg||kg<=0||!r||r<1||r>12||Math.round(r)!==r)return;
+ const o=prGet(nm),cur=o[r];
+ if(cur==null){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:null,kg,pr:false}))}catch(e){}return}
+ if(kg>cur){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:cur,kg,pr:true}))}catch(e){}HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (marca anterior '+br(cur)+' kg)')}}
+function prReconcile(){Object.keys(localStorage).filter(k=>k.startsWith('rpe6prs|')).forEach(k=>{const p=k.split('|'),w=p[1],a=+p[2],b=+p[3],c=p[4];const v=(()=>{try{return JSON.parse(localStorage.getItem('rpe6tr|'+w+'|'+a+'|'+b+'|'+c)||'null')}catch(e){return null}})();
+ if(v&&v.ok)return;let m=null;try{m=JSON.parse(localStorage.getItem(k))}catch(e){}const e=((WDATA[w]||[])[a]||[])[4],ex=e&&e[b];if(m&&ex){const nm=(()=>{try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+a+'|'+b)||'null');return o&&o.o===ex[0]?o.n:ex[0]}catch(x){return ex[0]}})(),o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}}localStorage.removeItem(k)})}
+day.addEventListener('click',ev=>{const pb=ev.target.closest('[data-prr]');if(!pb)return;const[a,b]=pb.dataset.prr.split(',').map(Number),nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');
+ let g='';for(let r=1;r<=12;r++)g+='<label>'+r+(r>1?' reps':' rep')+'<input inputmode="decimal" data-r="'+r+'" placeholder="kg" value="'+(o[r]!=null?esc(String(o[r]).replace('.',',')):'')+'"></label>';
+ el.dataset.nm=nm;el.innerHTML='<div class="pw"><button class="pb2" data-prx>Voltar</button><h4>Qual é o seu PR aqui?</h4><p class="pn">'+esc(nm)+'</p><p class="pn">Carga (kg) para cada faixa de repetições. Todas opcionais: preencha só as que lembrar. Cada faixa é independente.</p><div class="pg">'+g+'</div><button class="pb2 sv" data-prs>Salvar marcas</button></div>';el.hidden=false;el.scrollTop=0});
+document.getElementById('prp').addEventListener('click',ev=>{const el=document.getElementById('prp');if(ev.target.closest('[data-prx]')){el.hidden=true;return}
+ if(ev.target.closest('[data-prs]')){const nm=el.dataset.nm,old=prGet(nm),nw={},ch=[];el.querySelectorAll('input[data-r]').forEach(i=>{const r=+i.dataset.r,v=nzh(i.value);if(v&&v>0)nw[r]=v;if((nw[r]??null)!==(old[r]??null))ch.push(r)});
+  prSet(nm,nw,ch);el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Marcas de '+nm+' salvas')}});
 function lstSpan(di,ei,si){return `<span class="lst">${lstInner(di,ei,si)}</span>`}
 function updLst(row){const[a,b,c]=row.dataset.k.split(',');const el=row.querySelector('.lst');if(el)el.innerHTML=lstInner(+a,+b,+c)}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -544,7 +577,7 @@ function fxApply(){const arts=day.querySelectorAll('.ex'),n=arts.length;arts.for
 function fxGo(d){const n=day.querySelectorAll('.ex').length;fx=Math.max(0,Math.min(n-1,fx+d));fxApply();scrollTo({top:Math.max(0,fxn.getBoundingClientRect().top+scrollY-110)})}
 fxn.onclick=e=>{const b=e.target.closest('[data-fx]');if(b&&!b.disabled)fxGo(+b.dataset.fx)};
 day.addEventListener('click',ev=>{const f=ev.target.closest('.fxf [data-fx]');if(f){fxGo(1);return}
- if(!rend.hidden&&ev.target.closest('[data-ok]'))rendClose();const row=ev.target.closest('.st');if(!row)return;updLst(row);if(ev.target.closest('[data-ok]')&&row.classList.contains('d')){vib(row.querySelector('.prb')?[60,40,60,40,120]:40)}
+ if(!rend.hidden&&ev.target.closest('[data-ok]'))rendClose();const row=ev.target.closest('.st');if(!row)return;if(ev.target.closest('[data-ok]'))prEval(row);updLst(row);if(ev.target.closest('[data-ok]')&&row.classList.contains('d')){vib(row.querySelector('.prb')?[60,40,60,40,120]:40)}
  const[a,b]=row.dataset.k.split(',');if(+a===cur&&day.querySelector('.ex'))fxApply2()});
 function fxApply2(){const keep=fx;fxApply();fx=keep}
 day.addEventListener('input',ev=>{const row=ev.target.closest('.st');if(row)updLst(row)});
