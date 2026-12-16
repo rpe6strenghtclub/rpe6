@@ -253,10 +253,15 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 #prp .pb2{display:block;width:100%;min-height:50px;margin:8px 0;border-radius:12px;border:1px solid #2b2b30;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 15px Inter}#prp .pb2.sv{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
 #toast.prt{background:linear-gradient(180deg,#ea2530,#a30c14);color:#fff;font-weight:700}
 
-.prq{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid #6b1218;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);text-align:center}
-.prq b{display:block;font:700 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}.prq span{display:block;font-size:13px;color:#d6d6da;margin:4px 0 10px}
-.prq div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prq button{min-height:44px;border-radius:10px;border:1px solid #333;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font-weight:600;font-size:13px}
-.prq button[data-prq=go]{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}.prq .nv{width:100%;margin-top:8px;min-height:38px;background:none;border:0;color:#9a9aa2;font-size:12px;text-decoration:underline}
+
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #1d1d20;background:#020202}
+.acts button{margin:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:600;font-size:13px;text-align:center}
+.acts .wuin{margin:0;min-height:44px}.acts .prbtn{margin:0;display:inline-flex}.acts .swb{margin:0}
+#prq{position:fixed;inset:0;z-index:74;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}#prq[hidden]{display:none}
+#prq .pq{position:relative;width:100%;max-width:380px;border-radius:16px;border:1px solid #6b1218;background:linear-gradient(160deg,#3d0a0f,#140305 55%,#060102);padding:22px 16px 16px;text-align:center}
+#prq h4{margin:0 0 6px;padding:0 28px;font:700 20px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}#prq p{margin:0 0 14px;font-size:14px;color:#d6d6da}#prq .nm{font-weight:700;color:#fff}
+#prq .bt{display:block;width:100%;min-height:48px;margin:8px 0 0;border-radius:12px;border:1px solid #333;background:linear-gradient(180deg,#1b1b1e,#101012);color:#fff;font:600 15px Inter}#prq .bt.go{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
+#prq .cl{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#9a9aa2;font-size:22px;line-height:1}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -316,7 +321,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
   <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
-<div id="swp" hidden></div><div id="prp" hidden></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
+<div id="swp" hidden></div><div id="prp" hidden></div><div id="prq" hidden role="dialog" aria-modal="true"></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button></nav>
 <div class="tm" id="tm" role="status"><div class="tch" id="tch"><small>Descanso: escolha o tempo</small><div class="tco"><button data-t="90">1:30</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button data-t="300">5:00</button><button data-t="600">10:00</button></div></div><div class="trun"><div class="g"><small id="tml">Descanso</small><b id="tmv">0:00</b></div><button id="tmc">Trocar</button><button id="tm30">+30 s</button></div><button id="tmx">Fechar</button></div>
 <script>
@@ -411,7 +416,7 @@ async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)retu
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
 async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
- Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+ Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
@@ -446,8 +451,9 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('')+`<div class="xsb"><button data-addset data-k="${di},${ei}">+ Adicionar série</button>${e.xs?`<button data-rmset data-k="${di},${ei}">Remover série extra</button>`:''}</div>`;
  const x=e1(di,ei);const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
- return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${prInvite(di,ei)}<button class="prbtn" data-prr="${di},${ei}">Qual é o seu PR aqui?${(n=>n?' ('+n+(n>1?' marcas':' marca')+')':'')(prCount(sbn||e[0]))}</button>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}${e[1]==='A'&&GRP[e[0]]?`<button class="swb" style="margin-left:0" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
- ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}<button class="wuin" data-wu="${di},${ei}">Aquecimento</button></div>
+ return `<article class="ex" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3><div class="eq">${e[2]}</div>${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}</div>
+ ${e[1]!=='A'&&e[1]!=='O'?`<div class="e1"${x&&x>RM1[e[1]]?'':' hidden'}><small>e1RM estimado</small><b>${x?br(x)+' kg':'—'}</b></div>`:''}</div>
+ <div class="acts"><button class="wuin" data-wu="${di},${ei}">Aquecimento</button><button class="prbtn" data-prr="${di},${ei}">Meus PRs${(n=>n?' ('+n+')':'')(prCount(sbn||e[0]))}</button>${e[1]==='A'&&GRP[e[0]]?`<button class="swb" data-sw="${di},${ei}">${sbn?'Trocar de novo':'Trocar exercício'}</button>`:''}</div>
  <div class="rx">${rx}</div>
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (kg)</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
@@ -492,7 +498,7 @@ document.getElementById('swp').addEventListener('click',ev=>{const el=document.g
  if(p||r){const[a,b]=(p||r).dataset.k.split(',').map(Number),e=D[a][4][b],key='rpe6sub|'+WK+'|'+a+'|'+b;
   if(p)localStorage.setItem(key,JSON.stringify({o:e[0],n:p.dataset.swp}));else localStorage.removeItem(key);HC=null;
   sets(e).forEach((s,si)=>{const v=get(K(a,b,si));if(v&&(v.kg||v.r||v.rpe||v.ok))put(K(a,b,si),v)});
-  el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício da planilha');return}
+  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício da planilha');return}
  if(ev.target.closest('[data-swc]')||ev.target===el)el.hidden=true});
 /* ===== Histórico, foco, sessão, PR, e1RM ===== */
 let HC=null;
@@ -535,18 +541,27 @@ function sugInner(di,ei,si){const e=D[di][4][ei],ss=sets(e),s=ss[si],nx=ss[si+1]
  return `<em class="sg">RPE abaixo do prescrito: pode subir cerca de ${br(rd(kg*0.025*Math.min(2,-d)))} kg na próxima série</em>`}
 
 /* ===== PR de referência por exercício (1 a 12 reps) ===== */
+prMigrate();
 function prNm(n){return String(n||'').trim().toLowerCase().replace(/\|/g,'/')}
 function prGet(n){try{return JSON.parse(localStorage.getItem('rpe6pr|'+prNm(n))||'{}')||{}}catch(e){return{}}}
 function prCount(n){return Object.keys(prGet(n)).length}
 function prSet(n,o,reps){try{if(Object.keys(o).length)localStorage.setItem('rpe6pr|'+prNm(n),JSON.stringify(o));else localStorage.removeItem('rpe6pr|'+prNm(n))}catch(e){}
  if(DEMO)return;reps.forEach(r=>{const id='prref|'+prNm(n)+'|'+r;Q[id]={t:stamp(),w:'',d:'',e:n,s:r,kg:o[r]!=null?String(o[r]):'',r:'',rpe:'',ok:'',tp:'prref',o:'',id}});qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
-const PRQS=new Set();
 function histBest(nm,r,w,di,ei,si){let b=null;H().forEach(h=>{if(h.n===nm&&h.r===r&&!(h.w===w&&h.di===di&&h.ei===ei&&h.si===si)&&(b==null||h.kg>b))b=h.kg});return b}
-function prInvite(di,ei){const nm=exNm(di,ei),k=prNm(nm);if(DEMO||PRQS.has(k)||prCount(nm)||localStorage.getItem('rpe6prq|'+k)==='n'||H().some(h=>h.n===nm))return'';
- return '<div class="prq"><b>Primeira vez neste exercício no app</b><span>Quer registrar seu PR por repetições?</span><div><button data-prq="go" data-k="'+di+','+ei+'">Registrar agora</button><button data-prq="later" data-k="'+di+','+ei+'">Responder depois</button></div><button class="nv" data-prq="never" data-k="'+di+','+ei+'">Não perguntar mais deste exercício</button></div>'}
+function prqKey(nm){return 'rpe6prq|'+prNm(nm)}
+function prqShown(nm){return !!localStorage.getItem(prqKey(nm))}
+function prqMark(nm){try{localStorage.setItem(prqKey(nm),'s')}catch(e){}if(DEMO)return;const id='prq|'+prNm(nm);Q[id]={t:stamp(),w:'',d:'',e:nm,s:'',kg:'',r:'',rpe:'',ok:'',tp:'prq',o:'',id};qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
+function prManual(nm){return localStorage.getItem('rpe6prm|'+prNm(nm))==='1'}
+function prMigrate(){if(localStorage.getItem('rpe6prmig')==='1')return;try{Object.keys(localStorage).forEach(k=>{if(k.startsWith('rpe6pr|')){const n=k.slice(7);if(localStorage.getItem('rpe6prm|'+n)!=='1')localStorage.setItem('rpe6prm|'+n,'1');if(!localStorage.getItem('rpe6prq|'+n))localStorage.setItem('rpe6prq|'+n,'s')}else if(k.startsWith('rpe6prq|')&&localStorage.getItem(k)==='n')localStorage.setItem(k,'s')});localStorage.setItem('rpe6prmig','1')}catch(e){}}
+function prqBusy(){if(typeof tmE!=='undefined'&&tmE)return true;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#day')&&/INPUT|TEXTAREA/.test(ae.tagName))return true;const art=day.querySelectorAll('.ex')[fx];if(!art)return true;return [...art.querySelectorAll('.st')].some(r=>!r.classList.contains('d')&&[...r.querySelectorAll('input')].some(i=>i.value))}
+function prqCheck(){if(DEMO||sec!=='treino'||!D[cur]||!D[cur][4].length)return;if(!document.getElementById('prq').hidden||!document.getElementById('prp').hidden||!document.getElementById('swp').hidden)return;
+ const art0=day.querySelectorAll('.ex')[fx];if(!art0)return;const rc=art0.getBoundingClientRect();if(rc.bottom<80||rc.top>innerHeight*.75)return;const nm=exNm(cur,fx);if(prqShown(nm)||prManual(nm)||prqBusy())return;const el=document.getElementById('prq');
+ el.dataset.k=cur+','+fx;el.innerHTML='<div class="pq"><button class="cl" data-prqx aria-label="Fechar">&#10005;</button><h4>Primeira vez neste exercício no app</h4><p><span class="nm">'+esc(nm)+'</span><br>Quer registrar seu PR por repetições?</p><button class="bt go" data-prqgo>Registrar agora</button><button class="bt" data-prqx>Agora não</button></div>';el.hidden=false;prqMark(nm)}
+{let sT=0;addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{try{prqCheck()}catch(e){}},350)},{passive:true})}
+document.getElementById('prq').addEventListener('click',ev=>{const el=document.getElementById('prq');if(ev.target.closest('[data-prqgo]')){const[a,b]=el.dataset.k.split(',').map(Number);el.hidden=true;openPr(a,b);return}if(ev.target.closest('[data-prqx]')||ev.target===el)el.hidden=true});
 function exNm(a,b){return SUBN(a,b)||D[a][4][b][0]}
 function prToast(t){const el=document.getElementById('toast');el.textContent=t;el.className='toast prt';el.hidden=false;clearTimeout(toT);toT=setTimeout(()=>{el.hidden=true;el.className='toast'},5500)}
-function prEval(row){const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6prs|'+WK+'|'+a+'|'+b+'|'+c,v=get(K(a,b,c))||{};let m=null;try{m=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+function prEval(row){HC=null;const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6prs|'+WK+'|'+a+'|'+b+'|'+c,v=get(K(a,b,c))||{};let m=null;try{m=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
  const nm=exNm(a,b);
  if(!v.ok){if(m){const o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}localStorage.removeItem(k)}return}
  if(m)return;
@@ -557,16 +572,14 @@ function prEval(row){const[a,b,c]=row.dataset.k.split(',').map(Number),k='rpe6pr
  if(kg>cur){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:cur,kg,pr:true}))}catch(e){}HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (marca anterior '+br(cur)+' kg)')}}
 function prReconcile(){Object.keys(localStorage).filter(k=>k.startsWith('rpe6prs|')).forEach(k=>{const p=k.split('|'),w=p[1],a=+p[2],b=+p[3],c=p[4];const v=(()=>{try{return JSON.parse(localStorage.getItem('rpe6tr|'+w+'|'+a+'|'+b+'|'+c)||'null')}catch(e){return null}})();
  if(v&&v.ok)return;let m=null;try{m=JSON.parse(localStorage.getItem(k))}catch(e){}const e=((WDATA[w]||[])[a]||[])[4],ex=e&&e[b];if(m&&ex){const nm=(()=>{try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+a+'|'+b)||'null');return o&&o.o===ex[0]?o.n:ex[0]}catch(x){return ex[0]}})(),o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}}localStorage.removeItem(k)})}
-function openPr(a,b){const nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');PRQS.add(prNm(nm));
+function openPr(a,b){const nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');
  let g='';for(let r=1;r<=12;r++)g+='<label>'+r+(r>1?' reps':' rep')+'<input inputmode="decimal" data-r="'+r+'" placeholder="kg" value="'+(o[r]!=null?esc(String(o[r]).replace('.',',')):'')+'"></label>';
  el.dataset.nm=nm;el.innerHTML='<div class="pw"><button class="pb2" data-prx>Voltar</button><h4>Qual é o seu PR aqui?</h4><p class="pn">'+esc(nm)+'</p><p class="pn">Carga (kg) para cada faixa de repetições. Todas opcionais: preencha só as que lembrar. Cada faixa é independente.</p><div class="pg">'+g+'</div><button class="pb2 sv" data-prs>Salvar marcas</button></div>';el.hidden=false;el.scrollTop=0}
 day.addEventListener('click',ev=>{const pb=ev.target.closest('[data-prr]');if(pb){const[a,b]=pb.dataset.prr.split(',').map(Number);openPr(a,b);return}
- const q=ev.target.closest('[data-prq]');if(!q)return;const[a,b]=q.dataset.k.split(',').map(Number),nm=exNm(a,b);
- if(q.dataset.prq==='go'){openPr(a,b);return}PRQS.add(prNm(nm));if(q.dataset.prq==='never'){try{localStorage.setItem('rpe6prq|'+prNm(nm),'n')}catch(e){}}
- const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y)});
+});
 document.getElementById('prp').addEventListener('click',ev=>{const el=document.getElementById('prp');if(ev.target.closest('[data-prx]')){el.hidden=true;return}
  if(ev.target.closest('[data-prs]')){const nm=el.dataset.nm,old=prGet(nm),nw={},ch=[];el.querySelectorAll('input[data-r]').forEach(i=>{const r=+i.dataset.r,v=nzh(i.value);if(v&&v>0)nw[r]=v;if((nw[r]??null)!==(old[r]??null))ch.push(r)});
-  prSet(nm,nw,ch);el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Marcas de '+nm+' salvas')}});
+  prSet(nm,nw,ch);if(Object.keys(nw).length){try{localStorage.setItem('rpe6prm|'+prNm(nm),'1')}catch(e){}prqMark(nm)}el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Marcas de '+nm+' salvas')}});
 function lstSpan(di,ei,si){return `<span class="lst">${lstInner(di,ei,si)}</span>`}
 function updLst(row){const[a,b,c]=row.dataset.k.split(',');const el=row.querySelector('.lst');if(el)el.innerHTML=lstInner(+a,+b,+c)}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -588,7 +601,7 @@ function fxApply(){const arts=day.querySelectorAll('.ex'),n=arts.length;arts.for
  if(!n){fxn.innerHTML='';return}
  const ex=D[cur][4],done=exDone(cur,fx);
  fxn.innerHTML=`<button data-fx="-1" ${fx?'':'disabled'} aria-label="Exercício anterior">Anterior</button><div class="fxm"><small>Exercício ${fx+1} de ${n}</small><div class="fxd">${ex.map((e,i)=>`<i class="${i===fx?'on':''}${exDone(cur,i)?' dn':''}"></i>`).join('')}</div></div><button data-fx="1" class="${done&&fx<n-1?'go':''}" ${fx<n-1?'':'disabled'} aria-label="Próximo exercício">Próximo</button>`;
- if(fx<n-1){const f=document.createElement('div');f.className='fxf';f.innerHTML='<button data-fx="1">Próximo exercício</button>';arts[fx].appendChild(f)}}
+ if(fx<n-1){const f=document.createElement('div');f.className='fxf';f.innerHTML='<button data-fx="1">Próximo exercício</button>';arts[fx].appendChild(f)}setTimeout(()=>{try{prqCheck()}catch(e){}},400)}
 function fxGo(d){const n=day.querySelectorAll('.ex').length;fx=Math.max(0,Math.min(n-1,fx+d));fxApply();scrollTo({top:Math.max(0,fxn.getBoundingClientRect().top+scrollY-110)})}
 fxn.onclick=e=>{const b=e.target.closest('[data-fx]');if(b&&!b.disabled)fxGo(+b.dataset.fx)};
 day.addEventListener('click',ev=>{const f=ev.target.closest('.fxf [data-fx]');if(f){fxGo(1);return}
