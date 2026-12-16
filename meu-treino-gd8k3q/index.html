@@ -416,7 +416,7 @@ async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)retu
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
 async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
- Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4]);if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+ Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
@@ -678,12 +678,17 @@ async function apiTreino(w,nc){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&
 
 function remapIds(w,nn){const nm={};nn.forEach((d,a)=>d[4].forEach((e,b)=>{if(e[9])nm[e[9]]=a+'|'+b}));if(!Object.keys(nm).length)return;
  const mk='rpe6ids|'+w;let om=null;try{om=JSON.parse(localStorage.getItem(mk)||'null')}catch(e){}
- if(om){const pre=['rpe6tr','rpe6xs','rpe6sub','rpe6aqd'],mv=[];Object.keys(om).forEach(cd=>{if(nm[cd]!==om[cd])mv.push({cd,o:om[cd],n:nm[cd]})});
+ if(om){const pre=['rpe6tr','rpe6xs','rpe6sub','rpe6aqd'],mv=[];
+  /* restaura o que foi arquivado antes por engano: codigo voltou a existir */
+  try{Object.keys(localStorage).filter(k=>k.startsWith('rpe6arc|'+w+'|')).forEach(k=>{const q=k.split('|'),cd=q[2],pp=q[3];if(!nm[cd]||!pre.includes(pp))return;const nk=pp+'|'+w+'|'+nm[cd]+(q.length>4?'|'+q.slice(4).join('|'):'');if(localStorage.getItem(nk)===null){localStorage.setItem(nk,localStorage.getItem(k));localStorage.removeItem(k);HC=null}})}catch(e){}
+  Object.keys(om).forEach(cd=>{if(nm[cd]!==undefined&&nm[cd]!==om[cd])mv.push({cd,o:om[cd],n:nm[cd]})});
+  {const tg=new Set(mv.map(m=>m.n));Object.keys(om).forEach(cd=>{if(nm[cd]===undefined&&tg.has(om[cd]))mv.push({cd,o:om[cd],n:undefined})})}
   if(mv.length){const keys=Object.keys(localStorage),out=[];
    mv.forEach(m=>pre.forEach(p=>{const base=p+'|'+w+'|'+m.o;keys.forEach(k=>{if(k===base||k.startsWith(base+'|'))out.push({k,v:localStorage.getItem(k),suf:k.slice(base.length),p,m})})}));
+   try{localStorage.setItem('rpe6bak|'+w,JSON.stringify(out.map(x=>[x.k,x.v])))}catch(e){}
    out.forEach(x=>localStorage.removeItem(x.k));
    out.forEach(x=>{try{if(x.m.n)localStorage.setItem(x.p+'|'+w+'|'+x.m.n+x.suf,x.v);else localStorage.setItem('rpe6arc|'+w+'|'+x.m.cd+'|'+x.p+x.suf,x.v)}catch(e){}});HC=null}}
- try{localStorage.setItem(mk,JSON.stringify(nm))}catch(e){}}
+ try{const mg=Object.assign({},om||{},nm);localStorage.setItem(mk,JSON.stringify(mg))}catch(e){}}
 function presc(e){return e[3].map(l=>[l[0]&&l[1]?l[0]+'x'+l[1]:'',l[2]?l[2]+' kg':'',l[3]?'@'+l[3]:''].filter(Boolean).join(' ')).join(' + ')}
 function hasLog(w,a,b){const pre='rpe6tr|'+w+'|'+a+'|'+b+'|';return Object.keys(localStorage).some(k=>{if(!k.startsWith(pre))return false;try{const v=JSON.parse(localStorage.getItem(k));return v&&(v.ok||v.kg||v.r||v.rpe)}catch(e){return false}})}
 function chkChanges(w,nn){const key='rpe6exs2|'+w;let old=null;try{old=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
