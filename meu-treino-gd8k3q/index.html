@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261221-1900">
-<script>(function(){var B="20261221-1900";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261221-2230">
+<script>(function(){var B="20261221-2230";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -421,6 +421,7 @@ nav{top:env(safe-area-inset-top)}
 .pf .lv{grid-area:nivel;display:flex;flex-direction:column;align-items:flex-start;gap:6px;justify-content:flex-start;align-self:start;text-align:left}
 .pf .tags{grid-area:tags;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:6px}
 .pf .wa{grid-area:wa;justify-content:center}
+.swtabs{display:flex;gap:6px;margin:8px 0 10px}#swp button.swt{min-height:40px;margin:0;font-size:13px;flex:1}#swp button.swt.on{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}.swq{width:100%;box-sizing:border-box;min-height:46px;margin:6px 0;border-radius:12px;border:1px solid #2b2b30;background:#0d0d10;color:#fff;padding:0 12px;font:600 16px Inter}.swg{margin:12px 0 2px;font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:#ea6a72;text-align:left}#swp button.go{background:linear-gradient(180deg,#ea2530,#a30c14);border-color:#ea2530}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -684,10 +685,20 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
   const nm0=exNm(+a,+b),f0=nzh(fromU(ins[0].value,nm0));ins.forEach((i,si)=>{let n;if(ab.dataset.d==='copy')n=f0;else{const cv=nzh(fromU(i.value,nm0))??f0??0;n=Math.max(0,cv+parseFloat(ab.dataset.d))}if(n==null)return;i.value=toU(br(n),nm0);const v=get(K(a,b,si))||{};v.kg=br(n);delete v.raw;put(K(a,b,si),v)})}});
 
 
-day.addEventListener('click',ev=>{if(ev.target.closest('[data-swno]')){toast('Primeiro exercício do treino: é a variação principal, não dá para trocar');return}const sw=ev.target.closest('[data-sw]');if(sw){const[a,b]=sw.dataset.sw.split(',').map(Number),e=D[a][4][b],cur=SUBN(a,b),al=swAlts(e[0]);const el=document.getElementById('swp');
- el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><p>Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]])+'). Planilha: '+esc(e[0])+'</p>'+al.map(n=>'<button data-swp="'+esc(n)+'" data-k="'+a+','+b+'">'+esc(n)+(n===cur?' (atual)':'')+'</button>').join('')+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício da planilha</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;return}
+function swRender(a,b,tab,q){const e=D[a][4][b],cur=SUBN(a,b),el=document.getElementById('swp');
+ const btn=n=>'<button data-swp="'+esc(n)+'" data-k="'+a+','+b+'">'+esc(n)+(n===cur?' (atual)':'')+'</button>';
+ let body='';
+ if(tab==='g'){const al=swAlts(e[0]);body='<p>Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]]||'')+'). Planilha: '+esc(e[0])+'</p>'+(al.length?al.map(btn).join(''):'<p>Nenhuma opção cadastrada para este músculo.</p>')}
+ else if(tab==='t'){const ql=(q||'').toLowerCase(),all=Object.keys(GRP).filter(n=>n!==e[0]&&(!ql||n.toLowerCase().includes(ql))).sort((x,y)=>(GRP[x]||'').localeCompare(GRP[y]||'')||x.localeCompare(y)).slice(0,80);let g='';body='<input id="swq" class="swq" placeholder="Buscar exercício" value="'+esc(q||'')+'" autocomplete="off">'+all.map(n=>{let h='';if(GRP[n]!==g){g=GRP[n];h='<div class="swg">'+esc(g)+'</div>'}return h+btn(n)}).join('')}
+ else{body='<p>Fez um exercício que não está na lista? Digite o nome. O treino fica registrado com esse nome, e o previsto continua visível.</p><input id="swo" class="swq" placeholder="Nome do exercício" autocomplete="off"><button class="go" data-swo data-k="'+a+','+b+'">Usar este exercício</button>'}
+ const tb=[['g','Mesmo músculo'],['t','Todos'],['o','Outro']].map(([k,t])=>'<button class="swt'+(k===tab?' on':'')+'" data-swt="'+k+'" data-k="'+a+','+b+'">'+t+'</button>').join('');
+ el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício da planilha</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
+ if(tab==='t'){const i=document.getElementById('swq');if(i){i.oninput=()=>{const p=i.selectionStart;swRender(a,b,'t',i.value);const n=document.getElementById('swq');n.focus();n.setSelectionRange(p,p)}}}}
+day.addEventListener('click',ev=>{if(ev.target.closest('[data-swno]')){toast('Primeiro exercício do treino: é a variação principal, não dá para trocar');return}const sw=ev.target.closest('[data-sw]');if(sw){const[a,b]=sw.dataset.sw.split(',').map(Number);swRender(a,b,'g','');return}
  if(ev.target.closest('[data-chgx]')){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}try{localStorage.setItem('rpe6chg',JSON.stringify(l.filter(c=>c.w!==WK)))}catch(e){}const y=scrollY;renderCurrent();scrollTo(0,y)}});
-document.getElementById('swp').addEventListener('click',ev=>{const el=document.getElementById('swp'),p=ev.target.closest('[data-swp]'),r=ev.target.closest('[data-swr]');
+document.getElementById('swp').addEventListener('click',ev=>{const el=document.getElementById('swp'),p0=ev.target.closest('[data-swp]'),r=ev.target.closest('[data-swr]'),tb=ev.target.closest('[data-swt]'),so=ev.target.closest('[data-swo]');
+ if(tb){const[a,b]=tb.dataset.k.split(',').map(Number);swRender(a,b,tb.dataset.swt,'');return}
+ let p=p0;if(so){const v=(document.getElementById('swo').value||'').trim().slice(0,60);if(!v){toast('Digite o nome do exercício');return}p={dataset:{swp:v,k:so.dataset.k}}}
  if(p||r){const[a,b]=(p||r).dataset.k.split(',').map(Number),e=D[a][4][b],key='rpe6sub|'+WK+'|'+a+'|'+b;
   if(p)localStorage.setItem(key,JSON.stringify({o:e[0],n:p.dataset.swp}));else localStorage.removeItem(key);HC=null;
   sets(e).forEach((s,si)=>{const v=get(K(a,b,si));if(v&&(v.kg||v.r||v.rpe||v.ok))putq(K(a,b,si),v)});
