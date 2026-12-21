@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-0200">
-<script>(function(){var B="20261222-0200";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-0230">
+<script>(function(){var B="20261222-0230";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1143,6 +1143,7 @@ function wkRender(){const el=document.getElementById('wkn');if(!el)return;const 
 /* ===== caixas proativas, postar no Feed ===== */
 const WKV='https://rpe6-videos.duquesdc.workers.dev';
 function pbxOff(t){try{return localStorage.getItem('rpe6nb|'+t)==='1'}catch(e){return false}}
+function mainIdx(a){const L=D[a][4];let i=L.findIndex((e,j)=>/agachamento|squat|supino|bench|terra|deadlift/i.test(subOf(WK,a,j,e[0])));return i<0?0:i}
 function pbxSeen(k){try{return localStorage.getItem('rpe6nbs|'+k)==='1'}catch(e){return false}}
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
 function mvCode(n){n=String(n).toLowerCase();return/agachamento|squat/.test(n)?'S':/supino|bench/.test(n)?'B':/terra|deadlift/.test(n)?'D':'O'}
@@ -1151,18 +1152,22 @@ function pbxShow(t,o){if(pbxOff(t))return;const sk=t+'|'+WK+'|'+(o.a)+'|'+(o.b)+
  const nm=esc(exNm(o.a,o.b));let h='';
  if(t==='ex')h='<h4>'+nm+' concluído</h4><p>Gravou o vídeo? Poste no Feed da equipe ou compartilhe o cartão do exercício.</p><button class="bt go" data-pbp="ex">Postar no Feed da equipe</button><button class="bt" data-pbs="ex">Compartilhar no Story ou WhatsApp</button>';
  else if(t==='pr')h='<h4>Novo PR</h4><p>'+nm+'. Quer postar e compartilhar?</p><button class="bt go" data-pbp="pr">Postar PR no Feed da equipe</button><button class="bt" data-pbs="pr">Compartilhar o cartão do PR</button>';
+ else if(t==='rp')h='<h4>'+(o.why||'')+'</h4><p>Como foi?</p><div class="pbc">'+['Carga pesada','Dormi mal','Dor ou desconforto','Técnica ruim','Foi bem'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>';
  else if(t==='sw')h='<h4>Por que trocou?</h4><p>Fica na sua observação do exercício.</p><div class="pbc">'+['Equipamento ocupado','Dor ou desconforto','Pouco tempo','Preferência'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>';
  h+='<div class="pbf"><button data-pbx>Agora não</button><button data-pbn>Não mostrar mais</button></div>';
  el.dataset.t=t;el.dataset.a=o.a;el.dataset.b=o.b;el.dataset.c=o.c==null?'':o.c;el.innerHTML='<div class="pbi">'+h+'</div>';el.hidden=false}
 function pbxClick(e){const el=document.getElementById('pbx'),t=el.dataset.t,a=+el.dataset.a,b=+el.dataset.b,c=el.dataset.c===''?null:+el.dataset.c;
  if(e.target.closest('[data-pbx]')){pbxClose();return}
  if(e.target.closest('[data-pbn]')){try{localStorage.setItem('rpe6nb|'+t,'1')}catch(x){}pbxClose();toast('Aviso desativado');return}
- const r=e.target.closest('[data-pbr]');if(r){const k=K(a,b,'obs'),old=get(k)||'';const tx='Troca: '+r.dataset.pbr+'.';put(k,(old?old+' ':'')+tx);pbxClose();const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Motivo anotado');return}
+ const r=e.target.closest('[data-pbr]');if(r){const k=K(a,b,'obs'),old=get(k)||'';const tx=(t==='rp'?'Série '+(c+1)+': '+r.dataset.pbr+'.':'Troca: '+r.dataset.pbr+'.');put(k,(old?old+' ':'')+tx);pbxClose();const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Motivo anotado');return}
  if(e.target.closest('[data-pbs]')){pbxClose();stGo(t==='pr'?'serie':'ex',a,b,c);return}
  if(e.target.closest('[data-pbp]')){pbxClose();const nm=exNm(a,b);if(t==='pr'){const v=get(K(a,b,c))||{};postOpen({k:'pr',cap:'PR em '+nm+': '+(v.kg||'')+' kg x '+(v.r||'')+'. ',m:mvCode(nm),ca:String(v.kg||''),r:String(v.r||'1')})}else postOpen({k:'treino',cap:nm+' · '})}}
 day.addEventListener('click',ev=>{if(!ev.target.closest('.st [data-ok]'))return;const row=ev.target.closest('.st');const[a,b,c]=row.dataset.k.split(',').map(Number);setTimeout(()=>{try{const v=get(K(a,b,c))||{};if(!v.ok)return;
  if(stPrSet(WK,a,b,c)&&WK===CUR){pbxShow('pr',{a,b,c});return}
- if(b===0&&WK===CUR&&sets(D[a][4][b]).every((s,i)=>(get(K(a,b,i))||{}).ok))pbxShow('ex',{a,b})}catch(e){}},250)});
+ if(b===mainIdx(a)&&WK===CUR&&sets(D[a][4][b]).every((s,i)=>(get(K(a,b,i))||{}).ok)){pbxShow('ex',{a,b});return}
+ const sp=sets(D[a][4][b])[c],rp=parseFloat(String(v.rpe).replace(',','.')),pr=parseFloat(String(sp.rpe).replace(',','.')),kg=parseFloat(String(v.kg).replace(',','.')),pk=parseFloat(String(sp.kg).replace(',','.'));let why='';
+ if(rp>0&&pr>0&&rp-pr>=1.5)why='RPE '+rp+', prescrito '+pr;else if(kg>0&&pk>0&&kg<=pk*0.95)why='Carga abaixo do prescrito';
+ if(why&&WK===CUR)pbxShow('rp',{a,b,c,why})}catch(e){}},250)});
 function tkOf(){try{const me0=localStorage.getItem('rpe6me');let me=me0;try{const j=JSON.parse(me0);if(typeof j==='string')me=j}catch(e){}const t=JSON.parse(localStorage.getItem('rpe6tk')||'null');return t&&t.t&&t.n===me?t:null}catch(e){return null}}
 function postOpen(o){if(!tkOf()){toast('Para postar, entre uma vez no app da equipe neste aparelho');return}
  let el=document.getElementById('pfs');if(!el){el=document.createElement('div');el.id='pfs';el.className='dgm';document.body.appendChild(el)}
