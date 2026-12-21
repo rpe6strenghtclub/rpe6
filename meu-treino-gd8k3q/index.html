@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261221-1845">
-<script>(function(){var B="20261221-1845";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261221-1900">
+<script>(function(){var B="20261221-1900";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -409,6 +409,18 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .toast{top:auto!important;bottom:calc(170px + env(safe-area-inset-bottom) + var(--vvo,0px))!important;font-size:15px;font-weight:600;padding:12px 16px;box-shadow:0 8px 28px #000c;border-color:#ea2530;z-index:95}
 #shr,#prp,#pf{padding-top:calc(14px + env(safe-area-inset-top))}
 .pw>.pb2:first-child,.pw>.bt:first-child{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5;box-shadow:0 6px 18px #000}
+
+/* area segura do celular e cartao do perfil */
+body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#000;z-index:96;pointer-events:none}
+nav{top:env(safe-area-inset-top)}
+.pf{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"img nome" "img nivel" "tags tags" "wa wa";gap:6px 14px;align-items:center;text-align:left;padding:14px}
+.pf>img{grid-area:img;width:112px;height:112px;align-self:start}
+.pfi{display:contents}
+.pfi h1{grid-area:nome;text-align:left;font-size:30px;line-height:1.05;margin:0;align-self:end}
+.pf .lv{grid-area:nivel;display:flex;flex-direction:column;align-items:flex-start;gap:6px;justify-content:flex-start;align-self:start;text-align:left}
+.pf .tags{grid-area:tags;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:6px}
+.pf .wa{grid-area:wa;justify-content:center}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
