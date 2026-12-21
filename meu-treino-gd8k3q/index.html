@@ -369,6 +369,38 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .gcard{margin:12px 0}.gcard p,.gcard li{font-size:14px;line-height:1.5;color:#d6d6dc;margin:8px 0}.gcard ul{padding-left:18px;margin:6px 0}.gt{width:100%;border-collapse:collapse;font-size:13px}.gt th{text-align:left;color:#8d8d94;font:600 10px Inter;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px}.gt td{padding:6px;border-top:1px solid #1c1c1e;color:#d6d6dc}.gt td:first-child{font:600 18px Oswald;color:#ffd166;width:44px}
 .bn button{font-size:8.5px;letter-spacing:0;padding:0 1px}
 .cmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cmg label{font:600 10px Inter;text-transform:uppercase;letter-spacing:.06em;color:#8d8d94;display:flex;flex-direction:column;gap:4px}.cmg select{background:#0d0d10;color:#fff;border:1px solid #2a2a2d;border-radius:8px;padding:9px 6px;font:600 14px Inter}.cmb{margin:12px 0;padding:12px;border-radius:12px;background:#1a0608;border:1px solid #4a1016;text-align:center;font-size:13px;color:#d6d6dc}.cmb strong{display:block;font:700 24px Oswald;color:#fff;margin-top:2px}.cmr{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #1c1c1e;font-size:14px;color:#d6d6dc}.cmr b{color:#fff}.cmw{margin-top:10px;padding:10px;border-radius:10px;background:#0d0d10;font-size:14px;line-height:1.45;color:#d6d6dc}
+
+/* prescricao v2 */
+.rx{margin:12px 14px 0;padding:0 0 10px;text-align:center}
+.rxh{text-align:center;font:800 15px Inter;letter-spacing:.2em}
+.rxl{padding:12px 10px 4px;text-align:center}
+.rxlb{display:inline-block;font:800 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:color-mix(in srgb,var(--c) 55%,#000);border:1px solid color-mix(in srgb,var(--c) 70%,#fff);padding:6px 16px;border-radius:999px;margin-bottom:10px}
+.rxl.k .rxlb{box-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent)}
+.rxg{display:grid;grid-template-columns:1fr 1fr 2.1fr 1.15fr;gap:6px}
+.rxs{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 2px;min-height:92px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#000),color-mix(in srgb,var(--c) 6%,#000));border:1px solid color-mix(in srgb,var(--c) 40%,#000)}
+.rxs small{font:700 10.5px Inter;letter-spacing:.08em;text-transform:uppercase;color:#e0e0e6;margin-bottom:4px;white-space:nowrap}
+.rxs b{font:700 42px/1 Oswald,sans-serif;color:#fff;white-space:nowrap;display:block}
+.rxk b{font-size:36px}.rxs i{font:700 11px Inter;font-style:normal;margin-top:5px;text-align:center}
+.rxr{background:linear-gradient(180deg,#3a2f06,#0e0b01);border-color:#6b5a14}.rxr b{color:#ffd166}
+.rxs b.lv{font-size:20px;color:#b9b9be}
+.rxn{margin:8px 12px 0;text-align:center;font-size:14px;line-height:1.4;color:#e5e5ea}.rxn b{font-size:18px}
+/* topo colorido */
+.pf{background:linear-gradient(135deg,#5a0f16 0,#1c0508 55%,#0a0102 100%);border:1px solid #8a1a22;box-shadow:0 8px 28px #ea253033}
+.pfi{text-align:center}.pfi h1{font-size:34px}.lv,.tags{justify-content:center}.pf .lv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.g3 .card{text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 38%,#000) 0,color-mix(in srgb,var(--c) 12%,#000) 60%,#050505 100%)!important;border:1px solid color-mix(in srgb,var(--c) 65%,#000)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 22%,transparent)}
+.g3 .card .ct{text-align:center;justify-content:center;color:#fff;font-size:13px;letter-spacing:.14em}
+.g3 .pz b{font-size:52px}.g3 .pzn,.g3 .cp small{text-align:center;color:#e0e0e6;font-size:12px}.g3 .cp b{font-size:26px;color:#fff;display:block}
+.grid2 .card{text-align:center;background:linear-gradient(160deg,#4d3a08,#140e02 60%,#050505)!important;border-color:#7a5d12!important}
+.grid2 .card .ct{text-align:center;color:#fff}
+/* entrada */
+@keyframes rxUp{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rxPop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes rxGlow{0%,100%{box-shadow:0 0 0 4px #ff9f4330}50%{box-shadow:0 0 0 10px #ff9f4300}}
+.pf{animation:rxUp .7s cubic-bezier(.2,.8,.2,1) both}.pf img{animation:rxPop .8s .15s cubic-bezier(.2,.8,.2,1) both,rxGlow 2.4s 1s 2}
+.g3 .card:nth-child(1){animation:rxUp .7s .25s both}.g3 .card:nth-child(2){animation:rxUp .7s .4s both}.g3 .card:nth-child(3){animation:rxUp .7s .55s both}
+.grid2 .card:nth-child(1){animation:rxUp .7s .7s both}.grid2 .card:nth-child(2){animation:rxUp .7s .85s both}
+@media(prefers-reduced-motion:reduce){.pf,.pf img,.g3 .card,.grid2 .card{animation:none!important}}
+@media(max-width:380px){.rxs b{font-size:34px}.rxk b{font-size:29px}.rxs small{font-size:9.5px}}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -583,8 +615,8 @@ function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[
 function sbn0(di,ei,e){return SUBN(di,ei)||e[0]}
 function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  const rm1=RM1[e[1]];let anyR=false,rpeTxt='';
- const rx='<div class="rxh">Prescrição</div><div class="rxt"><span></span><span>Séries</span><span>Reps</span><span>Carga ('+ulab(unitOf(sbn0(di,ei,e)))+')</span><span>RPE prescrito</span></div>'+e[3].map((l,k)=>{const mult=e[3].length>1,lab=mult?(k===0?'Top set':'Back-off'):'Prescrito';const kgs=String(l[2]||''),rg=/[-/]/.test(kgs);if(rg){anyR=true;rpeTxt=l[3]||rpeTxt}const lc=lcInfo(kgs,e[1]),rc=rpeCol(l[3]);
-  return `<div class="rr${mult&&k===0?' k':''}"><span class="lb">${lab}</span><b class="sx">${esc(l[0])}</b><b class="sx">${esc(l[1])}</b><span class="kg">${kgs?`<b${lc?` style="color:${lc.c}"`:''}>${esc(txtU(kgs,sbn0(di,ei,e)).replace(/[-/]/,'–'))}</b>${lc?`<small style="color:${lc.c}">${lc.t}</small>`:''}`:'<em>livre</em>'}</span><span class="rpv">${l[3]?`<b style="color:${rc};border-color:${rc}">${esc(l[3])}</b>`:'<em>—</em>'}</span></div>`}).join('')+(anyR?`<div class="rxn">Faixa de carga: escolha dentro dela a carga que dê o RPE prescrito${rpeTxt?' <b style="color:'+rpeCol(rpeTxt)+'">'+esc(rpeTxt)+'</b>':''}.</div>`:'');
+ const rx='<div class="rxh">Prescrição</div>'+e[3].map((l,k)=>{const mult=e[3].length>1,lab=mult?(k===0?'Top set':'Back-off'):'Prescrito';const kgs=String(l[2]||''),rg=/[-/]/.test(kgs);if(rg){anyR=true;rpeTxt=l[3]||rpeTxt}const lc=lcInfo(kgs,e[1]),rc=rpeCol(l[3]);
+  return `<div class="rxl${mult&&k===0?' k':''}"><div class="rxlb">${lab}</div><div class="rxg"><div class="rxs"><small>Séries</small><b>${esc(l[0])}</b></div><div class="rxs"><small>Reps</small><b>${esc(l[1])}</b></div><div class="rxs rxk"><small>Carga (${ulab(unitOf(sbn0(di,ei,e)))})</small>${kgs?`<b${lc?` style="color:${lc.c}"`:''}>${esc(txtU(kgs,sbn0(di,ei,e)).replace(/[-/]/,'–'))}</b>${lc?`<i style="color:${lc.c}">${lc.t}</i>`:''}`:'<b class="lv">livre</b>'}</div><div class="rxs rxr"><small>RPE</small>${l[3]?`<b style="color:${rc}">${esc(l[3])}</b>`:'<b class="lv">—</b>'}</div></div></div>`}).join('')+(anyR?`<div class="rxn">Faixa de carga: escolha dentro dela a carga que dê o RPE prescrito${rpeTxt?' <b style="color:'+rpeCol(rpeTxt)+'">'+esc(rpeTxt)+'</b>':''}.</div>`:'');
  const rows=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return `<div class="st${v.ok?' d':''}" data-k="${di},${ei},${si}"><span class="sn${s.top?' t':''}">${si+1}</span>
   <input inputmode="decimal" aria-label="Carga série ${si+1}" data-f="kg" placeholder="${esc(phU(s.kg,sbn0(di,ei,e))||ulab(unitOf(sbn0(di,ei,e))))}" value="${esc(dispKg(v,sbn0(di,ei,e)))}" style="${lcs(v.kg,e[1])}">
   <input inputmode="numeric" aria-label="Reps feitas série ${si+1}" data-f="r" placeholder="${esc(s.r)}" value="${esc(v.r??'')}">
