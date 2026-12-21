@@ -984,6 +984,7 @@ function chkChanges(w,nn){const key='rpe6exs2|'+w;let old=null;try{old=JSON.pars
   if(ch.length){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}try{localStorage.setItem('rpe6chg',JSON.stringify(l.concat(ch).slice(-30)))}catch(e){}}}
  try{localStorage.setItem(key,JSON.stringify(cur))}catch(e){}}
 function applyLive(j){if(!j||!j.ok)return false;HC=null;
+ if(j.mus&&typeof j.mus==='object'){try{Object.keys(j.mus).forEach(k=>{const v=j.mus[k];if(Array.isArray(v)&&(v[1]||v[2]))MUS[k]=[v[0]||'',v[1]||'',v[2]||'']})}catch(e){}}
  if(j.cab&&j.cab.marks){const m=j.cab.marks;['S','B','D'].forEach(k=>{const v=num(m[k]);if(v){RM1[k]=v;OneRM[k]=v;AQRM[k]=v}});const o=num(m.OHP);if(o)AQRM.O=o}
 try{const nn=conv(j);remapIds(j.semana,nn);chkChanges(j.semana,nn)}catch(e){}
 WDATA[j.semana]=conv(j);SRC[j.semana]='planilha';PER[j.semana]=perOf(j.semana);return true}
