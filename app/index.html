@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta name="rpe6-build" content="1797728563"><script>(function(){var V='1797443077';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/name="rpe6-build" content="(\d+)"/.exec(t);if(m&&m[1]!==V){var k='rpe6rl'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}})()</script><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script><script>(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s.indexOf('script.google.com/macros')>-1&&s.indexOf('a=pin')<0&&s.indexOf('&k=')<0){var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.t){if(!/[?&]n=/.test(s))s+='&n='+encodeURIComponent(t.n);s+='&k='+encodeURIComponent(t.t);u=s}}}catch(e){}return of.call(this,u,o)}})()</script>
+<head><meta name="rpe6-build" content="1797865841"><script>(function(){var V='1797443077';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/name="rpe6-build" content="(\d+)"/.exec(t);if(m&&m[1]!==V){var k='rpe6rl'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}})()</script><script>try{if(localStorage.getItem('rpe6v')!=='2'){localStorage.removeItem('rpe6me');localStorage.removeItem('rpe6tk');localStorage.setItem('rpe6v','2')}}catch(e){}</script><script>(function(){var of=window.fetch;if(!of)return;window.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s.indexOf('script.google.com/macros')>-1&&s.indexOf('a=pin')<0&&s.indexOf('&k=')<0){var t=JSON.parse(localStorage.getItem('rpe6tk')||'null');if(t&&t.t){if(!/[?&]n=/.test(s))s+='&n='+encodeURIComponent(t.n);s+='&k='+encodeURIComponent(t.t);u=s}}}catch(e){}return of.call(this,u,o)}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>RPE6 App</title><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta name="claude:search" content="Painel de uma equipe de powerlifting em tema escuro, com rankings por Dots, recordes, calendário de campeonatos, comparação de atletas, perfis com gráficos de evolução, selos de feitos e ferramentas de treino como aquecimento, porcentagens e calculadora de Dots. Também chamado de painel da equipe ou mini aplicativo da equipe."><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0d0e10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RPE6 App">
@@ -1263,7 +1263,7 @@ wrap.insertBefore(nav,foot);wrap.insertBefore(main,foot);wrap.insertBefore(top,n
 var pf=SECS.perfil;var meBox=document.createElement('div');meBox.className='hme';pf.appendChild(meBox);
 pf.insertAdjacentHTML('beforeend','<div class="panel pfull" style="display:none"><div class="tabs sub sst"></div><div><h2 class="stt"></h2><div class="sub sss"></div></div><div class="ssb"></div></div>');
 var PFULL=false;
-function names(){return Object.keys(ATHP).sort(function(a,b){return a.localeCompare(b,'pt')})}window.__names=names;
+function names(){return Object.keys(ATHP).sort(function(a,b){return a.localeCompare(b,'pt')})}window.__names=names;window.addEventListener('rpe6cad',function(){try{var h=document.getElementById('hsel');if(h&&!h.value)renderMe()}catch(e){}});
 function renderMe(){var ME=lsg('rpe6me');var h='',fixed=[],rest=[];
  if(ME&&ATHP[ME]){var tmp=document.createElement('div');tmp.innerHTML=perfilBody(ME);var pr=tmp.querySelector('.profile');
   if(pr)[].slice.call(pr.children).forEach(function(k,i){if(i==0)return;var t=k.querySelector('.t'),tx=t?t.textContent:'';if(/^NÍVEL|^SELOS/.test(tx))fixed.push(k);else rest.push(k)});
@@ -2275,7 +2275,7 @@ var ov=document.createElement('div');ov.id='frov';document.body.appendChild(ov);
 var TR=['Gabriel Duques','Tássia Campos','Adelson Matheus','João Lourenço','Italo Moreira','Ranyere Motta','Jadeson Antunes','Rafael Fulior'];
 var CAT=['-50','-60','-70','-80','-90','-100','-110','-120','+120'];
 var SPEC={
-cad:{t:'Cadastro da equipe',a:'cad',n:'Preencha uma vez. Seus dados alimentam rankings, perfil e médias da equipe.',ok:'Cadastro enviado. O treinador libera seu acesso ao Feed em breve.',lg:0,s:[
+cad:{t:'Cadastro da equipe',a:'cad',n:'Preencha uma vez. Seus dados alimentam rankings, perfil e médias da equipe.',ok:'Cadastro enviado. Feche e abra o app: seu nome já deve aparecer na lista. Se não aparecer, avise o treinador.',lg:0,s:[
  {h:'Você',f:[['nome','Nome completo','text'],['sx','Sexo','chips',['Masculino|M','Feminino|F']],['ig','Usuário do Instagram','text','@seuusuario'],['nasc','Data de nascimento','date'],['tr','Nome do seu treinador','sel',TR],['cat','Categoria de peso (de 10 em 10 kg)','chips',CAT,'Escolha a mais próxima do peso em que você compete. Não é a categoria oficial de federação.']]},
  {h:'RMs atuais (se souber)',row:1,f:[['s','Agachamento kg','num'],['b','Supino kg','num'],['d','Terra kg','num']]}]},
 cmp:{t:'Meu desempenho no campeonato',a:'cmp',n:'Acabou de competir? Registre aqui. Seu nome vem do seu perfil.',ok:'Resultado registrado. Ranking e médias da equipe atualizam em seguida.',lg:1,s:[
@@ -2295,7 +2295,7 @@ function fld(f){var id=f[0],l=f[1],t=f[2],o=f[3],h=f[4],c=f[5],x='';
  var lab=l?'<label>'+esc(l)+'</label>':'';var hn=(h&&typeof h=='string')?'<div class="hn">'+esc(h)+'</div>':'';
  if(t=='text')x='<input data-id="'+id+'" type="text" placeholder="'+esc(typeof o=='string'?o:'')+'">';
  else if(t=='num')x='<input data-id="'+id+'" type="number" inputmode="decimal" step="0.5">';
- else if(t=='date')x='<input data-id="'+id+'" type="date">';
+ else if(t=='date')x='<input data-id="'+id+'" type="date" min="1930-01-01" max="'+new Date().toISOString().slice(0,10)+'">';
  else if(t=='ta')x='<textarea data-id="'+id+'" maxlength="400"></textarea>';
  else if(t=='sel')x='<select data-id="'+id+'"><option value="">Escolha</option>'+o.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select>';
  else if(t=='chips')x='<div class="fch" data-id="'+id+'">'+o.map(function(v){var p=v.split('|');return '<span data-v="'+esc(p[1]||p[0])+'">'+esc(p[0])+'</span>'}).join('')+'</div>';
@@ -2306,8 +2306,13 @@ function draw(k){cur=k;var S=SPEC[k];var tabs=[['cad','Cadastro'],['pr','Registr
 function open(k){if(k=='pr'){ov.style.display='none';try{bnGo('feed')}catch(e){}var pb=document.querySelector('#feedv .fbtn');var b=[].filter.call(document.querySelectorAll('#feedv button.fbtn'),function(x){return /Postar/.test(x.textContent)})[0];if(b)b.click();setTimeout(function(){var t=document.querySelector('#ftp [data-k=pr]');if(t)t.click()},150);return}
  ov.style.display='block';draw(k)}
 function val(box){var d={};ov.querySelectorAll('[data-id]').forEach(function(el){var id=el.dataset.id;if(el.classList.contains('fch')){var on=el.querySelector('.on');d[id]=on?on.dataset.v:''}else d[id]=el.value});return d}
+function chkv(d){var cy=new Date().getFullYear(),td=new Date().toISOString().slice(0,10);
+ if(d.nasc){var y=+String(d.nasc).slice(0,4);if(!(y>=1930&&y<=cy-5))return 'Confira a data de nascimento: o ano informado não é válido.'}
+ if(d.dt&&String(d.dt)>td)return 'A data da competição não pode ser futura.';
+ var ks=['s','b','d','pe'];for(var i=0;i<ks.length;i++){var v=d[ks[i]];if(v!==undefined&&v!==''&&!(parseFloat(String(v).replace(',','.'))>0&&parseFloat(String(v).replace(',','.'))<=800))return 'Confira os valores em kg: use só números maiores que zero.'}
+ return ''}
 function send(btn){var S=SPEC[cur],t=tk(),ok=ov.querySelector('.fok');if(S.lg&&!t){ok.style.display='block';ok.textContent='Entre primeiro com seu PIN: abra Perfil, toque em Este sou eu e crie ou digite seu PIN.';return}
- var d=val();var body={a:S.a};if(S.lg){body.n=t.n;body.k=t.t}
+ var d=val();var bad=(cur=='cad'||cur=='cmp')?chkv(d):'';if(bad){ok.style.display='block';ok.textContent=bad;return}var body={a:S.a};if(S.lg){body.n=t.n;body.k=t.t}
  if(cur=='evo'){['s','b','d'].forEach(function(m){var w=d[m+'hw'];d[m+'h']=(d[m+'h']||'')+(w?(d[m+'h']?', ':'')+w:'');delete d[m+'hw']})}
  Object.keys(d).forEach(function(k){body[k]=d[k]});
  btn.disabled=true;btn.textContent='Enviando...';
@@ -2377,10 +2382,21 @@ function fd(x){return x.toFixed(2).replace('.',',')}
 function num(x){return parseFloat(String(x).replace(',','.'))||0}
 function srt(a,ix){a.sort(function(x,y){return num(y[ix])-num(x[ix])})}
 function grp(i){return i<=17?'Sub-júnior':i<=23?'Júnior':i<=39?'Open':i<=49?'M1':i<=59?'M2':i<=69?'M3':'M4'}
+var AL={'victor natale dos santos goncalves':'Victor Natale','cleverson augusto sathler pereira dos reis':'Cleverson','joao antonio teixeira velozo braga':'João Braga','gabriel de moraes misael da silva':'Gabriel Moraes','rennan rodrigues galera':'Renan Rodrigues'};
+function nk_(t){return nz(t).join(' ')}
+function igk(t){return String(t||'').toLowerCase().replace(/[@\s]/g,'')}
+function dk(t){var m=/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/.exec(String(t||''));return m?(+m[1])+'/'+(+m[2])+'/'+m[3]:''}
+function known(c,full){var F=nk_(full),ig=igk(c[2]),bd=dk(c[8]),al=AL[F];
+ if(al&&ATHP[al])return true;
+ var ks=Object.keys(ATHP).concat(typeof STRONGP!='undefined'?Object.keys(STRONGP):[]);
+ for(var i=0;i<ks.length;i++){var a=ATHP[ks[i]]||STRONGP[ks[i]]||{};
+  if(nk_(ks[i])==F||nk_(a.n)==F)return true;
+  if(bd&&dk(a.nasc)==bd)return true;
+  if(ig.length>2&&igk(a.ig)==ig)return true}
+ return false}
 function add(c){
  var full=String(c[0]||'').trim();if(!full)return false;
- var ks=Object.keys(ATHP).concat(typeof STRONGP!='undefined'?Object.keys(STRONGP):[]);
- for(var i=0;i<ks.length;i++){var a=ATHP[ks[i]]||STRONGP[ks[i]];if(same(ks[i],full)||same(a&&a.n||'',full)||same(full,a&&a.n||''))return false}
+ if(known(c,full))return false;
  var sx=/^f/i.test(c[1])?'F':'M',cat=String(c[4]||'').replace(/\s/g,''),mc=/^([-+])(\d+)$/.exec(cat);if(!mc)return false;
  var bw=mc[1]=='+'?130:+mc[2],label=cat+' '+(sx=='M'?'Masc':'Fem'),S=pn(c[5]),B=pn(c[6]),D=pn(c[7]);
  var tot=S&&B&&D?S+B+D:null,dots=tot&&typeof dotsCalc=='function'?Math.round(dotsCalc(sx,bw,tot)*100)/100:null;
@@ -2400,7 +2416,7 @@ function add(c){
 function run(list){var n=0;try{(list||[]).forEach(function(c){try{if(add(c))n++}catch(e){}})}catch(e){}
  if(n){try{if(window.__rkRe)window.__rkRe()}catch(e){}try{window.dispatchEvent(new Event('rpe6cad'))}catch(e){}}return n}
 window.__cadMerge=run;
-function go(){try{fetch(URL_+'?a=ca').then(function(r){return r.json()}).then(function(j){if(j&&j.ok)run(j.c)}).catch(function(){})}catch(e){}}
+function go(t){try{fetch(URL_+'?a=ca').then(function(r){return r.json()}).then(function(j){if(j&&j.ok)run(j.c)}).catch(function(){if(!t)setTimeout(function(){go(1)},5000)})}catch(e){}}
 if(document.readyState=='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
 })();
 </script>
