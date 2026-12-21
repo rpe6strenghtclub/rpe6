@@ -368,6 +368,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .swb.ac-swno{opacity:.55}
 .gcard{margin:12px 0}.gcard p,.gcard li{font-size:14px;line-height:1.5;color:#d6d6dc;margin:8px 0}.gcard ul{padding-left:18px;margin:6px 0}.gt{width:100%;border-collapse:collapse;font-size:13px}.gt th{text-align:left;color:#8d8d94;font:600 10px Inter;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px}.gt td{padding:6px;border-top:1px solid #1c1c1e;color:#d6d6dc}.gt td:first-child{font:600 18px Oswald;color:#ffd166;width:44px}
 .bn button{font-size:8.5px;letter-spacing:0;padding:0 1px}
+.cmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cmg label{font:600 10px Inter;text-transform:uppercase;letter-spacing:.06em;color:#8d8d94;display:flex;flex-direction:column;gap:4px}.cmg select{background:#0d0d10;color:#fff;border:1px solid #2a2a2d;border-radius:8px;padding:9px 6px;font:600 14px Inter}.cmb{margin:12px 0;padding:12px;border-radius:12px;background:#1a0608;border:1px solid #4a1016;text-align:center;font-size:13px;color:#d6d6dc}.cmb strong{display:block;font:700 24px Oswald;color:#fff;margin-top:2px}.cmr{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #1c1c1e;font-size:14px;color:#d6d6dc}.cmr b{color:#fff}.cmw{margin-top:10px;padding:10px;border-radius:10px;background:#0d0d10;font-size:14px;line-height:1.45;color:#d6d6dc}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -402,6 +403,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Total e IPF GL</div><svg id="evt" class="ch" role="img" aria-label="Evolução do total"></svg></div>
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">e1RM por movimento (seus registros)</div><p class="pzn" style="text-align:center">Melhor estimativa de cada semana pelo método de Epley, usando séries de até 10 repetições dos levantamentos de competição (variações ficam de fora). É uma estimativa do desempenho registrado em cada sessão, não um teste de 1RM: ela varia entre sessões e ficar abaixo do 1RM habitual não significa perda de força.</p><div id="evx"></div></div>
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Recordes recentes</div><div id="evp"></div></div>
+<div class="card" style="--c:#ea2530;margin-top:10px" id="cmpc"><div class="ct">Compare-se com o Brasil e o mundo</div><div id="cmpf"></div><div id="cmpo"></div></div>
 </main></section>
 <section id="s-res" hidden><main class="wrap">
  <div class="sh2"><h2>Resumo da semana</h2><span class="simtag" id="resw"></span></div>
@@ -1109,7 +1111,31 @@ function aqPaint0(){const o=document.getElementById('aqo');
  const c=aqCalc();o.innerHTML=c?c.rows.map((r,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r.kg)} kg × ${r.r}</span><em>${r.p}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(c.main)} kg · ${Math.round(c.it*100)}% do 1RM</span><em>${c.mp}</em></div>`:'<p class="pzn">Digite a carga da série principal para ver o aquecimento.</p>'}
 
 let sec='treino';
-function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo'){renderEvo();renderEvx()}else if(sec==='aq')renderAq()}
+
+/* Compare-se */
+const CMP={cl:{ipf:{M:['59','66','74','83','93','105','120','120+'],F:['47','52','57','63','69','76','84','84+']},gpc:{M:['52','56','60','67.5','75','82.5','90','100','110','125','140','140+'],F:['44','48','52','56','60','67.5','75','82.5','90','90+','100','110','110+']}},D:{}};
+let CMS=(()=>{try{return JSON.parse(localStorage.getItem('rpe6cmp')||'null')}catch(e){return null}})()||{fed:'ipf',sx:'M',cat:'105'};
+const cpn=c=>parseFloat(c.replace('+',''))+(c.includes('+')?1000:0),cpf=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1}),cps=x=>(x>=0?'+':'−')+cpf(Math.abs(x));
+function cpNear(l,c){const n=cpn(c);return l.reduce((a,b)=>Math.abs(cpn(b)-n)<Math.abs(cpn(a)-n)?b:a)}
+async function cmpRender(){const F=document.getElementById('cmpf'),O=document.getElementById('cmpo');if(!F)return;
+ if(!CMP.cl[CMS.fed][CMS.sx].includes(CMS.cat))CMS.cat=cpNear(CMP.cl[CMS.fed][CMS.sx],CMS.cat);
+ try{localStorage.setItem('rpe6cmp',JSON.stringify(CMS))}catch(e){}
+ const opt=(a,v)=>a.map(([k,t])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+t+'</option>').join('');
+ F.innerHTML='<div class="cmg"><label>Federação<select id="cmfed">'+opt([['ipf','IPF'],['gpc','GPC e WRPF']],CMS.fed)+'</select></label><label>Sexo<select id="cmsx">'+opt([['M','Masculino'],['F','Feminino']],CMS.sx)+'</select></label><label>Categoria<select id="cmcat">'+opt(CMP.cl[CMS.fed][CMS.sx].map(c=>[c,c.replace('.',',')+(c.includes('+')?' kg ou mais':' kg')]),CMS.cat)+'</select></label></div><p class="pzn">Marcas usadas: agachamento '+cpf(RM1.S)+', supino '+cpf(RM1.B)+', terra '+cpf(RM1.D)+' (as do seu perfil).</p>';
+ const T=RM1.S+RM1.B+RM1.D;let d=CMP.D[CMS.fed];
+ try{if(!d){const r=await fetch('../data/comparativo/'+CMS.fed+'.json');d=CMP.D[CMS.fed]=await r.json()}}catch(e){O.innerHTML='<p class="pzn">Não foi possível carregar a base agora.</p>';return}
+ const c=d.cats[CMS.sx+'|'+CMS.cat];if(!c){O.innerHTML='<p class="pzn">Sem dados para esta combinação.</p>';return}
+ const tp=T>=c.perc[0]?1:(i=>i<0?100:Math.max(1,i))(c.perc.findIndex(v=>v<=T)),pos=Math.max(1,Math.round(c.n*tp/100));
+ const rw=(a,b)=>'<div class="cmr"><span>'+a+'</span><b>'+b+'</b></div>';
+ let h='<div class="cmb">Total '+cpf(T)+' kg<strong>Entre os '+tp+'% melhores do mundo</strong></div>';
+ if(c.br){const v=c.br.v,n=v.length,p=1+v.filter(x=>x>T).length;h+=rw('Brasil',p+'º de '+n)+rw('1º do Brasil',cpf(v[0])+' kg')+rw('Média do Brasil',cpf(v.reduce((a,b)=>a+b,0)/n)+' kg')}
+ h+=rw('Mundo (aprox.)',pos.toLocaleString('pt-BR')+'º de '+c.n.toLocaleString('pt-BR'))+rw('1º do mundo',cpf(c.pos['1'])+' kg')+rw('Média do mundo',cpf(c.media)+' kg')+rw('Você vs média',cps(T-c.media)+' kg ('+cps((T-c.media)/c.media*100)+'%)');
+ const ref=c.br||c,m=[RM1.S,RM1.B,RM1.D],nm=['Agachamento','Supino','Terra'];
+ const it=m.map((x,k)=>({k,df:x/T*100-ref.share[k],p:x/T*100,pm:ref.share[k]})).sort((a,b)=>a.df-b.df);
+ h+='<div class="cmw">Movimento mais fraco em relação à categoria: <b>'+nm[it[0].k]+'</b> ('+cpf(it[0].p)+'% do seu total contra '+cpf(it[0].pm)+'% na média). Mais forte: <b>'+nm[it[2].k]+'</b>.</div><p class="pzn">Fonte: Open Powerlifting, só provas de 3 movimentos, atualizado em '+d.meta.gerado.split('-').reverse().join('/')+'.</p>';
+ O.innerHTML=h;
+ const g=id=>document.getElementById(id);g('cmfed').onchange=e=>{CMS.fed=e.target.value;cmpRender()};g('cmsx').onchange=e=>{CMS.sx=e.target.value;cmpRender()};g('cmcat').onchange=e=>{CMS.cat=e.target.value;cmpRender()}}
+function renderCurrent(){if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo'){renderEvo();renderEvx();cmpRender()}else if(sec==='aq')renderAq()}
 function goSec(n){if(sec==='treino')TSCR=scrollY;if(n==='treino'&&sec!=='treino')FXKEEP=fx;if(n!=='aq')AQFROM=false;sec=n;document.querySelector('header').hidden=n!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x.dataset.s===n));['treino','evo','res','aq','gui'].forEach(m=>document.getElementById('s-'+m).hidden=m!==sec);renderCurrent();syncAq();scrollTo(0,n==='treino'?TSCR:0)}
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const n0=b.dataset.s;if(sec==='treino')TSCR=scrollY;if(n0==='treino'&&sec!=='treino')FXKEEP=fx;if(n0!=='aq')AQFROM=false;if(n0==='aq'&&!AQFROM)AQS.ctx=null;sec=n0;document.querySelector('header').hidden=sec!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','aq','gui'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();syncAq();scrollTo(0,sec==='treino'?TSCR:0)};
