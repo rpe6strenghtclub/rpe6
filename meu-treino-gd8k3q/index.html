@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1330">
-<script>(function(){var B="20261222-1330";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1500">
+<script>(function(){var B="20261222-1500";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -511,6 +511,23 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button><button data-s="gui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Guia</button></nav>
 <div class="tm" id="tm" role="status"><div class="tch" id="tch"><small>Descanso: escolha o tempo</small><div class="tco"><button data-t="90">1:30</button><button data-t="120">2:00</button><button data-t="180">3:00</button><button data-t="300">5:00</button><button data-t="600">10:00</button></div></div><div class="trun"><div class="g"><small id="tml">Descanso</small><b id="tmv">0:00</b></div><button id="tmc">Trocar</button><button id="tm30">+30 s</button></div><button id="tmx">Fechar</button></div>
 <script>
+/* dados do treino separados por conta neste aparelho: ao trocar de conta, os registros (e a fila de envio) da anterior
+   ficam guardados em rpe6ac|<conta>|<chave> e voltam quando ela entrar de novo. Nada é apagado. */
+(function(){let CT='Gabriel Duques',ok=true;
+ try{if(window.frameElement&&frameElement.id==='trv'){CT='';try{CT=(JSON.parse(localStorage.getItem('rpe6tk')||'null')||{}).n||''}catch(e){}
+  if(!CT){const v=localStorage.getItem('rpe6me')||'';CT=v;try{const j=JSON.parse(v);CT=typeof j==='string'?j:''}catch(e){}}}}catch(e){}
+ const RX=/^rpe6(?:(?:tr|act|aq|aqd|aqm|arc|bak|chg|cmp|cq|cqlv|cqsel|dg|eff|evq|exs2|ids|ks|kt|lh|miss|nb|nbs|prm|prmig|prq|queue|ses|sh|sim|sk|sub|trd|un|unx|wk|xs)(?:\||$)|(?:pk|pr|prs)\|)/;
+ const mv=(a,b)=>{const v=localStorage.getItem(a);if(v===null)return;localStorage.setItem(b,v);localStorage.removeItem(a)};
+ try{const ow=localStorage.getItem('rpe6own')||'Gabriel Duques';
+  if(CT&&CT!==ow){const ks=Object.keys(localStorage).filter(k=>RX.test(k)).sort((a,b)=>(b==='rpe6queue')-(a==='rpe6queue'));
+   ks.forEach(k=>mv(k,'rpe6ac|'+ow+'|'+k));localStorage.setItem('rpe6own',CT);
+   const pf='rpe6ac|'+CT+'|';Object.keys(localStorage).filter(k=>k.startsWith(pf)).forEach(k=>mv(k,k.slice(pf.length)))}
+  else if(CT)localStorage.setItem('rpe6own',CT)}catch(e){ok=false}
+ window.CONTA=CT;window.CONTAOK=ok;
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+})();
+</script>
+<script>
 {
 const C={S:"#ea2530",B:"#4a7fe0",D:"#e0b043",A:"#2fb873",O:"#9b6bff"};
 const INAPP=(()=>{try{return !!(window.frameElement&&frameElement.id==='trv')}catch(e){return false}})();const ME=(()=>{let v='';try{v=localStorage.getItem('rpe6me')||'';const j=JSON.parse(v);if(typeof j==='string')v=j}catch(e){}return v})();const OTHER=INAPP&&ME!=='Gabriel Duques';const LVK=OTHER?'rpe6lv|'+ME:'rpe6lv';if(OTHER)document.body.classList.add('oth','othload');
@@ -592,13 +609,13 @@ function sesFim(j){if(!INAPP&&j&&j.ok===false&&j.erro==='chave'){AKEY='';entrar(
 
 const SRC={};let LIVEW=[];const RM1=OTHER?{S:0,B:0,D:0}:{S:242.5,B:145,D:287.5};
 let Q={};try{Q=JSON.parse(localStorage.getItem('rpe6queue'))||{}}catch(e){}
-const IDBN='rpe6db';
+const IDBN='rpe6db',IDBK='queue|'+(window.CONTA||'');
 function idbOpen(){return new Promise((ok,no)=>{try{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore('q');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
-async function idbSet(v){try{const d=await idbOpen();d.transaction('q','readwrite').objectStore('q').put(JSON.stringify(v),'queue')}catch(e){}}
-async function idbGet(){try{const d=await idbOpen();return await new Promise(ok=>{const r=d.transaction('q').objectStore('q').get('queue');r.onsuccess=()=>{try{ok(JSON.parse(r.result||'{}'))}catch(e){ok({})}};r.onerror=()=>ok({})})}catch(e){return{}}}
+async function idbSet(v){try{const d=await idbOpen();d.transaction('q','readwrite').objectStore('q').put(JSON.stringify(v),IDBK)}catch(e){}}
+async function idbGet(k){try{const d=await idbOpen();return await new Promise(ok=>{const r=d.transaction('q').objectStore('q').get(k||IDBK);r.onsuccess=()=>{try{ok(JSON.parse(r.result||'{}'))}catch(e){ok({})}};r.onerror=()=>ok({})})}catch(e){return{}}}
 const qsave=()=>{try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}idbSet(Q)};
 let qT=0;
-function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,16).replace('T',' ')}
+function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,19).replace('T',' ')}
 function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1],a=+p[2],b=+p[3],c=p[4];const dd=(WDATA[w]||[])[a];if(!dd||!dd[4][b])return;
  const ex=dd[4][b][0],cd=dd[4][b][9]||'',id=w+'|'+a+'|'+b+'|'+c+(cd?'|'+cd:''),qk=cd?w+'|'+cd+'|'+c:id;
  if(c==='obs')Q[qk]={t:stamp(),w,d:dd[0],e:ex,s:'',kg:'',r:'',rpe:'',ok:'',tp:'obs',o:String(v||''),id};
@@ -617,9 +634,10 @@ function entrar(){if(INAPP||entNao||document.getElementById('entbx')||(typeof DE
    else if(j&&j.ok&&j.t){localStorage.setItem('rpe6tk',JSON.stringify({n:j.n,t:j.t}));AKEY=j.t;m.remove();toast('Conta conectada');liveInit().then(()=>pull());flush();return}
    else er.textContent=j&&j.e==='lock'?'Muitas tentativas. Aguarde 1 hora.':j&&j.e==='pend'?'Acesso ainda pendente.':'E-mail ou senha incorretos.'}catch(e){er.textContent='Sem conexão. Tente de novo.'}
   b.disabled=false}}
-async function flush(){if(semSes()){entrar();return}const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);
+let envio=0;/* um envio por vez; se um travar, libera em 60 s */
+async function flush(){if(semSes()){entrar();return}if(window.CONTAOK===false||Date.now()-envio<6e4)return;evFlush();const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);const en=envio=Date.now();clearTimeout(qT);
  try{const rp=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})}),rj=await rp.json();if(sesFim(rj))return;if(!rj.ok)throw new Error('gravar');
-  ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
+  ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000+Math.random()*20000)}finally{if(envio===en)envio=0}}
 async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};try{shRebuild(j.rows)}catch(e){}
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
  Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='conq'){if(p[1]==='pr'){const q=p.slice(2).join('|').split('|');if(q.length>=3)try{localStorage.setItem('rpe6cq|pr|'+q[0]+'|'+q[1]+'|'+q[2].replace('.',','),'1')}catch(e){}}return}if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
@@ -627,9 +645,12 @@ async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
  if(ch&&!DEMO)renderCurrent()}catch(e){}}
-window.addEventListener('online',flush);
-idbGet().then(o=>{let n=0;Object.keys(o||{}).forEach(k=>{if(!Q[k]){Q[k]=o[k];n++}});if(n){qsave();flush()}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Object.keys(Q).length)flush()});
+window.addEventListener('online',flush);setTimeout(()=>{if(!semSes())evFlush()},6000);
+const idbJunta=o=>{let n=0;Object.keys(o||{}).forEach(k=>{if(!Q[k]){Q[k]=o[k];n++}});if(n){qsave();flush()}};
+idbGet().then(idbJunta);
+/* fila antiga, de antes da separação por conta: só o Gabriel usava */
+if(window.CONTA==='Gabriel Duques')idbGet('queue').then(async o=>{idbJunta(o);try{const d=await idbOpen();d.transaction('q','readwrite').objectStore('q').delete('queue')}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(Object.keys(Q).length||evLe().length))flush()});
 function findPos(w,cd){const d=WDATA[w]||[];for(let a=0;a<d.length;a++)for(let b=0;b<d[a][4].length;b++)if(d[a][4][b][9]===cd)return[a,b];return null}
 const putq=(k,v)=>{HC=null;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(!DEMO)enqueue(k,v)};
 const LB=0.45359237;
@@ -946,7 +967,7 @@ function applyTimes(x,a,b){const base=new Date(x.t0);const mk=v=>{const m=String
 shRender();
 sumEl.onclick=async e=>{const ef=e.target.closest('[data-effv]');if(ef){const[v,w,di]=ef.dataset.effv.split('|');try{localStorage.setItem('rpe6eff|'+w+'|'+di,v)}catch(x){}postEv({tp:'esforco',w,dia:D[+di][1],r:v});sumEl.querySelectorAll('[data-effv]').forEach(b=>b.classList.toggle('on',b===ef));toast('Esforço registrado: '+v);return}const spb=e.target.closest('[data-sumpost]');if(spb){const[w,di]=spb.dataset.sumpost.split('|');postOpen({k:'treino',cap:'Treino de '+D[+di][1]+' concluído. '});return}const shb=e.target.closest('[data-sumshare]');if(shb){const[w,di]=shb.dataset.sumshare.split('|');try{await document.fonts.ready}catch(x){}try{const cv=stCard(stTreino(w,+di));if(!cv){toast('Ainda não há séries registradas para gerar a imagem');return}cv.toBlob(async bl=>{if(!bl){toast('Não foi possível gerar a imagem');return}SHB={bl,nome:'rpe6-treino-'+DKEY(Date.now())};const fl=new File([bl],SHB.nome+'.png',{type:'image/png'});cpLink();if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:'Meu treino'})}catch(x){}}else stShow(cv,SHB.nome)},'image/png')}catch(x){toast('Não foi possível gerar a imagem')}return}
  const sv=e.target.closest('[data-sumsave]');if(sv){const x=SHL.find(y=>String(y.t0)===sv.dataset.sumsave);if(x&&applyTimes(x,document.getElementById('sumi').value,document.getElementById('sumf').value)){sv.dataset.sumsave=x.t0;document.getElementById('sumdur').textContent=fmt(Math.floor((x.t1-x.t0)/1000));shRender();toast('Horários salvos')}return}if(e.target===sumEl||e.target.closest('[data-sum]'))sumEl.hidden=true};
-document.getElementById('bk').onclick=()=>{const o={gerado:new Date().toISOString(),dados:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rpe6')&&k!=='rpe6lv')o.dados[k]=localStorage.getItem(k)}const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-meu-treino-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup exportado')};
+document.getElementById('bk').onclick=()=>{const o={gerado:new Date().toISOString(),dados:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rpe6')&&!/^rpe6(lv|tk|ek|pk$|ac\|)/.test(k))o.dados[k]=localStorage.getItem(k)}const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-meu-treino-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup exportado')};
 
 /* ===== tela ligada e aviso de fim de descanso com o app fechado ===== */
 let RCTX=null,WL=null,pushId=null,osPerm=false;const OSID='97211c03-7b07-4197-b5b5-7a21d02bd24f';
@@ -1229,7 +1250,11 @@ const PBT=[['ex','Exercício principal concluído: postar ou compartilhar'],['pr
 function avisosRender(){const el=document.getElementById('avs');if(!el)return;el.innerHTML=PBT.map(([k,t])=>'<label class="avr"><span>'+esc(t)+'</span><input type="checkbox" data-avk="'+k+'"'+(pbxOff(k)?'':' checked')+'></label>').join('')+'<label class="avr"><span>Lembrete se eu não treinar no horário habitual (push)</span><input type="checkbox" data-avlh'+(lhOn()?' checked':'')+'></label><button class="bt avb" data-avr>Restaurar todas as dicas</button>';
  el.onclick=e=>{const lh=e.target.closest('[data-avlh]');if(lh){try{localStorage.setItem('rpe6lh',lh.checked?'on':'off')}catch(x){}postEv({tp:'lembrete',x:lh.checked?'on':'off'});return}const c=e.target.closest('[data-avk]');if(c){try{localStorage.setItem('rpe6nb|'+c.dataset.avk,c.checked?'0':'1')}catch(x){}return}
   if(e.target.closest('[data-avr]')){try{Object.keys(localStorage).filter(k=>k.startsWith('rpe6nb|')||k.startsWith('rpe6nbs|')).forEach(k=>localStorage.removeItem(k))}catch(x){}avisosRender();toast('Dicas restauradas')}}}
-function postEv(ev){try{if(DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,ev})}).catch(()=>{})}catch(e){}}
+/* faltas, relatos e esforço: sem conexão ficam guardados e vão no próximo envio */
+function evLe(){try{return JSON.parse(localStorage.getItem('rpe6evq')||'[]')||[]}catch(e){return[]}}
+function evGuarda(ev){if(ev.tp==='adiar')return;try{localStorage.setItem('rpe6evq',JSON.stringify(evLe().concat([ev])))}catch(e){}}
+function evFlush(){const l=evLe();if(!l.length||navigator.onLine===false)return;try{localStorage.removeItem('rpe6evq')}catch(e){return}l.forEach(postEv)}
+function postEv(ev){try{if(DEMO||!location.hostname.endsWith('rpe6.com.br'))return;if(semSes()||window.CONTAOK===false||navigator.onLine===false){evGuarda(ev);return}fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,ev})}).catch(()=>evGuarda(ev))}catch(e){}}
 function lhOn(){try{return localStorage.getItem('rpe6lh')!=='off'}catch(e){return true}}
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='wkt'){const w=wkGet();if((w.t||'').trim()||(w.c||[]).length)postEv({tp:'relato',w:WK,r:(w.c||[]).join('; '),x:w.t||''})}},true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#wkw')){const w=wkGet();postEv({tp:'relato',w:WK,r:(w.c||[]).join('; '),x:w.t||''})}},true);
@@ -1288,7 +1313,7 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
 (function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;
  const F0=window.fetch.bind(window);let BR=(()=>{try{return window.frameElement&&frameElement.id==='trv'?true:null}catch(e){return null}})(),seq=0,probe=null;const W={};
  window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(!d||d.rpe6res==null)return;const w=W[d.rpe6res];if(w){delete W[d.rpe6res];w(d)}});
- function ask(msg,ms){return new Promise(res=>{const id='r'+(++seq)+'-'+Date.now();const t=setTimeout(()=>{delete W[id];res(null)},ms);W[id]=d=>{clearTimeout(t);res(d)};try{parent.postMessage(Object.assign({rpe6req:id},msg),location.origin)}catch(x){clearTimeout(t);delete W[id];res(null)}})}
+ function ask(msg,ms){return new Promise(res=>{const id='r'+(++seq)+'-'+Date.now();const t=setTimeout(()=>{delete W[id];res(null)},ms);W[id]=d=>{clearTimeout(t);res(d)};try{parent.postMessage(Object.assign({rpe6req:id,conta:window.CONTA||''},msg),location.origin)}catch(x){clearTimeout(t);delete W[id];res(null)}})}
  const jr=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
  async function via(msg){if(BR===false)return undefined;
   if(BR===null){const own=!probe;if(own)probe=ask(msg,3500).then(r=>{BR=!!r;return r});const r=await probe;if(own){probe=null;if(r)return r}if(BR===false)return undefined}
