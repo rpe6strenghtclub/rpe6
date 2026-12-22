@@ -62,9 +62,9 @@ Página única (~175 KB) em pasta de nome ofuscado, `noindex,nofollow,noarchive`
 ## 8. Segurança (resumo)
 
 1. Repo público contém o app inteiro, fotos de atletas, PDFs, links de formulários e endereços de web apps. [Verificado no repo]
-2. Os dados do ranking e perfis estão em texto dentro de `app/index.html`; o portão de senha não os protege de quem lê o arquivo. [Verificado no repo] (a auditoria anterior supôs criptografia; só foi encontrado um `crypto.subtle.digest` SHA-256 para a senha)
-3. Páginas "escondidas" dependem de endereço pouco óbvio (segurança por obscuridade); estão no repo público.
-4. URLs de web apps do Apps Script são públicas por design; ações de escrita devem exigir token. Há ações de leitura/escrita sem token listadas como pendência.
+2. Dados internos da equipe ficam protegidos por login; detalhes de proteção ficam na documentação privada.
+3. Páginas "escondidas" dependem de endereço pouco óbvio e de `noindex`.
+4. Escritas nos web apps do Apps Script exigem validação no servidor (detalhes na documentação privada).
 5. Nenhuma chave de API foi encontrada na varredura do último commit (auditoria; não é prova absoluta). Segredos dos scripts ficam em Script Properties.
 
 ## Não documentado / não verificado

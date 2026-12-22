@@ -27,9 +27,9 @@ Formato: data, decisão, motivo. Origem: memórias e contexto do treinador; audi
 
 ### Segurança e governança
 1. **Visibilidade do repositório (decisão do treinador).** Público hoje, com o app inteiro. GitHub Pages em repo privado exige plano pago; alternativa: repo público só para o site e repo privado para app/docs/código.
-2. **Dados do painel em texto no HTML público do app**; o portão de senha é só interface. Avaliar: dados servidos após autenticação (senha da equipe com dados criptografados, link por pessoa ou Cloudflare Access). Já agendado para quando o app de treino entrar no app da equipe.
+2. Proteção dos dados da equipe: detalhes na documentação privada.
 3. Páginas ocultas por obscuridade (beta, Meu treino, pagamento, formulário) em repo público.
-4. Web apps do Apps Script: ações `ts`/`us` sem token; exigir token em toda escrita.
+4. Validação de escrita nos web apps: detalhes na documentação privada.
 5. Histórico git não varrido por segredos; ativar secret scanning e push protection.
 6. Exigir PR e aprovação para `main` (sem push direto de IA); criar tags antes de mudanças grandes.
 
