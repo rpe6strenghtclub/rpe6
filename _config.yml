@@ -1,0 +1,6 @@
+# Arquivos internos do repositório que não precisam ir ao ar no site
+exclude:
+  - docs
+  - tools
+  - scripts
+  - README.md
