@@ -1562,9 +1562,9 @@ function renderAq(){
 document.getElementById('aqpl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=+b.dataset.p;let pl=aqPlates();pl=pl.includes(p)?pl.filter(x=>x!==p):pl.concat(p);if(!pl.length)return;AQS.plates=pl.sort((x,y)=>y-x);aqSave();renderAq()});
 document.getElementById('aqk').addEventListener('input',e=>{AQS.kg=e.target.value;aqSave();const keep=document.activeElement;const c=aqCalc();aqPaint()});
 document.getElementById('aqv').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;AQS.mov=b.dataset.m;aqSave();renderAq()});
-day.addEventListener('click',ev=>{const vr=ev.target.closest('[data-ver]');if(vr){verResumo(+vr.dataset.ver);return}const h=ev.target.closest('[data-hor]');if(h){horOpen(+h.dataset.hor);return}const w=ev.target.closest('[data-wu]');if(!w)return;const[a,b]=w.dataset.wu.split(',').map(Number);const e=D[a][4][b];const l=e[3][0]||[];
+day.addEventListener('click',ev=>{const vr=ev.target.closest('[data-ver]');if(vr){verResumo(+vr.dataset.ver);return}const h=ev.target.closest('[data-hor]');if(h){horOpen(+h.dataset.hor);return}const w=ev.target.closest('[data-wu]');if(!w)return;const[a,b]=w.dataset.wu.split(',').map(Number);const e=D[a][4][b];const ss=sets(e);let si=ss.findIndex((x,i)=>!(get(K(a,b,i))||{}).ok);if(si<0)si=ss.length-1;const s0=ss[si],l=s0?['',s0.r,s0.kg,s0.rpe]:(e[3][0]||[]);
  let kgv=avgr(l[2]);if(kgv==null&&e[1]==='A'){const L=lastOf(e[0],a);if(L&&L.length)kgv=L[L.length-1].kg}
- {const t0=num((get(K(a,b,0))||{}).kg);if(t0)kgv=t0}
+ {const t0=num((get(K(a,b,Math.max(0,si)))||{}).kg);if(t0)kgv=t0}
  if(kgv!=null&&e[1]!=='A')kgv=Math.round(kgv/2.5)*2.5;
  AQS.mov=e[1];AQS.kg=kgv!=null?String(kgv).replace('.',','):'';AQS.re=String(avgr(String(l[1]||'').split(/[-/]/)[0])||'');AQS.rp=String(l[3]||'').replace('.',',');{const q=String(e[2]||'').toLowerCase();if(e[1]==='A'||e[1]==='O')AQS.ae=/barra|halter/.test(q)?'barra':'pino'}{const M=aqMem()[e[0]];if(M){AQS.ae=M.ae;AQS.as=M.as}}AQS.ctx={w:WK,di:a,ei:b};AQS.exn=SUBN(a,b)||e[0];AQS.eqn=e[2]||'';AQFROM=true;aqSave();goSec('aq')});
 document.getElementById('aqre').addEventListener('input',e=>{AQS.re=e.target.value;aqSave();aqPaint()});document.getElementById('aqrp').addEventListener('input',e=>{AQS.rp=e.target.value;aqSave();aqPaint()});
