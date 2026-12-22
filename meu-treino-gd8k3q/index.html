@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-0520">
-<script>(function(){var B="20261222-0520";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-0610">
+<script>(function(){var B="20261222-0610";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -598,7 +598,7 @@ async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)retu
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
 async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};try{shRebuild(j.rows)}catch(e){}
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
- Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
+ Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='conq'){if(p[1]==='pr'){const q=p.slice(2).join('|').split('|');if(q.length>=3)try{localStorage.setItem('rpe6cq|pr|'+q[0]+'|'+q[1]+'|'+q[2].replace('.',','),'1')}catch(e){}}return}if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
   try{localStorage.setItem(key,JSON.stringify(v));ch=true;HC=null}catch(e){}
   {const e=((WDATA[p[0]]||[])[+p[1]]||[])[4];const ee=e&&e[+p[2]];if(ee&&/^\d+$/.test(p[3])){const base=ee[3].reduce((t,l)=>t+(parseInt(l[0])||1),0),ex=+p[3]+1-base;if(ex>0){const kk='rpe6xs|'+p[0]+'|'+p[1]+'|'+p[2];if((+localStorage.getItem(kk)||0)<ex)try{localStorage.setItem(kk,ex)}catch(x){}}}}});
@@ -1253,6 +1253,59 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
    if(e.target.closest('[data-xfin]')){finGo(cb);return}
    if(e.target.closest('[data-xrx]')||e.target===el)xrClose()}};
  draw()}
+/* ===== conquistas: confete, tela de conquista, barras de progresso e eventos ===== */
+(function(){
+const NV=['Recruta','Iniciante','Intermediário','Avançado','Elite','Olimpo'],NC=['#7d8794','#6bb6ff','#4fd18b','#f0c24a','#ff9f43','#c78bff'];
+const TH=[[0,0,0],[120,70,150],[160,100,200],[180,120,225],[200,140,250],[250,180,300]],MV={S:['Agachamento',0],B:['Supino',1],D:['Terra',2]};
+const lvOf=(m,v)=>{let r=0;for(let i=1;i<6;i++)if(v>=TH[i][MV[m][1]])r=i;return r};
+const rd=x=>Math.round(x*10)/10;
+function est(m){let b=RM1[m]||0;try{H().forEach(h=>{if(h.m===m&&COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.r<=E1MAX){const x=epley(h.kg,h.r);if(x>b)b=x}})}catch(e){}return b}
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function rec(tipo,chave,mov,kg,reps,txt){if(typeof DEMO!=='undefined'&&DEMO)return;const id='conq|'+tipo+'|'+chave;Q[id]={t:stamp(),w:'',d:'',e:mov,s:tipo,kg:kg!=null?String(kg).replace('.',','):'',r:reps!=null?String(reps):'',rpe:'',ok:'',tp:'conq',o:txt,id};qsave();clearTimeout(qT);qT=setTimeout(flush,2000)}
+/* confete */
+function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:300;pointer-events:none';const W=cv.width=innerWidth,Hh=cv.height=innerHeight;document.body.appendChild(cv);const c=cv.getContext('2d'),cs=['#ea2530','#ff5a47','#f0c24a','#ffffff','#c78bff'];
+ const P=Array.from({length:130},()=>({x:W/2+(Math.random()-.5)*80,y:Hh*.55,vx:(Math.random()-.5)*14,vy:-8-Math.random()*12,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cs[Math.random()*cs.length|0]}));let t0=performance.now();
+ (function f(t){const e=t-t0;c.clearRect(0,0,W,Hh);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;c.save();c.globalAlpha=Math.max(0,1-e/2600);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);c.restore()});if(e<2600)requestAnimationFrame(f);else cv.remove()})(t0)}
+/* tela de conquista */
+const FILA=[];let abre=false;
+function prox(){if(abre||!FILA.length)return;const q=FILA.shift();abre=true;
+ let el=document.getElementById('cq');if(!el){el=document.createElement('div');el.id='cq';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+ el.innerHTML='<div class="cqb" style="--c:'+q.c+'"><div class="cqk">'+esc(q.k)+'</div><h2>'+esc(q.t)+'</h2><div class="cqn">'+esc(q.n)+'</div>'+(q.d?'<div class="cqd">'+esc(q.d)+'</div>':'')+(q.goal||'')+'<button class="bt go" data-cqs>Compartilhar</button><button class="bt" data-cqx>Continuar</button></div>';
+ el.hidden=false;el.dataset.q=JSON.stringify(q);confete();try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(e){}}
+function fecha(){const el=document.getElementById('cq');if(el)el.hidden=true;abre=false;setTimeout(prox,300)}
+document.addEventListener('click',async ev=>{const el=document.getElementById('cq');if(!el||el.hidden)return;
+ if(ev.target.closest('[data-cqx]')){fecha();return}
+ if(ev.target.closest('[data-cqs]')){const q=JSON.parse(el.dataset.q||'{}');try{await document.fonts.ready}catch(e){}const[cv,c]=stBase(q.k);c.textAlign='center';c.fillStyle=q.c;stFit(c,q.t.toUpperCase(),150,900);c.fillText(q.t.toUpperCase(),SW/2,820);c.fillStyle='#fff';stFit(c,q.n,100,900);c.fillText(q.n,SW/2,960);c.fillStyle='#b9b9be';c.font='500 48px Inter, sans-serif';if(q.d)stWrap(c,q.d,SW/2,1060,900,64,3);fecha();stShow(cv,'rpe6-conquista-'+DKEY(Date.now()))}});
+function conquista(q){FILA.push(q);prox()}
+/* PR */
+const _pt=prToast;prToast=function(t){_pt(t);const m=/^PR em (.+?): ([\d.,]+) kg × (\d+)/.exec(t);if(!m)return;const kgn=m[2],r=+m[3];
+ if(LS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn))return;SS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn,'1');
+ conquista({k:'Conquista',t:'Novo PR',n:m[1],d:kgn+' kg × '+r+(r>1?' reps':' rep'),c:'#ea2530'});
+ rec('pr',m[1]+'|'+r+'|'+kgn,m[1],kgn.replace(',','.'),r,'PR em '+m[1]+': '+kgn+' kg × '+r+(r>1?' reps':' rep'))};
+/* nível por movimento e selos */
+function goalHtml(m,v){const l=lvOf(m,v);if(l>=5)return'<div class="cqg">Nível máximo.</div>';const tg=TH[l+1][MV[m][1]],b0=TH[l][MV[m][1]];return '<div class="cqg">Faltam <b>'+br(rd(tg-v))+' kg</b> de e1RM para '+NV[l+1]+'</div><div class="bar" style="--c:'+NC[l+1]+';--c2:'+NC[l+1]+'"><i style="width:'+Math.max(3,Math.min(100,(v-b0)/(tg-b0)*100))+'%"></i></div>'}
+function checa(prime){['S','B','D'].forEach(m=>{const v=est(m),l=lvOf(m,v),k='rpe6cqlv|'+m,o=LS(k);
+  if(o===null||prime){if(o===null)SS(k,l);return}
+  if(l>+o){SS(k,l);const nm=MV[m][0];conquista({k:'Novo nível',t:NV[l],n:nm,d:'e1RM '+br(rd(v))+' kg',c:NC[l],goal:goalHtml(m,v)});rec('nivel',m+'|'+l,nm,rd(v),null,'Nível: '+nm+' subiu de '+NV[+o]+' para '+NV[l]+' (e1RM '+br(rd(v))+' kg)')}});
+ const vs=['S','B','D'].map(est);const tot=vs[0]+vs[1]+vs[2],h=Math.floor(tot/100)*100,k2='rpe6cqsel|total',o2=LS(k2);
+ if(o2===null){SS(k2,h);}else if(!prime&&h>+o2&&h>=100){SS(k2,h);conquista({k:'Novo selo',t:'Total '+h+' kg',n:'Soma dos três levantamentos',d:'e1RM somado: '+br(rd(tot))+' kg',c:'#f0c24a'});rec('selo','total|'+h,'Total',h,null,'Selo: Total '+h+' kg (soma dos e1RM do agachamento, supino e terra)')}
+ const cl=Math.min(...['S','B','D'].map((m,i)=>lvOf(m,vs[i]))),k3='rpe6cqsel|clube',o3=LS(k3);
+ if(o3===null){SS(k3,cl)}else if(!prime&&cl>+o3){SS(k3,cl);conquista({k:'Novo selo',t:'Clube SBD '+NV[cl],n:'Agachamento, supino e terra no mesmo nível',d:NV[cl],c:NC[cl]});rec('selo','clube|'+cl,'Clube SBD',null,null,'Selo: Clube SBD '+NV[cl]+' (os três levantamentos alcançam o nível)')}}
+/* barras */
+function paint(){try{const arts=[...document.querySelectorAll('#s-treino article.ex')];let dn=0,tn=0;
+ arts.forEach(a=>{const rows=[...a.querySelectorAll('.st')],t=rows.length,d=rows.filter(r=>r.classList.contains('d')).length;let b=a.querySelector('.xpg');
+  if(!b){b=document.createElement('div');b.className='xpg';b.innerHTML='<span></span><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i></i></div>';const rx=a.querySelector('.rx');if(rx)rx.parentNode.insertBefore(b,rx);else a.appendChild(b)}
+  b.firstChild.textContent='Séries: '+d+' de '+t;b.querySelector('i').style.width=(t?d/t*100:0)+'%';
+  if(!a.classList.contains('xsk')&&t){tn++;if(d===t)dn++}});
+ const pg=document.querySelector('#s-treino .prog');if(pg){let b=document.querySelector('#s-treino .xpd');if(!b){b=document.createElement('div');b.className='xpd';b.innerHTML='<span></span><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i></i></div>';pg.parentNode.insertBefore(b,pg.nextSibling)}
+  b.firstChild.textContent='Exercícios concluídos: '+dn+' de '+tn;b.querySelector('i').style.width=(tn?dn/tn*100:0)+'%'}}catch(e){}}
+function evoGoal(){try{const ev=[...document.querySelectorAll('#evx .evm')];['S','B','D'].forEach((m,i)=>{const a=ev[i];if(!a)return;let b=a.querySelector('.xlv');if(!b){b=document.createElement('div');b.className='xlv';a.appendChild(b)}const v=est(m),l=lvOf(m,v);b.innerHTML='<div class="xlh"><b style="color:'+NC[l]+'">'+NV[l]+'</b><span>e1RM '+br(rd(v))+' kg</span></div>'+goalHtml(m,v)})}catch(e){}}
+const _sh=show;show=function(i){_sh(i);paint()};const _re=renderEvx;renderEvx=function(){_re();evoGoal()};
+document.addEventListener('click',ev=>{setTimeout(paint,50);if(ev.target.closest('[data-ok]'))setTimeout(()=>checa(false),400)});
+document.addEventListener('input',()=>setTimeout(paint,50));
+const st=document.createElement('style');st.textContent='.xpg,.xpd{margin:8px 0;font-size:12px;color:var(--mu)}.xpg .bar,.xpd .bar{height:6px}.xpd{margin:0 0 12px}.xlv{margin-top:10px;padding-top:8px;border-top:1px solid var(--ln);font-size:13px;text-align:center}.xlh{display:flex;justify-content:space-between;margin-bottom:4px}.xlh b{font-family:Oswald,sans-serif;font-size:16px}.xlv .bar{height:8px}.cqg{margin-top:10px;font-size:14px;color:#d7d7da}#cq{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:20px}#cq[hidden]{display:none}.cqb{width:100%;max-width:380px;text-align:center;background:radial-gradient(circle at 50% 0,#3a0a10,#000 70%);border:2px solid var(--c);border-radius:20px;padding:26px 20px}.cqk{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#b9b9be}.cqb h2{font:700 44px Oswald,sans-serif;color:var(--c);margin:8px 0;text-transform:uppercase}.cqn{font:600 22px Oswald,sans-serif}.cqd{margin-top:6px;color:#d7d7da}.cqb .bt{display:block;width:100%;margin-top:12px;min-height:48px;border-radius:12px;border:1px solid #3a3a3f;background:#161618;color:#fff;font:600 16px Inter,sans-serif}.cqb .bt.go{background:linear-gradient(180deg,#ea2530,#9c1119);border-color:#ea2530}';document.head.appendChild(st);
+setTimeout(()=>{checa(true);paint()},4500);
+})();
 /* ===== modo embutido no app da equipe ===== */
 (function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;document.body.classList.add('emb');
  const M=[['Treino','treino'],['Aquecimento','aq'],['Evolução','evo'],['Resumo','res'],['Guia','gui']];
