@@ -62,7 +62,7 @@ window.__acct=acct;
 /* biometria (Face ID, digital): trava local do app neste aparelho */
 function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function ub64(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
-var BIO=!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);
+var BIO=false;try{localStorage.removeItem('rpe6pk')}catch(e){}
 function bioOn(){return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'RPE6 Strength Club',id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:meN()||'atleta',displayName:meN()||'atleta'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}}).then(function(c){localStorage.setItem('rpe6pk',b64(c.rawId))})}
 function bioGet(){return navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:ub64(localStorage.getItem('rpe6pk'))}],userVerification:'required',timeout:60000}})}
 window.__bio={ok:BIO,on:bioOn,get:bioGet};
