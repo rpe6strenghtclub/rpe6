@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-0400">
-<script>(function(){var B="20261222-0400";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-0430">
+<script>(function(){var B="20261222-0430";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -438,6 +438,8 @@ nav{top:env(safe-area-inset-top)}
 .xsb button[data-xnf],.xsb button[data-xrs],.xsb button[data-xrund]{color:#ffb3b8}.xri{text-align:left;padding:10px 0;border-top:1px solid #2a1114}.xri b{display:block;color:#fff;font-size:15px}.xri span{display:block;color:#ffb3b8;font-size:13px;margin:2px 0 8px}.xrb{display:flex;gap:8px}.xrb button,.xri .pbc button{flex:1;min-height:42px;border-radius:10px;border:1px solid #333;background:#16161a;color:#fff;font:600 13px Inter;padding:0 8px}.dgm .pq{max-height:86vh;overflow:auto}
 .eff{margin:10px 0;text-align:center}.eff span{display:block;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#8d8d94;margin-bottom:6px}.eff button{min-height:40px;padding:0 12px;margin:3px;border-radius:999px;border:1px solid #2b2b30;background:#101012;color:#d6d6dc;font:600 13px Inter}.eff button.on{background:#1d7f4f;border-color:#2fb873;color:#fff}.missw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tml{display:block;margin:10px 0;text-align:left;color:#d6d6dc;font-size:13px}.tml input{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:46px;border-radius:10px;border:1px solid #333;background:#0d0d10;color:#fff;font:600 18px Inter;padding:0 10px}
+#pv,#simbtn{display:none!important}
+body.emb #bn{display:none!important}body.emb{padding-bottom:110px}body.emb #ses{bottom:calc(0px + var(--vvo,0px) + env(safe-area-inset-bottom))}body.emb .tm{bottom:calc(60px + var(--vvo,0px))}body.emb .pbx{bottom:calc(20px + env(safe-area-inset-bottom))}body.emb .tu{bottom:calc(80px + env(safe-area-inset-bottom))}body.emb .toast{bottom:calc(100px + env(safe-area-inset-bottom) + var(--vvo,0px))!important}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body>
 <div class="pv" id="pv">Página privada de teste. O que você registra aqui fica só neste aparelho e não vai para a planilha.</div>
 <header><div class="wrap">
@@ -1255,6 +1257,13 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
    if(e.target.closest('[data-xfin]')){finGo(cb);return}
    if(e.target.closest('[data-xrx]')||e.target===el)xrClose()}};
  draw()}
+/* ===== modo embutido no app da equipe ===== */
+(function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;document.body.classList.add('emb');
+ const M=[['Treino','treino'],['Aquecimento','aq'],['Evolução','evo'],['Resumo','res'],['Guia','gui']];
+ const go=n=>{const b=document.querySelector('#bn [data-s="'+n+'"]');if(b)b.click();scrollTo(0,0)};
+ window.__menu=M.map(([t,n])=>({t,id:n,go:()=>go(n)}));
+ const send=()=>{try{parent.postMessage({rpe6menu:M.map(([t,n])=>({t,id:n}))},'*')}catch(e){}};send();
+ window.addEventListener('message',e=>{const d=e.data||{};if(d.rpe6go)go(d.rpe6go);if(d.rpe6menuReq)send()})})();
 function renderRes(){document.getElementById('resw').textContent='Semana de '+WK+(DEMO?' · simulado':'');wkRender();avisosRender();
  const G={S:{n:'Agachamento',c:C.S},B:{n:'Supino',c:C.B},D:{n:'Terra',c:C.D},A:{n:'Acessórios',c:C.A}};
  Object.values(G).forEach(g=>Object.assign(g,{sets:0,tp:0,td:0,ik:0,ic:0,rp:[],rf:[],sp:0,sf:0,e1:0}));
