@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1730">
-<script>(function(){var B="20261222-1730";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1750">
+<script>(function(){var B="20261222-1750";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -754,10 +754,10 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
 function swRender(a,b,tab,q){const e=D[a][4][b],cur=SUBN(a,b),el=document.getElementById('swp');
  const btn=n=>'<button data-swp="'+esc(n)+'" data-k="'+a+','+b+'">'+esc(n)+(n===cur?' (atual)':'')+'</button>';
  let body='';
- if(tab==='g'){const mv=b===0,al=swAlts(e[0],mv);body='<p>'+(mv?'Variações do mesmo movimento ('+esc(GRP[e[0]]||'')+')':'Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]]||'')+')')+'. Exercício original: '+esc(e[0])+'</p>'+(al.length?al.map(btn).join(''):'<p>Nenhuma opção cadastrada para este músculo.</p>')}
+ if(tab==='g'){const mv=b===0,al=mv?[...new Set(D.map((d,i)=>i!==a&&d[4].length?d[4][0][0]:null).filter(n=>n&&n!==e[0]))]:swAlts(e[0]);body='<p>'+(mv?'Principais dos outros dias da semana, para trocar de dia se precisar':'Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]]||'')+')')+'. Exercício original: '+esc(e[0])+'</p>'+(al.length?al.map(btn).join(''):'<p>Nenhuma opção cadastrada para este músculo.</p>')}
  else if(tab==='t'){const ql=(q||'').toLowerCase(),all=Object.keys(GRP).filter(n=>n!==e[0]&&(!ql||n.toLowerCase().includes(ql))).sort((x,y)=>(GRP[x]||'').localeCompare(GRP[y]||'')||x.localeCompare(y)).slice(0,80);let g='';body='<input id="swq" class="swq" placeholder="Buscar exercício" value="'+esc(q||'')+'" autocomplete="off">'+all.map(n=>{let h='';if(GRP[n]!==g){g=GRP[n];h='<div class="swg">'+esc(g)+'</div>'}return h+btn(n)}).join('')}
  else{body='<p>Fez um exercício que não está na lista? Digite o nome. O treino fica registrado com esse nome, e o previsto continua visível.</p><input id="swo" class="swq" placeholder="Nome do exercício" autocomplete="off"><button class="go" data-swo data-k="'+a+','+b+'">Usar este exercício</button>'}
- const tb=[['g','Mesmo músculo'],['t','Todos'],['o','Outro']].map(([k,t])=>'<button class="swt'+(k===tab?' on':'')+'" data-swt="'+k+'" data-k="'+a+','+b+'">'+t+'</button>').join('');
+ const tb=(b===0?[]:[['g','Mesmo músculo'],['t','Todos'],['o','Outro']]).map(([k,t])=>'<button class="swt'+(k===tab?' on':'')+'" data-swt="'+k+'" data-k="'+a+','+b+'">'+t+'</button>').join('');
  el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício original</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
  if(tab==='t'){const i=document.getElementById('swq');if(i){i.oninput=()=>{const p=i.selectionStart;swRender(a,b,'t',i.value);const n=document.getElementById('swq');n.focus();n.setSelectionRange(p,p)}}}}
 day.addEventListener('click',ev=>{if(ev.target.closest('[data-swno]')){toast('Primeiro exercício do treino: é a variação principal, não dá para trocar');return}const sw=ev.target.closest('[data-sw]');if(sw){const[a,b]=sw.dataset.sw.split(',').map(Number);swRender(a,b,'g','');return}
