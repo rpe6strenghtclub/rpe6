@@ -78,7 +78,7 @@ window.__conta=function(){var n=meN(),tt=jg('rpe6tk');if(!n||!tt||tt.n!==n){acct
   if(a==='out'){try{localStorage.removeItem('rpe6tk');localStorage.removeItem('rpe6acct')}catch(x){}location.reload();return}
   if(a==='bio'){if(localStorage.getItem('rpe6pk')){localStorage.removeItem('rpe6pk');b.textContent='Ativar Face ID ou digital neste aparelho';say('Biometria desativada neste aparelho.')}else{bioOn().then(function(){try{sessionStorage.setItem('rpe6bu','1')}catch(e){}b.textContent='Desativar biometria neste aparelho';say('Biometria ativada. O app vai pedir Face ID ou digital ao abrir.')}).catch(function(){say('Não foi possível ativar a biometria neste aparelho.')})}return}
   if(a==='lo'){call({a:'lo'}).then(function(j){if(j&&j.ok&&j.t){localStorage.setItem('rpe6tk',JSON.stringify({n:n,t:j.t}));say('Pronto. Os outros aparelhos precisarão entrar de novo.')}else say('Não foi possível agora.')}).catch(function(){say('Sem conexão.')});return}
-  if(a==='cp'||a==='cm'){var o={a:a,x:a==='cp'?v('x'):v('x2'),y:v('y'),e:v('e')};if(!o.x||(a==='cp'&&!o.y)||(a==='cm'&&!o.e)){say('Preencha os campos.');return}b.disabled=true;call(o).then(function(j){b.disabled=false;say(j&&j.ok?(a==='cp'?'Senha alterada.':'E-mail alterado.'):(ERR[j&&j.e]||'Não foi possível agora.'))}).catch(function(){b.disabled=false;say('Sem conexão.')});return}
+  if(a==='cp'||a==='cm'){var o={a:a,x:a==='cp'?v('x'):v('x2'),y:v('y'),e:v('e')};if(!o.x||(a==='cp'&&!o.y)||(a==='cm'&&!o.e)){say('Preencha os campos.');return}b.disabled=true;call(o).then(function(j){b.disabled=false;if(j&&j.ok&&j.t){try{localStorage.setItem('rpe6tk',JSON.stringify({n:n,t:j.t}))}catch(x){}}say(j&&j.ok?(a==='cp'?'Senha alterada.':'E-mail alterado.'):(ERR[j&&j.e]||'Não foi possível agora.'))}).catch(function(){b.disabled=false;say('Sem conexão.')});return}
   if(a==='ok'||a==='no'){call({a:'ap',e:b.dataset.e,d:a==='ok'?'S':'N'}).then(function(j){say(j&&j.ok?(a==='ok'?'Acesso liberado.':'Pedido recusado.'):'Não foi possível agora.');lista()})}});
  function lista(){if(!adm)return;call({a:'ls'}).then(function(j){var el=m.querySelector('#acls');if(!el)return;if(!j||!j.ok){el.textContent='Não foi possível carregar.';return}
   var h=j.p.length?j.p.map(function(r){return '<div style="margin:8px 0;padding:8px;border:1px solid #ffffff33;border-radius:10px"><b>'+esc(r[1])+'</b><br><span class="muted">'+esc(r[0])+' · '+esc(r[2])+'</span><div style="display:flex;gap:6px;margin-top:6px"><button type="button" data-a="ok" data-e="'+esc(r[0])+'">Aprovar</button><button type="button" class="g" data-a="no" data-e="'+esc(r[0])+'">Recusar</button></div></div>'}).join(''):'<div class="muted">Nenhum pedido pendente.</div>';
@@ -90,7 +90,7 @@ setTimeout(function(){try{var n=meN(),t=jg('rpe6tk');if(!n||!t||t.n!==n||localSt
 </script>
 
 <script>
-(function(){var U="https://script.google.com/macros/s/AKfycbyBIU-6acRaLYw68aJAIYsehKMYl3RMdAZQxX6RNm4udgix4ZDehFpmAx_32A5G9cpT/exec",BUILD="202612221200";
+(function(){var U="https://script.google.com/macros/s/AKfycbyBIU-6acRaLYw68aJAIYsehKMYl3RMdAZQxX6RNm4udgix4ZDehFpmAx_32A5G9cpT/exec",BUILD="202612221330";
 window.__tokOld=function(){return Promise.reject()};
 try{localStorage.setItem('rpe6v','2')}catch(e){}
 function tk(){try{return JSON.parse(localStorage.getItem('rpe6tk')||'null')}catch(e){return null}}
