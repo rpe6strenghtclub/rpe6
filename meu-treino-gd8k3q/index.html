@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1100">
-<script>(function(){var B="20261222-1100";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1200">
+<script>(function(){var B="20261222-1200";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -470,6 +470,7 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
 </section>
 <section id="s-evo" hidden><main class="wrap">
  <div class="sh2"><h2>Evolução das marcas</h2></div>
+ <button class="sb" id="evperf" hidden style="margin-bottom:10px">Ver evolução das marcas e campeonatos no Perfil</button>
  <div class="kp" id="evk"></div>
  <div class="card"><div class="ct">Marcas (kg)</div><div class="lg" id="evl"></div><svg id="evs" class="ch" role="img" aria-label="Evolução das marcas de agachamento, supino e terra"></svg></div>
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Total e IPF GL</div><svg id="evt" class="ch" role="img" aria-label="Evolução do total"></svg></div>
@@ -1175,12 +1176,17 @@ function pbxClick(e){const el=document.getElementById('pbx'),t=el.dataset.t,a=+e
  if(e.target.closest('[data-pbs]')){pbxClose();stGo(t==='pr'?'serie':'ex',a,b,c);return}
  if(e.target.closest('[data-pbp]')){pbxClose();const nm=exNm(a,b);if(t==='pr'){const v=get(K(a,b,c))||{};postOpen({k:'pr',cap:'PR em '+nm+': '+(v.kg||'')+' kg x '+(v.r||'')+'. ',m:mvCode(nm),ca:String(v.kg||''),r:String(v.r||'1')})}else postOpen({k:'treino',cap:nm+' · '})}}
 day.addEventListener('click',ev=>{if(!ev.target.closest('.st [data-ok]'))return;const row=ev.target.closest('.st');const[a,b,c]=row.dataset.k.split(',').map(Number);setTimeout(()=>{try{const v=get(K(a,b,c))||{};if(!v.ok)return;
- if(stPrSet(WK,a,b,c)&&WK===CUR){pbxShow('pr',{a,b,c});return}
+ if(stPrSet(WK,a,b,c)&&WK===CUR)return;
  if(b===mainIdx(a)&&WK===CUR&&sets(D[a][4][b]).every((s,i)=>(get(K(a,b,i))||{}).ok)){pbxShow('ex',{a,b});return}
  const sp=sets(D[a][4][b])[c],rp=parseFloat(String(v.rpe).replace(',','.')),pr=parseFloat(String(sp.rpe).replace(',','.')),kg=parseFloat(String(v.kg).replace(',','.')),pk=parseFloat(String(sp.kg).replace(',','.'));let why='';
  if(rp>0&&pr>0&&rp-pr>=1.5)why='RPE '+rp+', prescrito '+pr;else if(kg>0&&pk>0&&kg<=pk*0.95)why='Carga abaixo do prescrito';
  if(why&&WK===CUR)pbxShow('rp',{a,b,c,why})}catch(e){}},250)});
 function tkOf(){try{const me0=localStorage.getItem('rpe6me');let me=me0;try{const j=JSON.parse(me0);if(typeof j==='string')me=j}catch(e){}const t=JSON.parse(localStorage.getItem('rpe6tk')||'null');return t&&t.t&&t.n===me?t:null}catch(e){return null}}
+async function prEnviar(o){const t=tkOf();if(!t||!o)return 'Entre no app da equipe para enviar';const m=mvCode(o.nm),cap='PR em '+o.nm+': '+o.ca+' kg x '+o.r+'.';
+ try{const pj=await fetch(WKV+'/post?n='+encodeURIComponent(t.n)+'&k='+encodeURIComponent(t.t),{method:'PUT',body:JSON.stringify({k:'pr',c:cap,t:'',m,ca:o.ca,r:o.r})}).then(x=>x.json());if(pj&&pj.ok===false)return 'Não foi possível enviar';
+  const dn=new Date(),dt=String(dn.getDate()).padStart(2,'0')+'/'+String(dn.getMonth()+1).padStart(2,'0')+'/'+dn.getFullYear();
+  try{const rj=await fetch(RXU,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({a:'px',n:t.n,k:t.t,t:t.n,m,c:o.ca,r:o.r,pa:'',w:'',ev:'',d:dt,l:''})}).then(x=>x.json());if(!rj||!rj.ok)return 'Postado no Feed, mas o PR não entrou na planilha da equipe. Avise o treinador.'}catch(e){return 'Postado no Feed, mas o PR não entrou na planilha da equipe. Avise o treinador.'}
+  return true}catch(e){return 'Sem conexão. Tente de novo.'}}
 function postOpen(o){if(!tkOf()){toast('Para postar, entre uma vez no app da equipe neste aparelho');return}
  let el=document.getElementById('pfs');if(!el){el=document.createElement('div');el.id='pfs';el.className='dgm';document.body.appendChild(el)}
  el.innerHTML='<div class="pq"><h4>Postar no Feed</h4><textarea id="pfc" class="wkt" placeholder="Legenda">'+esc(o.cap||'')+'</textarea><label class="pff"><input type="file" id="pff" accept="video/*,image/*"><span>Anexar vídeo ou foto (opcional)</span></label><div id="pfm" class="pfm"></div><button class="bt go" id="pfg">Publicar</button><button class="bt" id="pfx">Cancelar</button></div>';el.hidden=false;
@@ -1294,17 +1300,18 @@ function confete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 const FILA=[];let abre=false;
 function prox(){if(abre||!FILA.length)return;const q=FILA.shift();abre=true;
  let el=document.getElementById('cq');if(!el){el=document.createElement('div');el.id='cq';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
- el.innerHTML='<div class="cqb" style="--c:'+q.c+'"><div class="cqk">'+esc(q.k)+'</div><h2>'+esc(q.t)+'</h2><div class="cqn">'+esc(q.n)+'</div>'+(q.d?'<div class="cqd">'+esc(q.d)+'</div>':'')+(q.goal||'')+'<button class="bt go" data-cqs>Compartilhar</button><button class="bt" data-cqx>Continuar</button></div>';
+ el.innerHTML='<div class="cqb" style="--c:'+q.c+'"><div class="cqk">'+esc(q.k)+'</div><h2>'+esc(q.t)+'</h2><div class="cqn">'+esc(q.n)+'</div>'+(q.d?'<div class="cqd">'+esc(q.d)+'</div>':'')+(q.goal||'')+(q.send&&tkOf()?'<button class="bt go" data-cqe>Enviar para a equipe</button>':'')+'<button class="bt'+(q.send&&tkOf()?'':' go')+'" data-cqs>Compartilhar imagem</button><button class="bt" data-cqx>Continuar</button></div>';
  el.hidden=false;el.dataset.q=JSON.stringify(q);confete();try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(e){}}
 function fecha(){const el=document.getElementById('cq');if(el)el.hidden=true;abre=false;setTimeout(prox,300)}
 document.addEventListener('click',async ev=>{const el=document.getElementById('cq');if(!el||el.hidden)return;
  if(ev.target.closest('[data-cqx]')){fecha();return}
+ const be=ev.target.closest('[data-cqe]');if(be){const q=JSON.parse(el.dataset.q||'{}');be.disabled=true;be.textContent='Enviando...';const r=await prEnviar(q.send);if(r===true){toast('Enviado para a equipe');fecha()}else{be.disabled=false;be.textContent='Enviar para a equipe';toast(r)}return}
  if(ev.target.closest('[data-cqs]')){const q=JSON.parse(el.dataset.q||'{}');try{await document.fonts.ready}catch(e){}const[cv,c]=stBase(q.k);c.textAlign='center';c.fillStyle=q.c;stFit(c,q.t.toUpperCase(),150,900);c.fillText(q.t.toUpperCase(),SW/2,820);c.fillStyle='#fff';stFit(c,q.n,100,900);c.fillText(q.n,SW/2,960);c.fillStyle='#b9b9be';c.font='500 48px Inter, sans-serif';if(q.d)stWrap(c,q.d,SW/2,1060,900,64,3);fecha();stShow(cv,'rpe6-conquista-'+DKEY(Date.now()))}});
 function conquista(q){FILA.push(q);prox()}
 /* PR */
 const _pt=prToast;prToast=function(t){_pt(t);const m=/^PR em (.+?): ([\d.,]+) kg × (\d+)/.exec(t);if(!m)return;const kgn=m[2],r=+m[3];
  if(LS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn))return;SS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn,'1');
- conquista({k:'Conquista',t:'Novo PR',n:m[1],d:kgn+' kg × '+r+(r>1?' reps':' rep'),c:'#ea2530'});
+ conquista({k:'Conquista',t:'Novo PR',n:m[1],d:kgn+' kg × '+r+(r>1?' reps':' rep'),c:'#ea2530',send:{nm:m[1],ca:kgn,r:String(r)}});document.getElementById('toast').hidden=true;
  rec('pr',m[1]+'|'+r+'|'+kgn,m[1],kgn.replace(',','.'),r,'PR em '+m[1]+': '+kgn+' kg × '+r+(r>1?' reps':' rep'))};
 /* nível por movimento e selos */
 function goalHtml(m,v){const l=lvOf(m,v);if(l>=5)return'<div class="cqg">Nível máximo.</div>';const tg=TH[l+1][MV[m][1]],b0=TH[l][MV[m][1]];return '<div class="cqg">Faltam <b>'+br(rd(tg-v))+' kg</b> de e1RM para '+NV[l+1]+'</div><div class="bar" style="--c:'+NC[l+1]+';--c2:'+NC[l+1]+'"><i style="width:'+Math.max(3,Math.min(100,(v-b0)/(tg-b0)*100))+'%"></i></div>'}
@@ -1334,6 +1341,7 @@ setTimeout(()=>{checa(true);paint()},4500);
 (function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;document.body.classList.add('emb');
  const M=[['Treino','treino'],['Aquecimento','aq'],['Evolução','evo'],['Resumo','res'],['Guia','gui']];
  const go=n=>{const b=document.querySelector('#bn [data-s="'+n+'"]');if(b)b.click();scrollTo(0,0)};
+ const ep=document.getElementById('evperf');if(ep){ep.hidden=false;ep.onclick=()=>parent.postMessage({rpe6perfil:1},location.origin)}
  window.__menu=M.map(([t,n])=>({t,id:n,go:()=>go(n)}));
  const send=()=>{try{parent.postMessage({rpe6menu:M.map(([t,n])=>({t,id:n}))},'*')}catch(e){}};send();
  window.addEventListener('message',e=>{const d=e.data||{};if(d.rpe6go)go(d.rpe6go);if(d.rpe6menuReq)send()})})();
@@ -1456,4 +1464,7 @@ const roE=new ResizeObserver(()=>{if(sec==='evo'){renderEvo();renderEvx()}});roE
 if(location.hostname.endsWith('rpe6.com.br')){liveInit().then(()=>pull());flush()}
 }
 
-</script></body></html>
+</script><script>/* um aviso por vez */(function(){const Q=['#cq','.dgm','#prq','.pbx','#asb'];let t=0;
+function run(){t=0;let top=false;Q.forEach(s=>document.querySelectorAll(s).forEach(e=>{if(e.hidden){e.classList.remove('fila');return}e.classList.toggle('fila',top);top=true}));document.body.classList.toggle('avisando',top)}
+new MutationObserver(()=>{if(!t)t=setTimeout(run,0)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+const st=document.createElement('style');st.textContent='.fila{display:none!important}';document.head.appendChild(st)})();</script></body></html>
