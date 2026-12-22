@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1810">
-<script>(function(){var B="20261222-1810";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1840">
+<script>(function(){var B="20261222-1840";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -690,7 +690,7 @@ function e1Html(di,ei){const o=e1x(di,ei);let main,sub;
  else if(o.why==='wait'){main='—';sub='Conclua uma série para calcular.'}
  else{main='Não calculado';sub=o.why}
  return `<div class="e1h"><span>e1RM estimado · Epley</span><b${o.x?'':' class="na"'}>${esc(main)}</b></div><div class="e1s">${esc(sub)}</div><p class="e1n">Estimativa deste exercício nesta sessão, calculada pelo método de Epley com as séries registradas hoje. Ela varia entre sessões: um valor abaixo do seu 1RM habitual não significa, por si só, perda de força. Não é um teste de 1RM.</p>`}
-function SUBN(di,ei){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+WK+'|'+di+'|'+ei)||'null');const e=D[di]&&D[di][4][ei];return o&&e&&o.o===e[0]?o.n:''}catch(x){return''}}
+function SUBN(di,ei){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+WK+'|'+di+'|'+ei)||'null');const e=D[di]&&D[di][4][ei];return o&&e&&o.n?o.n:''}catch(x){return''}}
 const MAING=new Set(['Agachamento','Supino','Terra']);
 function swAlts(name,mv){const g=GRP[name];if(!g)return[];const mp=n=>{const m=MUS[n];return m?m[1]:''},p=mv?'':mp(name);const w=name.toLowerCase().split(/\s+/).filter(x=>x.length>3);return Object.keys(GRP).filter(n=>n!==name&&(p?mp(n)===p:GRP[n]===g)).map(n=>({n,k:(GRP[n]===g?0:2)+(w.some(x=>n.toLowerCase().includes(x))?0:1)})).sort((a,b)=>a.k-b.k).slice(0,mv?40:12).map(x=>x.n)}
 function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}a=a.filter(c=>c.w===WK);if(!a.length)return'';return '<div class="chg"><b>O treino foi alterado</b>'+a.map(c=>(c.rem.length||c.add.length?'<div>'+esc(c.day)+': '+(c.rem.length?'saiu '+esc(c.rem.join(', ')):'')+(c.rem.length&&c.add.length?' · ':'')+(c.add.length?'entrou '+esc(c.add.join(', ')):'')+'</div>':'')+(c.mod||[]).map(m=>'<div'+(m.logged?' class="hot"':'')+'>'+esc(c.day)+', '+esc(m.n)+': '+esc(m.from||'sem prescrição')+' → '+esc(m.to||'sem prescrição')+(m.logged?' (já tem registro)':'')+'</div>').join('')).join('')+'<button data-chgx>Entendi</button></div>'}
@@ -809,7 +809,7 @@ day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.f==='rpe')t.sty
 day.addEventListener('click',ev=>{const row=ev.target.closest('.st');if(row&&ev.target.closest('[data-ok]'))row.querySelectorAll('[data-f=rpe]').forEach(i=>{i.style.cssText=rcs(i.value)})});
 function avgr(x){const t=String(x??'').replace(',','.');if(/[-/]/.test(t)){const q=t.split(/[-/]/).map(parseFloat).filter(v=>!isNaN(v));return q.length?q.reduce((a,b)=>a+b)/q.length:null}const v=parseFloat(t);return isNaN(v)?null:v}
 function nzh(x){const t=String(x??'').replace(',','.');if(/[-/]/.test(t))return null;const v=parseFloat(t);return isNaN(v)?null:v}
-function subOf(w,di,ei,e0){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+di+'|'+ei)||'null');return o&&o.o===e0?o.n:e0}catch(x){return e0}}
+function subOf(w,di,ei,e0){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+di+'|'+ei)||'null');return o&&o.n?o.n:e0}catch(x){return e0}}
 function hist(){const out=[];const keys=new Set(Object.keys(SEED));try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rpe6tr|'))keys.add(k)}}catch(e){}
  keys.forEach(k=>{const p=k.split('|');if(p.length!==5||p[4]==='obs')return;const w=p[1],di=+p[2],ei=+p[3],si=+p[4];const d=(WDATA[w]||[])[di],e=d&&d[4][ei];if(!e)return;const v=get(k);if(!v||!v.ok)return;const s=sets(e)[si]||{};const kg=num(v.kg)??nzh(s.kg),r=num(v.r)??nzh(s.r);if(!kg||!r)return;out.push({w,o:wkIdx(w)*10+di,di,ei,si,n:subOf(w,di,ei,e[0]),m:e[1],kg,r,rpe:num(v.rpe)})});return out}
 function H(){if(DEMO)return[];if(!HC)HC=hist();return HC}
@@ -853,7 +853,7 @@ function prEval(row){HC=null;const[a,b,c]=row.dataset.k.split(',').map(Number),k
   if(pr){HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (melhor anterior no app '+br(hb)+' kg)')}return}
  if(kg>cur){o[r]=kg;prSet(nm,o,[r]);try{localStorage.setItem(k,JSON.stringify({r,prev:cur,kg,pr:true}))}catch(e){}HC=null;prToast('PR em '+nm+': '+br(kg)+' kg × '+r+(r>1?' reps':' rep')+' (marca anterior '+br(cur)+' kg)')}}
 function prReconcile(){Object.keys(localStorage).filter(k=>k.startsWith('rpe6prs|')).forEach(k=>{const p=k.split('|'),w=p[1],a=+p[2],b=+p[3],c=p[4];const v=(()=>{try{return JSON.parse(localStorage.getItem('rpe6tr|'+w+'|'+a+'|'+b+'|'+c)||'null')}catch(e){return null}})();
- if(v&&v.ok)return;let m=null;try{m=JSON.parse(localStorage.getItem(k))}catch(e){}const e=((WDATA[w]||[])[a]||[])[4],ex=e&&e[b];if(m&&ex){const nm=(()=>{try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+a+'|'+b)||'null');return o&&o.o===ex[0]?o.n:ex[0]}catch(x){return ex[0]}})(),o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}}localStorage.removeItem(k)})}
+ if(v&&v.ok)return;let m=null;try{m=JSON.parse(localStorage.getItem(k))}catch(e){}const e=((WDATA[w]||[])[a]||[])[4],ex=e&&e[b];if(m&&ex){const nm=(()=>{try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+w+'|'+a+'|'+b)||'null');return o&&o.n?o.n:ex[0]}catch(x){return ex[0]}})(),o=prGet(nm);if(o[m.r]===m.kg){if(m.prev==null)delete o[m.r];else o[m.r]=m.prev;prSet(nm,o,[m.r])}}localStorage.removeItem(k)})}
 function openPr(a,b){const nm=exNm(a,b),o=prGet(nm),el=document.getElementById('prp');
  let g='';for(let r=1;r<=12;r++)g+='<label>'+r+(r>1?' reps':' rep')+'<input inputmode="decimal" data-r="'+r+'" placeholder="kg" value="'+(o[r]!=null?esc(String(o[r]).replace('.',',')):'')+'"></label>';
  el.dataset.nm=nm;el.innerHTML='<div class="pw"><button class="pb2" data-prx>Voltar</button><h4>Qual é o seu PR aqui?</h4><p class="pn">'+esc(nm)+'</p><p class="pn">Carga (kg) para cada faixa de repetições. Todas opcionais: preencha só as que lembrar. Cada faixa é independente.</p><div class="pg">'+g+'</div><button class="pb2 sv" data-prs>Salvar marcas</button></div>';el.hidden=false;el.scrollTop=0}
