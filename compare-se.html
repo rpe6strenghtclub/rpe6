@@ -1,8 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare-se | RPE6 Strength Club</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<style>
+<style>@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(assets/fonts/anton-400.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(assets/fonts/barlow-400.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(assets/fonts/barlow-600.woff2) format('woff2')}
 :root{--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD;--ok:#4caf7a}
 *{box-sizing:border-box}body{margin:0;background:transparent;color:var(--text);font-family:'Barlow',sans-serif;font-size:17px;line-height:1.5;padding:0 0 12px}
 .wrap{max-width:none;margin:0}.tag{background:#222;color:var(--muted);font-size:12px;padding:4px 10px;border-radius:99px;display:inline-block;margin-bottom:12px}
@@ -51,7 +50,7 @@ const D={};let META={fonte:'',gerado:'2000-01-01',criterio:''};
 const NOMES={ipf:'IPF',gpc:'GPC',wrpf:'WRPF'};
 let st={fed:'ipf',sx:'M',faixa:'todos'};const FXN={todos:'Todas as idades',subjr:'Sub-Júnior (14 a 18)',jr:'Júnior (19 a 23)',master:'Master (40 ou mais)',m1:'Master 1 (40 a 49)',m2:'Master 2 (50 a 59)',m3:'Master 3 (60 a 69)',m4:'Master 4 (70 ou mais)'};const chave=()=>st.faixa!=='todos'?st.fed+'-'+st.faixa:st.fed;const $=id=>document.getElementById(id);
 function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{const antes=catAtual();st[key]=v;if(key==='sx')mapa(antes);cb();};el.appendChild(b);});}
-const fmt=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));const fmt=x=>(+x).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const sg=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
 const ord=c=>c.map(x=>[x,parseFloat(x.replace('+',''))+(x.includes('+')?1000:0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 async function carrega(f){if(!D[f]){const r=await fetch('data/comparativo/'+f+'.json');D[f]=await r.json();}META=D[f].meta;$('rod').textContent='Fonte: '+META.fonte+'. Atualizado em '+META.gerado.split('-').reverse().join('/')+'. '+META.criterio+' O filtro de ano vale só para Brasil e estado.';}
@@ -108,13 +107,13 @@ function t10(titulo,arr,T,estado,posTxt){
  if(!arr.length)return r+'<div class="muted">Sem resultados nesse período.</div></div>';
  arr.forEach((x,i)=>{const dif=T>0?x[1]-T:null;
   const sub=estado?x[2]:[x[2],x[3],x[4]].filter(Boolean).join(' · ');
-  r+=`<div class="row"><span>${i+1}º ${x[0]}<small>${estado?x[2]:sub}</small></span><b>${fmt(x[1])} kg</b>${T>0?`<span class="d ${dif<=0?'ok':'muted'}">${dif>0?'+':dif<0?'−':''}${fmt(Math.abs(dif))}</span>`:''}</div>`});
+  r+=`<div class="row"><span>${i+1}º ${esc(x[0])}<small>${esc(estado?x[2]:sub)}</small></span><b>${fmt(x[1])} kg</b>${T>0?`<span class="d ${dif<=0?'ok':'muted'}">${dif>0?'+':dif<0?'−':''}${fmt(Math.abs(dif))}</span>`:''}</div>`});
  if(T>0)r+=`<div class="you"><span><b>Você</b> · ${posTxt}</span><b>${fmt(T)} kg</b></div><small>Coluna da direita: diferença para o seu total (verde = abaixo de você).</small>`;
  return r+'</div>'}
 function calc(){
  const cat=catAtual(),c=D[chave()].cats[st.sx+'|'+cat],out=$('out');
  if(!c){out.innerHTML='<div class="panel muted">Sem dados para esta combinação.</div>';return}
- const A=parseFloat($('a').value)||0,B=parseFloat($('b').value)||0,C=parseFloat($('c').value)||0,T=A+B+C;
+ const lim=v=>{v=parseFloat(String(v).replace(',','.'));return isFinite(v)&&v>0?Math.min(v,700):0};const A=lim($('a').value),B=lim($('b').value),C=lim($('c').value),T=A+B+C;
  const desde=parseInt($('ano').value),ref=c.br||c,refN=c.br?'no Brasil':'no mundo';let h='';
  const vbr=c.br?filtra(c.br,desde):null;
  if(T>0){
