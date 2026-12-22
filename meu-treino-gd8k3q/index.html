@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1200">
-<script>(function(){var B="20261222-1200";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1330">
+<script>(function(){var B="20261222-1330";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -583,7 +583,13 @@ function ensureSim(w){if(SIMC[w])return SIMC[w];const o={};(WDATA[w]||[]).forEac
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|'+n]={kg:String(kg).replace('.',','),r:String(r),rpe:String(rpe).replace('.',','),ok:true};n++}});
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|obs']=SO[e[0]]||'Série tranquila, técnica boa.'}));SIMC[w]=o;return o}
 const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return !OTHER&&SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
-const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec',AKEY='857815ef8316380f4f4a09e8';
+const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec';let AKEY='';
+/* sessão da conta (a mesma do app da equipe), vence em 90 dias */
+function sesTk(){if(INAPP)return'';try{const j=JSON.parse(localStorage.getItem('rpe6tk')||'null'),m=j&&j.n==='Gabriel Duques'&&/^A1\.(\d{10})\./.exec(j.t||'');return m&&+m[1]*1000>Date.now()?j.t:''}catch(e){return''}}
+AKEY=sesTk();
+const semSes=()=>!INAPP&&!AKEY&&location.hostname.endsWith('rpe6.com.br');
+function sesFim(j){if(!INAPP&&j&&j.ok===false&&j.erro==='chave'){AKEY='';entrar();return true}return false}
+
 const SRC={};let LIVEW=[];const RM1=OTHER?{S:0,B:0,D:0}:{S:242.5,B:145,D:287.5};
 let Q={};try{Q=JSON.parse(localStorage.getItem('rpe6queue'))||{}}catch(e){}
 const IDBN='rpe6db';
@@ -598,10 +604,23 @@ function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1
  if(c==='obs')Q[qk]={t:stamp(),w,d:dd[0],e:ex,s:'',kg:'',r:'',rpe:'',ok:'',tp:'obs',o:String(v||''),id};
  else Q[qk]={t:stamp(),w,d:dd[0],e:ex,s:+c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:v.ok?'SIM':'',tp:'serie',o:(x=>x?'TROCA: '+x:'')(SUBN(a,b)),id};
  qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}
-async function flush(){const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);
- try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})});
+/* entrada na página avulsa: sem sessão, nada é enviado e as séries ficam guardadas no aparelho */
+let entNao=false;
+function entrar(){if(INAPP||entNao||document.getElementById('entbx')||(typeof DEMO!=='undefined'&&DEMO))return;
+ const m=document.createElement('div');m.id='entbx';m.setAttribute('role','dialog');m.setAttribute('aria-label','Entrar na conta');
+ m.innerHTML='<style>#entbx{position:fixed;inset:0;z-index:9999;background:#000c;display:grid;place-items:center;padding:18px}#entbx form{width:100%;max-width:360px;background:#141416;border:1px solid #ffffff24;border-radius:18px;padding:20px;color:#fff}#entbx h3{margin:0 0 6px;font-size:19px}#entbx p{margin:0 0 14px;color:#b9b9c0;font-size:14px;line-height:1.45}#entbx input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px;border-radius:12px;border:1px solid #ffffff2e;background:#0b0b0d;color:#fff;font-size:16px}#entbx button{width:100%;min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,#ea2530,#9d1018)}#entbx button+button{margin-top:8px;background:#ffffff14}#entbx .er{min-height:20px;margin:0 0 8px;color:#ff8a8f}</style><form><h3>Entre na sua conta</h3><p>Use o e-mail e a senha do app da equipe. Suas séries continuam guardadas neste aparelho e são enviadas depois que você entrar.</p><input type="email" name="email" autocomplete="username" placeholder="E-mail" required><input type="password" name="senha" autocomplete="current-password" placeholder="Senha" required><p class="er" role="alert"></p><button type="submit">Entrar</button><button type="button" id="entno">Voltar sem entrar</button></form>';
+ document.body.appendChild(m);const f=m.querySelector('form'),er=m.querySelector('.er'),b=f.querySelector('[type=submit]');
+ m.querySelector('#entno').onclick=()=>{entNao=true;m.remove()};
+ f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;er.textContent='';
+  try{const j=await(await fetch('https://script.google.com/macros/s/AKfycbyBIU-6acRaLYw68aJAIYsehKMYl3RMdAZQxX6RNm4udgix4ZDehFpmAx_32A5G9cpT/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'cl',e:f.email.value.trim(),x:f.senha.value})})).json();
+   if(j&&j.ok&&j.n!=='Gabriel Duques')er.textContent='Esta página é só do treinador. Use o app da equipe.';
+   else if(j&&j.ok&&j.t){localStorage.setItem('rpe6tk',JSON.stringify({n:j.n,t:j.t}));AKEY=j.t;m.remove();toast('Conta conectada');liveInit().then(()=>pull());flush();return}
+   else er.textContent=j&&j.e==='lock'?'Muitas tentativas. Aguarde 1 hora.':j&&j.e==='pend'?'Acesso ainda pendente.':'E-mail ou senha incorretos.'}catch(e){er.textContent='Sem conexão. Tente de novo.'}
+  b.disabled=false}}
+async function flush(){if(semSes()){entrar();return}const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);
+ try{const rp=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})}),rj=await rp.json();if(sesFim(rj))return;if(!rj.ok)throw new Error('gravar');
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000)}}
-async function pull(){try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(!j.ok)return;let ch=false;const last={};try{shRebuild(j.rows)}catch(e){}
+async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};try{shRebuild(j.rows)}catch(e){}
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
  Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='conq'){if(p[1]==='pr'){const q=p.slice(2).join('|').split('|');if(q.length>=3)try{localStorage.setItem('rpe6cq|pr|'+q[0]+'|'+q[1]+'|'+q[2].replace('.',','),'1')}catch(e){}}return}if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
@@ -874,7 +893,7 @@ function actTouch(k,v){const q=k.split('|');if(q[0]!=='rpe6tr'||q.length!==5||q[
 function showAuto(){const el=document.getElementById('asb');el.innerHTML='<h4>Treino iniciado às '+HM(SES.t0)+'</h4><p>Começou sozinho ao registrar a primeira série.</p><button class="bt" data-asx>Entendi</button><button class="bt" data-asu>Desfazer início</button>';el.hidden=false;clearTimeout(asT);asT=setTimeout(()=>{el.hidden=true},9000)}
 document.getElementById('asb').addEventListener('click',ev=>{const el=document.getElementById('asb');if(ev.target.closest('[data-asu]')){const k=SES?SES.w+'|'+SES.di:'';SES=null;sesSave();ACT=null;actSave();NOAUTO=k;try{sessionStorage.setItem('rpe6noauto',k)}catch(e){}finCancel();sesUi();wlSync();toast('Início desfeito')}el.hidden=true});
 async function finCancel(){const id=finId;finId=null;if(!id)return;try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
-async function finSched(){await finCancel();if(!osPerm||DEMO||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++finTk;
+async function finSched(){await finCancel();if(!osPerm||DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++finTk;
  try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+Math.round(THR()/1000)+'&t='+encodeURIComponent('Você já finalizou o treino?')+'&m='+encodeURIComponent('Abra o app para finalizar ou seguir treinando.'));const j=await r.json();if(j.ok&&j.id){if(tk!==finTk||!SES){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else finId=j.id}}catch(e){}}
 let finTk=0;
 function shAdd(o){SHL=SHL.filter(x=>!(x.d===o.d&&x.w===o.w&&x.di===o.di));SHL.push(o);shSave();shRender()}
@@ -940,7 +959,7 @@ function pushUi(){const b=document.getElementById('pushbtn'),t=document.getEleme
 document.getElementById('pushbtn').onclick=askPush;
 async function pushCancel(){const id=pushId;pushId=null;if(!id)return;try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
 let pushTk=0;
-async function pushSched(sec){await pushCancel();if(!osPerm||DEMO||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
+async function pushSched(sec){await pushCancel();if(!osPerm||DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
  let m='Hora da próxima série',c=RCTX;try{if(c){const e=D[c.a][4][c.b],ss=sets(e),nx=ss[c.c+1];if(nx){m=e[0]+': série '+(c.c+2)+' de '+ss.length+(nx.kg&&!/[-/]/.test(String(nx.kg))?' · '+nx.kg+' kg':'')+(nx.r?' × '+nx.r:'')}else m=e[0]+': última série feita. Próximo exercício.'}}catch(e){}
  try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+(sec+4)+'&t='+encodeURIComponent('Descanso encerrado')+'&m='+encodeURIComponent(m));const j=await r.json();if(j.ok&&j.id){if(tk!==pushTk||!tmE){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else pushId=j.id}}catch(e){}}
 wlSync();
@@ -1080,7 +1099,7 @@ function conv(L){const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1).toLowerCase
   const low=d.ex.some(e=>e.m==='S'||e.m==='D'||/hack|cadeira|leg press|panturrilha|flexora|extensora/i.test(e.n));
   const tags=d.tags.map((t,i)=>i?t.toLowerCase():cap(t));
   return[nm.slice(0,3),nm,off?'Day off':low?'Inferior':'Superior',tags.join(' e '),d.ex.map(e=>[e.n,e.m,e.eq,e.lines.map(l=>[String(l.s),String(l.r),String(l.kg),String(l.rpe)]),e.px||'',e.tag?cap(e.tag):'',e.ot||'',e.vd||'',e.dc||'',e.id||'',e.nc?1:0])]})}
-async function apiTreino(w,nc){const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):'')+(nc?'&nc=1':''));return r.json()}
+async function apiTreino(w,nc){if(semSes()){entrar();throw new Error('sessao')}const r=await fetch(API+'?a=treino&k='+AKEY+(w?'&w='+encodeURIComponent(w):'')+(nc?'&nc=1':''));const j=await r.json();sesFim(j);return j}
 
 function remapIds(w,nn){const nm={};nn.forEach((d,a)=>d[4].forEach((e,b)=>{if(e[9])nm[e[9]]=a+'|'+b}));if(!Object.keys(nm).length)return;
  const mk='rpe6ids|'+w;let om=null;try{om=JSON.parse(localStorage.getItem(mk)||'null')}catch(e){}
@@ -1210,7 +1229,7 @@ const PBT=[['ex','Exercício principal concluído: postar ou compartilhar'],['pr
 function avisosRender(){const el=document.getElementById('avs');if(!el)return;el.innerHTML=PBT.map(([k,t])=>'<label class="avr"><span>'+esc(t)+'</span><input type="checkbox" data-avk="'+k+'"'+(pbxOff(k)?'':' checked')+'></label>').join('')+'<label class="avr"><span>Lembrete se eu não treinar no horário habitual (push)</span><input type="checkbox" data-avlh'+(lhOn()?' checked':'')+'></label><button class="bt avb" data-avr>Restaurar todas as dicas</button>';
  el.onclick=e=>{const lh=e.target.closest('[data-avlh]');if(lh){try{localStorage.setItem('rpe6lh',lh.checked?'on':'off')}catch(x){}postEv({tp:'lembrete',x:lh.checked?'on':'off'});return}const c=e.target.closest('[data-avk]');if(c){try{localStorage.setItem('rpe6nb|'+c.dataset.avk,c.checked?'0':'1')}catch(x){}return}
   if(e.target.closest('[data-avr]')){try{Object.keys(localStorage).filter(k=>k.startsWith('rpe6nb|')||k.startsWith('rpe6nbs|')).forEach(k=>localStorage.removeItem(k))}catch(x){}avisosRender();toast('Dicas restauradas')}}}
-function postEv(ev){try{if(DEMO||!location.hostname.endsWith('rpe6.com.br'))return;fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,ev})}).catch(()=>{})}catch(e){}}
+function postEv(ev){try{if(DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,ev})}).catch(()=>{})}catch(e){}}
 function lhOn(){try{return localStorage.getItem('rpe6lh')!=='off'}catch(e){return true}}
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='wkt'){const w=wkGet();if((w.t||'').trim()||(w.c||[]).length)postEv({tp:'relato',w:WK,r:(w.c||[]).join('; '),x:w.t||''})}},true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#wkw')){const w=wkGet();postEv({tp:'relato',w:WK,r:(w.c||[]).join('; '),x:w.t||''})}},true);
@@ -1268,8 +1287,8 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
 /* ===== fonte de dados externa (ponte com o app da equipe) ===== */
 (function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;
  const F0=window.fetch.bind(window);let BR=(()=>{try{return window.frameElement&&frameElement.id==='trv'?true:null}catch(e){return null}})(),seq=0,probe=null;const W={};
- window.addEventListener('message',e=>{const d=e.data;if(!d||d.rpe6res==null)return;const w=W[d.rpe6res];if(w){delete W[d.rpe6res];w(d)}});
- function ask(msg,ms){return new Promise(res=>{const id='r'+(++seq)+'-'+Date.now();const t=setTimeout(()=>{delete W[id];res(null)},ms);W[id]=d=>{clearTimeout(t);res(d)};try{parent.postMessage(Object.assign({rpe6req:id},msg),'*')}catch(x){clearTimeout(t);delete W[id];res(null)}})}
+ window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(!d||d.rpe6res==null)return;const w=W[d.rpe6res];if(w){delete W[d.rpe6res];w(d)}});
+ function ask(msg,ms){return new Promise(res=>{const id='r'+(++seq)+'-'+Date.now();const t=setTimeout(()=>{delete W[id];res(null)},ms);W[id]=d=>{clearTimeout(t);res(d)};try{parent.postMessage(Object.assign({rpe6req:id},msg),location.origin)}catch(x){clearTimeout(t);delete W[id];res(null)}})}
  const jr=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
  async function via(msg){if(BR===false)return undefined;
   if(BR===null){const own=!probe;if(own)probe=ask(msg,3500).then(r=>{BR=!!r;return r});const r=await probe;if(own){probe=null;if(r)return r}if(BR===false)return undefined}
@@ -1277,7 +1296,7 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
  window.fetch=async function(u,o){const s=typeof u==='string'?u:(u&&u.url)||'';if(!s.startsWith(API))return F0(u,o);
   const q=s.slice(API.length),a=(/[?&]a=([^&]*)/.exec(q)||[])[1];
   if(o&&o.method==='POST'){let b={};try{b=JSON.parse(o.body)}catch(x){}
-   const r=await via({op:'gravar',rows:b.rows,ev:b.ev});if(r===undefined)return F0(u,o);if(!r.ok)throw new Error('gravar');return new Response('')}
+   const r=await via({op:'gravar',rows:b.rows,ev:b.ev?{tipo:b.ev.tp,semana:b.ev.w,dia:b.ev.dia,motivo:b.ev.r,texto:b.ev.x}:undefined});if(r===undefined)return F0(u,o);if(!r.ok)throw new Error('gravar');return jr({ok:true})}
   if(a==='treino'||a==='ler'){const w=(/[?&]w=([^&]*)/.exec(q)||[])[1],nc=/[?&]nc=1/.test(q);
    const r=await via({op:a,w:w?decodeURIComponent(w):'',nc:nc?1:0});if(r===undefined)return F0(u,o);return jr(r.ok?(r.d||{ok:false}):{ok:false,erro:r.erro||'ponte'})}
   if(a==='push'||a==='pushx'){if(BR===true)return jr({ok:false});return F0(u,o)}
