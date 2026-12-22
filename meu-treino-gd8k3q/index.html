@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1830">
-<script>(function(){var B="20261222-1830";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1445">
+<script>(function(){var B="20261222-1445";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -502,7 +502,7 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
  <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div><div class="aqn" id="aqn" hidden></div>
   <div class="aqv" id="aqv"></div>
   <label class="aqk">Carga da série principal (kg)<input id="aqk" inputmode="decimal" placeholder="ex.: 140"></label>
-  <div class="aqg" id="aqa" hidden style="margin-top:8px"><label>Repetições da série<input id="aqre" inputmode="numeric"></label><label>RPE prescrito<input id="aqrp" inputmode="decimal" placeholder="8"></label><label>Equipamento<select id="aqe"><option value="barra">Barra ou halter com anilhas</option><option value="pino">Polia ou máquina de pino</option><option value="anil">Máquina de anilhas (sem barra)</option></select></label><label id="aqsl">Pulo de carga (kg)<select id="aqs"><option>1</option><option>2,5</option><option>5</option><option>10</option></select></label></div>
+  <div class="aqg" id="aqa" hidden style="margin-top:8px"><label>Repetições da série<input id="aqre" inputmode="numeric"></label><label>RPE prescrito<input id="aqrp" inputmode="decimal" placeholder="8"></label><label>Equipamento<select id="aqe"><option value="barra">Barra ou halter com anilhas</option><option value="pino">Polia ou máquina de pino</option><option value="anil">Máquina de anilhas (sem barra)</option></select></label><label id="aqsl">Pulo de carga (kg)<select id="aqs"><option>1</option><option>2,5</option><option>5</option><option>10</option></select></label><div id="mqi" class="mqi" hidden></div></div>
   <small id="aqr" class="pzn"></small></div>
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
   <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
@@ -516,7 +516,7 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
 (function(){let CT='Gabriel Duques',ok=true;
  try{if(window.frameElement&&frameElement.id==='trv'){CT='';try{CT=(JSON.parse(localStorage.getItem('rpe6tk')||'null')||{}).n||''}catch(e){}
   if(!CT){const v=localStorage.getItem('rpe6me')||'';CT=v;try{const j=JSON.parse(v);CT=typeof j==='string'?j:''}catch(e){}}}}catch(e){}
- const RX=/^rpe6(?:(?:tr|act|aq|aqd|aqm|arc|bak|chg|cmp|cq|cqlv|cqsel|dg|eff|evq|exs2|ids|ks|kt|lh|miss|nb|nbs|prm|prmig|prq|queue|ses|sh|sim|sk|sub|trd|un|unx|wk|xs)(?:\||$)|(?:pk|pr|prs)\|)/;
+ const RX=/^rpe6(?:(?:tr|act|aq|aqd|aqm|arc|bak|chg|cmp|cq|cqlv|cqsel|dg|eff|evq|exs2|ids|ks|kt|lh|miss|mq|nb|nbs|prm|prmig|prq|queue|ses|sh|sim|sk|sub|trd|un|unx|wk|xs)(?:\||$)|(?:pk|pr|prs)\|)/;
  const mv=(a,b)=>{const v=localStorage.getItem(a);if(v===null)return;localStorage.setItem(b,v);localStorage.removeItem(a)};
  try{const ow=localStorage.getItem('rpe6own')||'Gabriel Duques';
   if(CT&&CT!==ow){const ks=Object.keys(localStorage).filter(k=>RX.test(k)).sort((a,b)=>(b==='rpe6queue')-(a==='rpe6queue'));
@@ -1446,7 +1446,7 @@ function renderAq(){
  $('aqm').innerHTML=ms.map(x=>`<option value="${x}">${fk(x)}</option>`).join('');$('aqm').value=String(AQS.menor);
  $('aqv').innerHTML=['S','B','D','O','A'].map(m=>`<button data-m="${m}" aria-pressed="${AQS.mov===m}">${AQN[m]}</button>`).join('');
  $('aqh').textContent='Anilhas: '+(AQS.tipo==='nao'?'25, 20, 10, 5, 4, 2, 1':'25, 20, 15, 10, 5, 2,5, 1,25')+' kg';
- $('aqk').value=AQS.kg;{const n=$('aqn'),on=AQS.ctx&&AQS.exn;n.hidden=!on;if(on)n.innerHTML='Exercício: <b>'+esc(AQS.exn)+'</b>'+(AQS.eqn?' · '+esc(AQS.eqn):'')}$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';$('aqe').value=AQS.ae||'pino';$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
+ $('aqk').value=AQS.kg;{const n=$('aqn'),on=AQS.ctx&&AQS.exn;n.hidden=!on;if(on)n.innerHTML='Exercício: <b>'+esc(AQS.exn)+'</b>'+(AQS.eqn?' · '+esc(AQS.eqn):'')}$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';mqFill();$('aqe').value=AQS.ae||'pino';mqInfo();$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
  const c=aqCalc();$('aqr').textContent=AQRM[AQS.mov]?'1RM atual de '+AQN[AQS.mov]+': '+fk(AQRM[AQS.mov])+' kg.':'';
  aqPaint()}
 ['aqt','aqM','aqm','aqb'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{const k={aqt:'tipo',aqM:'maior',aqm:'menor',aqb:'bar'}[id];AQS[k]=e.target.value;aqSave();renderAq()}));
@@ -1458,7 +1458,7 @@ day.addEventListener('click',ev=>{const w=ev.target.closest('[data-wu]');if(!w)r
  if(kgv!=null&&e[1]!=='A')kgv=Math.round(kgv/2.5)*2.5;
  AQS.mov=e[1];AQS.kg=kgv!=null?String(kgv).replace('.',','):'';AQS.re=String(avgr(String(l[1]||'').split(/[-/]/)[0])||'');AQS.rp=String(l[3]||'').replace('.',',');{const q=String(e[2]||'').toLowerCase();if(e[1]==='A'||e[1]==='O')AQS.ae=/barra|halter/.test(q)?'barra':'pino'}{const M=aqMem()[e[0]];if(M){AQS.ae=M.ae;AQS.as=M.as}}AQS.ctx={w:WK,di:a,ei:b};AQS.exn=SUBN(a,b)||e[0];AQS.eqn=e[2]||'';AQFROM=true;aqSave();goSec('aq')});
 document.getElementById('aqre').addEventListener('input',e=>{AQS.re=e.target.value;aqSave();aqPaint()});document.getElementById('aqrp').addEventListener('input',e=>{AQS.rp=e.target.value;aqSave();aqPaint()});
-document.getElementById('aqe').addEventListener('change',e=>{AQS.ae=e.target.value;aqSave();aqMemSave();renderAq()});document.getElementById('aqs').addEventListener('change',e=>{AQS.as=e.target.value;aqSave();aqMemSave();aqPaint()});
+document.getElementById('aqe').addEventListener('change',e=>{if(e.target.value==='new'){e.target.value=AQS.ae||'pino';mqOpen();return}AQS.ae=e.target.value;aqSave();aqMemSave();renderAq()});document.getElementById('aqs').addEventListener('change',e=>{AQS.as=e.target.value;aqSave();aqMemSave();aqPaint()});
 document.getElementById('aqx').onclick=()=>goSec('treino');
 function aqMem(){try{return JSON.parse(localStorage.getItem('rpe6aqm')||'{}')}catch(e){return{}}}
 function aqMemSave(){if(!AQS.exn)return;const m=aqMem();m[AQS.exn]={ae:AQS.ae,as:AQS.as};try{localStorage.setItem('rpe6aqm',JSON.stringify(m))}catch(e){}}
@@ -1466,10 +1466,49 @@ function aqKey(){const c=AQS.ctx;return c?'rpe6aqd|'+c.w+'|'+c.di+'|'+c.ei:null}
 function aqDone(){try{return JSON.parse(localStorage.getItem(aqKey())||'[]')}catch(e){return[]}}
 function aqPaint(){aqPaint0();const k=aqKey();if(!k)return;const d=aqDone();document.querySelectorAll('#aqo .aql:not(.pr)').forEach((r,i)=>{r.classList.toggle('dn',d.includes(i));const b=document.createElement('button');b.className='aqd';b.dataset.i=i;b.setAttribute('aria-label','Marcar série de aquecimento como feita');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';r.appendChild(b)})}
 document.getElementById('aqo').addEventListener('click',e=>{const b=e.target.closest('.aqd');if(!b)return;const k=aqKey();if(!k)return;let d=aqDone();const i=+b.dataset.i;d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);try{localStorage.setItem(k,JSON.stringify(d))}catch(x){}aqPaint()});
+
+/* ===== Máquinas salvas (pesos próprios, por aluno) ===== */
+function mqAll(){try{return JSON.parse(localStorage.getItem('rpe6mq')||'[]')}catch(e){return[]}}
+function mqPut(a){try{localStorage.setItem('rpe6mq',JSON.stringify(a));return true}catch(e){return false}}
+function mqGet(id){return mqAll().find(m=>m.id===id)}
+function mqFill(){const s=document.getElementById('aqe');if(!s)return;s.querySelectorAll('.mqo').forEach(o=>o.remove());const a=mqAll();
+ if(String(AQS.ae||'').startsWith('mq:')&&!a.some(m=>'mq:'+m.id===AQS.ae)){AQS.ae='pino';aqSave()}
+ if(a.length){const g=document.createElement('optgroup');g.className='mqo';g.label='Minhas máquinas';a.forEach(m=>{const o=document.createElement('option');o.value='mq:'+m.id;o.textContent=m.nome;g.appendChild(o)});s.appendChild(g)}
+ const n=document.createElement('option');n.className='mqo';n.value='new';n.textContent='+ Criar máquina com pesos próprios';s.appendChild(n)}
+function mqInfo(){const b=document.getElementById('mqi');if(!b)return;const m=String(AQS.ae||'').startsWith('mq:')?mqGet(AQS.ae.slice(3)):null;
+ if(!m){b.hidden=true;b.innerHTML='';return}
+ b.hidden=false;b.innerHTML=(m.f?'<img src="'+m.f+'" alt="Foto da máquina">':'')+'<div><b>'+esc(m.nome)+'</b><small>'+m.v.map(fk).join(' · ')+' '+m.un+'</small><button type="button" id="mqed">Editar máquina</button></div>';
+ document.getElementById('mqed').onclick=()=>mqOpen(m.id);const im=b.querySelector('img');if(im)im.onclick=()=>b.classList.toggle('big')}
+function mqPaint(o,kg,re,rp,p,ae){const m=mqGet(ae.slice(3));if(!m||!m.v.length){o.innerHTML='<p class="pzn">Máquina sem pesos. Toque em Editar máquina.</p>';return}
+ const f=m.un==='lb'?0.45359237:1,st=m.v.map(x=>({u:x,kg:x*f})),near=t=>st.reduce((a,b)=>Math.abs(b.kg-t)<Math.abs(a.kg-t)?b:a);
+ const fmt=s=>m.un==='lb'?fk(s.u)+' lb <span class="sa">('+fk(Math.round(s.kg*10)/10)+' kg)</span>':fk(s.u)+' kg';
+ const wk=near(kg),rows=kg<=12?[[0.6,6]]:[[0.5,8],[0.75,4]],seen=[];let h='',i=0;
+ rows.forEach(q=>{const s=near(kg*q[0]);if(s.u>=wk.u||seen.includes(s.u))return;seen.push(s.u);i++;h+='<div class="aql"><b>'+i+'ª</b><span>'+fmt(s)+' × '+q[1]+'</span><em>'+Math.round(q[0]*100)+'% da carga de trabalho (degrau mais próximo da máquina)</em></div>'});
+ if(!h)h='<p class="pzn">A carga de trabalho já é o menor peso desta máquina. Faça uma série de adaptação leve, com menos esforço.</p>';
+ o.innerHTML=h+'<div class="aql pr"><b>Série</b><span>'+fmt(wk)+' × '+fk(re)+' · RPE '+fk(rp)+'</span><em>'+(Math.abs(wk.kg-kg)>0.05?'Carga prescrita '+fk(kg)+' kg; este é o degrau mais próximo. ':'')+(p?fk(re)+' reps no RPE '+fk(rp)+' equivale a cerca de '+Math.round(p)+'% do 1RM estimado deste exercício.':'')+'</em></div>'}
+function mqImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
+function mqOpen(id){const m=id?mqGet(id):null;let foto=m&&m.f?m.f:'';const d=document.createElement('div');d.className='mqd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML='<div class="mqb"><h3>'+(m?'Editar máquina':'Nova máquina')+'</h3><p>Fica salva só para você, com o nome que escolher. As máquinas comuns (pulo de 1, 2,5, 5 ou 10 kg) continuam no padrão.</p>'
+ +'<label>Nome<input id="mqn" maxlength="40" placeholder="Ex.: Polia da academia X" value="'+esc(m?m.nome:'')+'"></label>'
+ +'<label>Unidade<select id="mqu"><option value="kg">kg</option><option value="lb"'+(m&&m.un==='lb'?' selected':'')+'>libras (lb)</option></select></label>'
+ +'<label>Pesos do pino, em ordem<textarea id="mqv" rows="3" placeholder="Ex.: 36 42 47 53 59">'+esc(m?m.v.map(fk).join(' '):'')+'</textarea></label><small>Separe por espaço. Decimal com vírgula (2,5).</small>'
+ +'<div class="mqf"><img id="mqp" alt="Foto dos pesos"'+(foto?' src="'+foto+'"':' hidden')+'><label class="mqbtn">Tirar ou escolher foto dos pesos<input id="mqf" type="file" accept="image/*" hidden></label></div>'
+ +'<div class="mqe" id="mqe"></div><div class="mqa"><button type="button" id="mqs" class="mqs">Salvar máquina</button>'+(m?'<button type="button" id="mqx2" class="mqr">Excluir</button>':'')+'<button type="button" id="mqc">Cancelar</button></div></div>';
+ document.body.appendChild(d);const q=x=>d.querySelector(x),er=t=>{q('#mqe').textContent=t};
+ q('#mqc').onclick=()=>d.remove();
+ q('#mqf').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{foto=await mqImg(f);const im=q('#mqp');im.src=foto;im.hidden=false}catch(x){er('Não foi possível usar essa foto.')}};
+ q('#mqs').onclick=()=>{const nome=q('#mqn').value.trim(),un=q('#mqu').value,v=[...new Set(q('#mqv').value.split(/[;\s]+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0&&x<1000))].sort((a,b)=>a-b);
+  if(!nome){er('Dê um nome para a máquina.');return}if(v.length<2){er('Digite pelo menos 2 pesos, separados por espaço.');return}
+  const a=mqAll(),o={id:m?m.id:'m'+Date.now().toString(36),nome,un,v,f:foto},i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);
+  if(!mqPut(a)){o.f='';if(!mqPut(a)){er('Sem espaço no aparelho para salvar.');return}}
+  AQS.ae='mq:'+o.id;aqSave();aqMemSave();d.remove();renderAq()};
+ const x2=q('#mqx2');if(x2)x2.onclick=()=>{if(!x2.dataset.c){x2.dataset.c='1';x2.textContent='Toque de novo para excluir';setTimeout(()=>{x2.dataset.c='';x2.textContent='Excluir'},4000);return}
+  mqPut(mqAll().filter(x=>x.id!==m.id));if(AQS.ae==='mq:'+m.id){AQS.ae='pino';aqSave()}d.remove();renderAq()}}
+(function(){const st=document.createElement('style');st.textContent='.mqi{grid-column:1/-1;display:flex;gap:10px;align-items:center;border:1px solid #ffffff2e;border-radius:12px;padding:8px;background:linear-gradient(160deg,#2a0a0d,#541016)}.mqi img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none}.mqi.big{flex-direction:column;align-items:stretch}.mqi.big img{width:100%;height:auto;max-height:70vh}.mqi small{display:block;color:#d6d6da;margin:2px 0 6px}.mqi button{padding:7px 10px;border-radius:10px;border:1px solid #ffffff44;background:#00000066;color:#fff;font-weight:700}.mqd{position:fixed;inset:0;z-index:200;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}.mqb{width:min(94vw,380px);max-height:94vh;overflow:auto;border-radius:18px;padding:18px;background:linear-gradient(160deg,#0b0b0d,#2a0507);border:2px solid #b3121a;color:#fff}.mqb h3{margin:0 0 6px}.mqb p,.mqb small{font-size:13px;color:#d8d8de;margin:0 0 10px;display:block}.mqb label{display:block;font-size:13px;margin:8px 0}.mqb input,.mqb select,.mqb textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:11px;border-radius:10px;border:1px solid #ffffff44;background:#000;color:#fff;font-size:16px}.mqf{margin:10px 0}.mqf img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px}.mqbtn{padding:11px;border-radius:10px;border:1px solid #ffffff44;background:#ffffff14;text-align:center;font-weight:700;cursor:pointer}.mqe{min-height:18px;color:#ff8a7c;font-size:13px;margin:6px 0}.mqa{display:flex;flex-direction:column;gap:6px}.mqa button{padding:13px;border-radius:12px;border:0;font-weight:800;font-size:15px;background:#ffffff14;color:#fff}.mqa .mqs{background:linear-gradient(135deg,#8e0f16,#d3171f)}.mqa .mqr{background:#4a1014}';document.head.appendChild(st)})();
 function syncAq(){const x=document.getElementById('aqx');if(x)x.hidden=!(AQFROM&&sec==='aq')}
 function aqPaint0(){const o=document.getElementById('aqo');
  if(AQS.mov==='A'){const kg=num(AQS.kg),re=num(AQS.re),rp=num(AQS.rp)||8;if(!kg||!re){o.innerHTML='<p class="pzn">Informe a carga e as repetições da série de trabalho.</p>';return}
-  const ae=AQS.ae||'pino',st=num(AQS.as)||5,bar=+AQS.bar,p=pct(Math.min(16,Math.max(1,Math.round(re))),rp);
+  const ae=AQS.ae||'pino',st=num(AQS.as)||5,bar=+AQS.bar,p=pct(Math.min(16,Math.max(1,Math.round(re))),rp);if(String(ae).startsWith('mq:')){mqPaint(o,kg,re,rp,p,ae);return}
   const g=AQS.tipo==='nao'?(+AQS.menor>=2?2:+AQS.menor>=1?1:0.5):(+AQS.menor>=2.5?2.5:+AQS.menor>=1.25?1.25:0.5);
   const m=ae==='pino'?st:2*g,lo=ae==='barra'?bar:m,r=x=>Math.max(lo,Math.round(x/m)*m),rows=kg<=12&&ae!=='barra'?[[0.6,6]]:[[0.5,8],[0.75,4]];
   o.innerHTML=rows.map((q,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r(kg*q[0]))} kg × ${q[1]}</span><em>${Math.round(q[0]*100)}% da carga de trabalho${ae==='barra'?' (peso total, com a barra)':ae==='anil'?' (só anilhas)':''}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(kg)} kg × ${fk(re)} · RPE ${fk(rp)}</span><em>${p?fk(re)+' reps no RPE '+fk(rp)+' equivale a cerca de '+Math.round(p)+'% do 1RM estimado deste exercício.':''}</em></div>`;return}
