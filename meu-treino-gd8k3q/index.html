@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1620">
-<script>(function(){var B="20261222-1620";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1650">
+<script>(function(){var B="20261222-1650";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -890,8 +890,8 @@ function sesUi(){const q=Object.keys(Q).length,on=navigator.onLine!==false,q0=Ob
 setInterval(sesUi,1000);sesUi();
 
 /* barras fixas seguem a área visível (iPhone: teclado e barras do Safari) */
-(function(){const vv=window.visualViewport,r=document.documentElement;function f(){if(!vv)return;const o=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));r.style.setProperty('--vvo',o+'px');r.classList.toggle('kb',o>120)}
- if(vv){vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}f();
+(function(){const vv=window.visualViewport,r=document.documentElement;function f(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(emb){r.style.setProperty('--vvo','0px');const a=document.activeElement;r.classList.toggle('kb',!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));return}if(!vv)return;const o=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));r.style.setProperty('--vvo',o+'px');r.classList.toggle('kb',o>120)}
+ if(vv){vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}f();document.addEventListener('focusin',()=>setTimeout(f,50));try{if(window.parent!==window){const st=document.createElement('style');st.textContent='html,body{overscroll-behavior-y:none}';document.head.appendChild(st)}}catch(e){}
  document.addEventListener('focusout',()=>{[60,300,800].forEach(t=>setTimeout(()=>{f();scrollBy(0,1);scrollBy(0,-1)},t))});
  window.addEventListener('orientationchange',()=>setTimeout(f,300));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(f,100)})})();
 /* sessão automática, correção e finalização esquecida */
