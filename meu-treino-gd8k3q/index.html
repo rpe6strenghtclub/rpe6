@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-0610">
-<script>(function(){var B="20261222-0610";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-0700">
+<script>(function(){var B="20261222-0700";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1253,6 +1253,24 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}cons
    if(e.target.closest('[data-xfin]')){finGo(cb);return}
    if(e.target.closest('[data-xrx]')||e.target===el)xrClose()}};
  draw()}
+/* ===== fonte de dados externa (ponte com o app da equipe) ===== */
+(function(){let emb=false;try{emb=window.parent!==window}catch(e){emb=true}if(!emb)return;
+ const F0=window.fetch.bind(window);let BR=null,seq=0,probe=null;const W={};
+ window.addEventListener('message',e=>{const d=e.data;if(!d||d.rpe6res==null)return;const w=W[d.rpe6res];if(w){delete W[d.rpe6res];w(d)}});
+ function ask(msg,ms){return new Promise(res=>{const id='r'+(++seq)+'-'+Date.now();const t=setTimeout(()=>{delete W[id];res(null)},ms);W[id]=d=>{clearTimeout(t);res(d)};try{parent.postMessage(Object.assign({rpe6req:id},msg),'*')}catch(x){clearTimeout(t);delete W[id];res(null)}})}
+ const jr=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
+ async function via(msg){if(BR===false)return undefined;
+  if(BR===null){const own=!probe;if(own)probe=ask(msg,3500).then(r=>{BR=!!r;return r});const r=await probe;if(own){probe=null;if(r)return r}if(BR===false)return undefined}
+  const r=await ask(msg,25000);if(!r)throw new Error('sem resposta do app');return r}
+ window.fetch=async function(u,o){const s=typeof u==='string'?u:(u&&u.url)||'';if(!s.startsWith(API))return F0(u,o);
+  const q=s.slice(API.length),a=(/[?&]a=([^&]*)/.exec(q)||[])[1];
+  if(o&&o.method==='POST'){let b={};try{b=JSON.parse(o.body)}catch(x){}
+   const r=await via({op:'gravar',rows:b.rows,ev:b.ev});if(r===undefined)return F0(u,o);if(!r.ok)throw new Error('gravar');return new Response('')}
+  if(a==='treino'||a==='ler'){const w=(/[?&]w=([^&]*)/.exec(q)||[])[1],nc=/[?&]nc=1/.test(q);
+   const r=await via({op:a,w:w?decodeURIComponent(w):'',nc:nc?1:0});if(r===undefined)return F0(u,o);return jr(r.ok?(r.d||{ok:false}):{ok:false,erro:r.erro||'ponte'})}
+  if(a==='push'||a==='pushx'){if(BR===true)return jr({ok:false});return F0(u,o)}
+  return F0(u,o)};
+ window.rpe6Ponte=()=>BR})();
 /* ===== conquistas: confete, tela de conquista, barras de progresso e eventos ===== */
 (function(){
 const NV=['Recruta','Iniciante','Intermediário','Avançado','Elite','Olimpo'],NC=['#7d8794','#6bb6ff','#4fd18b','#f0c24a','#ff9f43','#c78bff'];
