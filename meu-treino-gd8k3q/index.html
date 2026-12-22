@@ -673,12 +673,13 @@ const tabs=document.getElementById('tabs'),day=document.getElementById('day'),hj
 function stats(di){let t=0,d=0,ton=0;D[di][4].forEach((e,ei)=>sets(e).forEach((s,si)=>{if(skE(di,ei)||skS(di,ei,si))return;t++;const v=get(K(di,ei,si));if(v&&v.ok){d++;const kg=num(v.kg??s.kg),r=num(v.r??s.r);if(kg&&r)ton+=kg*r}}));return{t,d,ton}}
 const E1MAX=10,COMPN=/^(Bench Press|High Bar Squat|Low Bar Squat|Sumo Deadlift|Conventional Deadlift)$/i;
 function epley(kg,r){return r<=1?kg:kg*(1+r/30)}
+function e1Of(kg,r,rpe){const rp=+rpe;if(rp>=6&&rp<=10&&r>=1&&r<=E1MAX){const p=pct(r,rp);if(p)return kg/(p/100)}return epley(kg,r)}
 function e1x(di,ei){const e=D[di][4][ei];if(!['S','B','D','O'].includes(e[1]))return{na:1};
  let best=null,done=0,hi=0,nokg=0,nor=0;
  sets(e).forEach((s,si)=>{const v=get(K(di,ei,si))||{};if(!v.ok)return;done++;
   const kg=num(v.kg)||(/[-/]/.test(String(s.kg))?null:num(s.kg)),r=num(v.r),rp=num(v.rpe);
   if(!kg||kg<=0){nokg++;return}if(!r||r<1){nor++;return}if(r>E1MAX){hi++;return}
-  const x=epley(kg,r);if(!best||x>best.x)best={x,si,kg,r,rpe:rp}});
+  const x=e1Of(kg,r,rp);if(!best||x>best.x)best={x,si,kg,r,rpe:rp}});
  if(best)return best;
  if(!done)return{why:'wait'};
  if(hi)return{why:'As séries feitas passam de '+E1MAX+' repetições. Acima disso o Epley deixa de ser confiável.'};
@@ -722,7 +723,8 @@ function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
 function fimDia(){try{return !!horReg(cur)&&dayStat(WK,cur).k==='dn'}catch(e){return false}}
 function verResumo(di){const x=horReg(di);if(x)summary(x,'',true);else horOpen(di)}
 function horReg(di){try{const L=SHL.filter(x=>x.w===WK&&x.di===di);return L[L.length-1]||null}catch(e){return null}}
-function horHtml(di){let ses=null;try{ses=SES}catch(e){}if(DEMO)return'';if(ses&&ses.w===WK&&ses.di===di)return'<div class="shd hor"><button data-hor="'+di+'">Começou às '+HM(ses.t0)+' · Ajustar</button></div>';
+function horHtml(di){return horHtml0(di)+(window.cqHtml?window.cqHtml():'')}
+function horHtml0(di){let ses=null;try{ses=SES}catch(e){}if(DEMO)return'';if(ses&&ses.w===WK&&ses.di===di)return'<div class="shd hor"><button data-hor="'+di+'">Começou às '+HM(ses.t0)+' · Ajustar</button></div>';
  const x=horReg(di);if(x)return'<div class="shd hor"><button data-ver="'+di+'">Ver resumo e compartilhar</button></div><div class="shd hor"><button data-hor="'+di+'">Horário: '+HM(x.t0)+' a '+HM(x.t1)+' · Editar</button></div>';
  return stats(di).d?'<div class="shd hor"><button data-hor="'+di+'">Informar início e fim do treino</button></div>':''}
 function horOpen(di){if(SES&&SES.w===WK&&SES.di===di){startAdj();return}const x=horReg(di);let base;if(x)base=x.t0;else{const p=WK.split('/').map(Number),g=dgGet(WK,di);base=new Date(2000+p[2],p[1]-1,p[0]+(g===null?di:g),12).getTime()}
@@ -1056,7 +1058,7 @@ wlSync();
 /* e1RM por movimento */
 function renderEvx(){const el=document.getElementById('evx');if(!el)return;const wk=[...new Set(H().map(h=>h.w))].sort((a,b)=>wkIdx(a)-wkIdx(b));
  const mv=[['S','Agachamento',C.S,null],['B','Supino',C.B,OTHER?null:150],['D','Terra',C.D,OTHER?null:300]],P={};let html='';
- mv.forEach(([m,nm,col,goal])=>{const pts=[];wk.forEach(w=>{let best=null;H().forEach(h=>{if(h.w===w&&h.m===m&&COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.r<=E1MAX){const x=epley(h.kg,h.r);if(best==null||x>best)best=x}});if(best)pts.push([w,best])});P[m]=pts;
+ mv.forEach(([m,nm,col,goal])=>{const pts=[];wk.forEach(w=>{let best=null;H().forEach(h=>{if(h.w===w&&h.m===m&&COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.r<=E1MAX){const x=e1Of(h.kg,h.r,h.rpe);if(best==null||x>best)best=x}});if(best)pts.push([w,best])});P[m]=pts;
   html+=`<div class="evm"><div class="evh"><b style="color:${col}">${nm}</b><small>1RM atual ${br(RM1[m])} kg${goal?' · meta '+goal+' kg':''}</small></div>`+(pts.length>=2?`<svg id="evx-${m}" class="ch" role="img" aria-label="e1RM de ${nm}"></svg>`:`<p class="pzn">${pts.length?'Melhor e1RM registrada: '+br(pts[0][1])+' kg ('+esc(pts[0][0])+'). A curva aparece com a segunda semana.':'Sem séries de até '+E1MAX+' repetições registradas neste movimento.'}</p>`)+'</div>'});
  el.innerHTML=html;
  mv.forEach(([m,nm,col,goal])=>{const pts=P[m],svg=document.getElementById('evx-'+m);if(!svg)return;const vs=pts.map(x=>x[1]);const mn=Math.floor((Math.min(RM1[m],...vs)-10)/10)*10,mx=Math.ceil((Math.max(goal||0,...vs)+5)/10)*10;
@@ -1422,7 +1424,7 @@ const NV=['Recruta','Iniciante','Intermediário','Avançado','Elite','Olimpo'],N
 const TH=[[0,0,0],[120,70,150],[160,100,200],[180,120,225],[200,140,250],[250,180,300]],MV={S:['Agachamento',0],B:['Supino',1],D:['Terra',2]};
 const lvOf=(m,v)=>{let r=0;for(let i=1;i<6;i++)if(v>=TH[i][MV[m][1]])r=i;return r};
 const rd=x=>Math.round(x*10)/10;
-function est(m){let b=RM1[m]||0;try{H().forEach(h=>{if(h.m===m&&COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.r<=E1MAX){const x=epley(h.kg,h.r);if(x>b)b=x}})}catch(e){}return b}
+function est(m){let b=RM1[m]||0;try{H().forEach(h=>{if(h.m===m&&COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.r<=E1MAX){const x=e1Of(h.kg,h.r,h.rpe);if(x>b)b=x}})}catch(e){}return b}
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function rec(tipo,chave,mov,kg,reps,txt){if(typeof DEMO!=='undefined'&&DEMO)return;const id='conq|'+tipo+'|'+chave;Q[id]={t:stamp(),w:'',d:'',e:mov,s:tipo,kg:kg!=null?String(kg).replace('.',','):'',r:reps!=null?String(reps):'',rpe:'',ok:'',tp:'conq',o:txt,id};qsave();clearTimeout(qT);qT=setTimeout(flush,2000)}
 /* confete */
@@ -1440,7 +1442,13 @@ document.addEventListener('click',async ev=>{const el=document.getElementById('c
  if(ev.target.closest('[data-cqx]')){fecha();return}
  const be=ev.target.closest('[data-cqe]');if(be){const q=JSON.parse(el.dataset.q||'{}');be.disabled=true;be.textContent='Enviando...';const r=await prEnviar(q.send);if(r===true){toast('Enviado para a equipe');fecha()}else{be.disabled=false;be.textContent='Enviar para a equipe';toast(r)}return}
  if(ev.target.closest('[data-cqs]')){const q=JSON.parse(el.dataset.q||'{}');try{await document.fonts.ready}catch(e){}const[cv,c]=stBase(q.k);c.textAlign='center';c.fillStyle=q.c;stFit(c,q.t.toUpperCase(),150,900);c.fillText(q.t.toUpperCase(),SW/2,820);c.fillStyle='#fff';stFit(c,q.n,100,900);c.fillText(q.n,SW/2,960);c.fillStyle='#b9b9be';c.font='500 48px Inter, sans-serif';if(q.d)stWrap(c,q.d,SW/2,1060,900,64,3);fecha();stShow(cv,'rpe6-conquista-'+DKEY(Date.now()))}});
-function conquista(q){FILA.push(q);prox()}
+function cqLog(q){if(q.re)return;try{const L=JSON.parse(LS('rpe6cqlog')||'[]');L.push({q,t:Date.now()});SS('rpe6cqlog',JSON.stringify(L.slice(-40)))}catch(e){}}
+function conquista(q){cqLog(q);FILA.push(q);prox()}
+window.cqHtml=function(){try{return JSON.parse(LS('rpe6cqlog')||'[]').length?'<div class="shd hor"><button data-cql>Minhas conquistas e PRs</button></div>':''}catch(e){return''}};
+function cqLista(){let el=document.getElementById('cql');if(!el){el=document.createElement('div');el.id='cql';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.style.cssText='position:fixed;inset:0;z-index:250;background:#000d;display:grid;place-items:center;padding:16px';document.body.appendChild(el)}
+ let L=[];try{L=JSON.parse(LS('rpe6cqlog')||'[]')}catch(e){}L=L.slice().reverse();
+ el.innerHTML='<div style="width:100%;max-width:420px;max-height:80vh;overflow:auto;background:#101012;border:1px solid #6b1218;border-radius:16px;padding:16px;text-align:left"><h3 style="margin:0 0 10px;color:#fff;font:700 18px Oswald,Inter">Minhas conquistas e PRs</h3>'+(L.length?L.map((x,i)=>{const d=new Date(x.t),q=x.q;return '<div style="padding:10px 0;border-top:1px solid #2a1114"><small style="color:#8d8d94">'+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+esc(q.k)+'</small><div style="color:#fff;font-weight:700">'+esc(q.t)+' · '+esc(q.n)+'</div>'+(q.d?'<div style="color:#d6d6dc;font-size:13px">'+esc(q.d)+'</div>':'')+'<button class="bt go" style="margin-top:6px" data-cqv="'+i+'">Ver de novo, enviar ou compartilhar</button></div>'}).join(''):'<p style="color:#d6d6dc">Nenhuma ainda.</p>')+'<button class="bt" style="margin-top:10px;width:100%" data-cqlx>Fechar</button></div>';el.hidden=false;el._L=L}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-cql]')){cqLista();return}const el=document.getElementById('cql');if(!el||el.hidden)return;if(ev.target.closest('[data-cqlx]')||ev.target===el){el.hidden=true;return}const v=ev.target.closest('[data-cqv]');if(v){const x=el._L[+v.dataset.cqv];if(x){el.hidden=true;conquista(Object.assign({},x.q,{re:1}))}}});
 /* PR */
 const _pt=prToast;prToast=function(t){_pt(t);const m=/^PR em (.+?): ([\d.,]+) kg × (\d+)/.exec(t);if(!m)return;const kgn=m[2],r=+m[3];
  if(LS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn))return;SS('rpe6cq|pr|'+m[1]+'|'+r+'|'+kgn,'1');
