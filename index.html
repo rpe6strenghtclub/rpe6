@@ -734,12 +734,12 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <div class="fedblock"><h3>Vamos conversar sobre o seu evento</h3><p class="muted" style="max-width:700px">Tem uma academia, empresa, festival ou ação esportiva e quer levar um evento de força para ela? Vamos construir juntos o próximo grande evento do Vale do Paraíba.</p><form class="lead-form" id="evform" novalidate>
 <h3>Quero produzir um evento</h3>
 <p class="muted">Conte como imagina o seu evento. As respostas vão na sua mensagem de WhatsApp para o Gabriel, e ele responde com o melhor caminho. Preencha o que souber, o resto a gente conversa.</p>
-<label>Seu nome<input name="nome" autocomplete="name" required></label>
-<label>Qual é a sua função?<input name="papel" placeholder="Ex.: dono da academia, organizador, representante da equipe" required></label>
-<label>O que o evento vai representar?<input name="rep" placeholder="Ex.: uma academia, uma equipe, um projeto, uma empresa" required></label>
-<label>Nome do evento <span class="opt">(se já tiver)</span><input name="nomeev" placeholder="Ex.: Copa da minha academia"></label>
-<label>Cidade do evento<input name="cidade" required></label>
-<label>Local <span class="opt">(opcional)</span><input name="local" placeholder="Ex.: ginásio, academia, espaço de eventos. Ou: ainda estou procurando"></label>
+<label>Seu nome<input maxlength="120" name="nome" autocomplete="name" required></label>
+<label>Qual é a sua função?<input maxlength="120" name="papel" placeholder="Ex.: dono da academia, organizador, representante da equipe" required></label>
+<label>O que o evento vai representar?<input maxlength="120" name="rep" placeholder="Ex.: uma academia, uma equipe, um projeto, uma empresa" required></label>
+<label>Nome do evento <span class="opt">(se já tiver)</span><input maxlength="120" name="nomeev" placeholder="Ex.: Copa da minha academia"></label>
+<label>Cidade do evento<input maxlength="120" name="cidade" required></label>
+<label>Local <span class="opt">(opcional)</span><input maxlength="120" name="local" placeholder="Ex.: ginásio, academia, espaço de eventos. Ou: ainda estou procurando"></label>
 <label>Que tipo de evento você quer fazer?<select name="mod"><option value="">Escolha uma opção</option><option>Powerlifting completo (agachamento, supino e terra)</option><option>Supino e terra</option><option>Somente supino</option><option>Somente terra</option><option>Somente agachamento</option><option>Ainda não sei, quero orientação</option></select></label>
 <label>Você já organizou algum evento? <span class="opt">(opcional)</span><select name="exp"><option value="">Escolha uma opção</option><option>Sim, com a RPE6</option><option>Sim, por conta própria ou com outra equipe</option><option>Não, será o primeiro</option></select></label>
 <fieldset><legend>O que você precisa da equipe? <span class="opt">(marque quantos quiser)</span></legend>
@@ -750,10 +750,10 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <label class="chk"><input type="checkbox" name="n" value="Divulgação do evento"> Divulgação do evento</label>
 <label class="chk"><input type="checkbox" name="n" value="Ainda não sei, quero orientação"> Ainda não sei, quero orientação</label>
 </fieldset>
-<label>Data prevista <span class="opt">(opcional)</span><input name="data" placeholder="Ex.: março de 2027"></label>
+<label>Data prevista <span class="opt">(opcional)</span><input maxlength="120" name="data" placeholder="Ex.: março de 2027"></label>
 <label>Quantos atletas você espera? <span class="opt">(opcional)</span><select name="atletas"><option value="">Não sei ainda</option><option>Até 30</option><option>De 30 a 60</option><option>Mais de 60</option></select></label>
 <label>Já tem patrocínio ou orçamento definido? <span class="opt">(opcional)</span><select name="verba"><option value="">Escolha uma opção</option><option>Sim</option><option>Ainda estou vendo</option><option>Ainda não</option></select></label>
-<label>Quer contar mais alguma coisa? <span class="opt">(opcional)</span><textarea name="mais" rows="3"></textarea></label>
+<label>Quer contar mais alguma coisa? <span class="opt">(opcional)</span><textarea maxlength="600" name="mais" rows="3"></textarea></label>
 <button class="btn" type="submit">Enviar pelo WhatsApp</button>
 <p class="err" role="alert" hidden>Preencha o seu nome, a sua função, o que o evento vai representar e a cidade.</p>
 </form><div class="row"><a class="btn ghost" href="https://www.instagram.com/rpe6.strengthclub">Instagram da equipe</a></div></div>
@@ -837,19 +837,19 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <h3>Quero treinar com a equipe</h3>
 <p class="muted">Responda o básico abaixo. As respostas vão na sua mensagem de WhatsApp para o Gabriel e ficam registradas com a equipe, só para o seu atendimento.</p>
 
-<label>Seu nome<input name="nome" autocomplete="name" required></label>
-<label>Há quanto tempo você treina?<input name="tempo" placeholder="Ex.: 2 anos de musculação" required></label>
-<label>O que você almeja com a equipe?<textarea name="objetivo" rows="3" placeholder="Ex.: ter um treinador, um ambiente onde me sinta bem, me preparar para competir" required></textarea></label>
+<label>Seu nome<input maxlength="120" name="nome" autocomplete="name" required></label>
+<label>Há quanto tempo você treina?<input maxlength="120" name="tempo" placeholder="Ex.: 2 anos de musculação" required></label>
+<label>O que você almeja com a equipe?<textarea maxlength="600" name="objetivo" rows="3" placeholder="Ex.: ter um treinador, um ambiente onde me sinta bem, me preparar para competir" required></textarea></label>
 <label>Quer treinar com algum treinador específico da equipe? <span class="opt">(opcional)</span><select name="treinador"><option value="">Sem preferência</option><option>Gabriel Duques</option><option>Tassia Campos</option><option>Ítalo Moreira</option><option>Ranyere Mota</option><option>Jadeson Antunes</option></select></label>
 <details class="lead-more"><summary>Mais detalhes (opcional, ajuda o treinador a preparar a conversa)</summary>
-<label>Seu Instagram <span class="opt">(opcional)</span><input name="insta" placeholder="@seuperfil"></label>
+<label>Seu Instagram <span class="opt">(opcional)</span><input maxlength="120" name="insta" placeholder="@seuperfil"></label>
 <label>Como você conheceu a equipe?<select name="origem"><option value="">Escolha uma opção</option><option>Instagram</option><option>Indicação de alguém</option><option>Em um campeonato</option><option>Pesquisa no Google</option><option>Outro</option></select></label>
-<label>O que você mais quer melhorar no seu treino?<textarea name="melhorar" rows="2" placeholder="Ex.: força, técnica, constância, hipertrofia"></textarea></label>
+<label>O que você mais quer melhorar no seu treino?<textarea maxlength="600" name="melhorar" rows="2" placeholder="Ex.: força, técnica, constância, hipertrofia"></textarea></label>
 <label>Competição<select name="comp"><option value="">Escolha uma opção</option><option>Ainda não compito e não tenho planos</option><option>Ainda não compito, mas quero competir</option><option>Já compito em campeonatos amadores</option><option>Já compito federado</option></select></label>
-<label>Peso corporal <span class="opt">(opcional)</span><input name="peso" inputmode="decimal" placeholder="Ex.: 85 kg"></label>
-<label>Lesões, dores ou restrições médicas <span class="opt">(opcional)</span><input name="lesoes" placeholder="Ex.: dor no ombro direito, hérnia de disco"></label>
-<label>Seus números atuais, se souber<input name="numeros" placeholder="Ex.: agachamento 140, supino 100, terra 180 (kg)"></label>
-<label>Já treinou com treinador antes? Como foi? <span class="opt">(opcional)</span><textarea name="antes" rows="2"></textarea></label>
+<label>Peso corporal <span class="opt">(opcional)</span><input maxlength="120" name="peso" inputmode="decimal" placeholder="Ex.: 85 kg"></label>
+<label>Lesões, dores ou restrições médicas <span class="opt">(opcional)</span><input maxlength="120" name="lesoes" placeholder="Ex.: dor no ombro direito, hérnia de disco"></label>
+<label>Seus números atuais, se souber<input maxlength="120" name="numeros" placeholder="Ex.: agachamento 140, supino 100, terra 180 (kg)"></label>
+<label>Já treinou com treinador antes? Como foi? <span class="opt">(opcional)</span><textarea maxlength="600" name="antes" rows="2"></textarea></label>
 </details>
 <button class="btn" type="submit">Enviar pelo WhatsApp</button>
 <p class="err" id="lead-err" role="alert" hidden>Preencha nome, tempo de treino e o que você quer alcançar.</p>
@@ -877,9 +877,9 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <template id="duv-tpl"><form class="lead-form duv" novalidate>
 <h3>Ficou com alguma dúvida?</h3>
 <p class="muted">Escreva abaixo e a sua pergunta chega direto para o Gabriel, no WhatsApp. Você não precisa sair do site para perguntar.</p>
-<label>Seu nome<input name="nome" autocomplete="name" required></label>
+<label>Seu nome<input maxlength="120" name="nome" autocomplete="name" required></label>
 <label>Sobre o que é a dúvida? <span class="opt">(opcional)</span><select name="assunto"><option value="">Escolha uma opção</option><option>Planos e valores</option><option>Como funciona o acompanhamento</option><option>Tenho lesão ou limitação física</option><option>Quero competir</option><option>Pagamento e cancelamento</option><option>Treinador ou equipe</option><option>Outro assunto</option></select></label>
-<label>Qual é a sua dúvida?<textarea name="duvida" rows="3" required></textarea></label>
+<label>Qual é a sua dúvida?<textarea maxlength="600" name="duvida" rows="3" required></textarea></label>
 <button class="btn" type="submit">Enviar dúvida pelo WhatsApp</button>
 <p class="err" role="alert" hidden>Preencha o seu nome e a sua dúvida.</p>
 <p class="sub">Quer começar a treinar? <a href="#contato" data-treinador="">Responda a anamnese</a>.</p>
@@ -1032,7 +1032,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)});
 (function(){var main=document.getElementById('conteudo')||document.body;
 var RC=[10,9.5,9,8.5,8,7.5,7,6.5,6],RT={1:[100,97.8,95.5,93.9,92.2,90.7,89.2,87.8,86.3],2:[95.5,93.9,92.2,90.7,89.2,87.8,86.3,85,83.7],3:[92.2,90.7,89.2,87.8,86.3,85,83.7,82.4,81.1],4:[89.2,87.8,86.3,85,83.7,82.4,81.1,79.9,78.6],5:[86.3,85,83.7,82.4,81.1,79.9,78.6,77.4,76.2],6:[83.7,82.4,81.1,79.9,78.6,77.4,76.2,75.1,73.9],7:[81.1,79.9,78.6,77.4,76.2,75.1,73.9,72.3,70.7],8:[78.6,77.4,76.2,75.1,73.9,72.3,70.7,69.4,68],9:[76.2,75.1,73.9,72.3,70.7,69.4,68,66.7,65.3],10:[73.9,72.3,70.7,69.4,68,66.7,65.3,64,62.6],11:[70.7,69.4,68,66.7,65.3,64,62.6,61.3,59.9],12:[68,66.7,65.3,64,62.6,61.3,59.9,58.6,57.4]};
 function pc(r,x){var i=RC.indexOf(x);return RT[r]&&i>=0?RT[r][i]/100:null}
-function n(v){var x=parseFloat(String(v).replace(',','.'));return isNaN(x)?null:x}
+function n(v){var x=parseFloat(String(v).replace(',','.'));return isNaN(x)||!isFinite(x)||x<=0||x>5000?null:x}
 function f(v,d){return (Math.round(v*Math.pow(10,d||1))/Math.pow(10,d||1)).toString().replace('.',',')}
 function rd(x,m){return Math.round(x/m)*m}
 function dots(s,b,t){var c=s=='M'?[-307.75076,24.0900756,-0.1918759221,0.0007391293,-0.000001093]:[-57.96288,13.6175032,-0.1126655495,0.0005158568,-0.0000010706];return t*500/(c[0]+c[1]*b+c[2]*b*b+c[3]*Math.pow(b,3)+c[4]*Math.pow(b,4))}
