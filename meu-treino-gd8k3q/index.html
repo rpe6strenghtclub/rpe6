@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1750">
-<script>(function(){var B="20261222-1750";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1810">
+<script>(function(){var B="20261222-1810";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -751,6 +751,9 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
   const nm0=exNm(+a,+b),f0=nzh(fromU(ins[0].value,nm0));ins.forEach((i,si)=>{let n;if(ab.dataset.d==='copy')n=f0;else{const cv=nzh(fromU(i.value,nm0))??f0??0;n=Math.max(0,cv+parseFloat(ab.dataset.d))}if(n==null)return;i.value=toU(br(n),nm0);const v=get(K(a,b,si))||{};v.kg=br(n);delete v.raw;put(K(a,b,si),v)})}});
 
 
+function mswL(){try{return JSON.parse(localStorage.getItem('rpe6msw|'+WK)||'[]')}catch(e){return[]}}
+function mswApply(){if(!D.mo0)D.mo0=D.map(d=>d[4][0]);D.forEach((d,i)=>{if(d[4].length)d[4][0]=D.mo0[i]});mswL().forEach(([a,x])=>{const t=D[a][4][0];D[a][4][0]=D[x][4][0];D[x][4][0]=t})}
+function mswLogged(a){return sets(D[a][4][0]).some((s,si)=>{const v=get(K(a,0,si));return v&&(v.kg||v.r||v.rpe||v.ok)})}
 function swRender(a,b,tab,q){const e=D[a][4][b],cur=SUBN(a,b),el=document.getElementById('swp');
  const btn=n=>'<button data-swp="'+esc(n)+'" data-k="'+a+','+b+'">'+esc(n)+(n===cur?' (atual)':'')+'</button>';
  let body='';
@@ -758,13 +761,22 @@ function swRender(a,b,tab,q){const e=D[a][4][b],cur=SUBN(a,b),el=document.getEle
  else if(tab==='t'){const ql=(q||'').toLowerCase(),all=Object.keys(GRP).filter(n=>n!==e[0]&&(!ql||n.toLowerCase().includes(ql))).sort((x,y)=>(GRP[x]||'').localeCompare(GRP[y]||'')||x.localeCompare(y)).slice(0,80);let g='';body='<input id="swq" class="swq" placeholder="Buscar exercício" value="'+esc(q||'')+'" autocomplete="off">'+all.map(n=>{let h='';if(GRP[n]!==g){g=GRP[n];h='<div class="swg">'+esc(g)+'</div>'}return h+btn(n)}).join('')}
  else{body='<p>Fez um exercício que não está na lista? Digite o nome. O treino fica registrado com esse nome, e o previsto continua visível.</p><input id="swo" class="swq" placeholder="Nome do exercício" autocomplete="off"><button class="go" data-swo data-k="'+a+','+b+'">Usar este exercício</button>'}
  const tb=(b===0?[]:[['g','Mesmo músculo'],['t','Todos'],['o','Outro']]).map(([k,t])=>'<button class="swt'+(k===tab?' on':'')+'" data-swt="'+k+'" data-k="'+a+','+b+'">'+t+'</button>').join('');
- el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício original</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
+ el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur||(b===0&&mswL().some(z=>z[0]===a||z[1]===a))?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício original</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
  if(tab==='t'){const i=document.getElementById('swq');if(i){i.oninput=()=>{const p=i.selectionStart;swRender(a,b,'t',i.value);const n=document.getElementById('swq');n.focus();n.setSelectionRange(p,p)}}}}
 day.addEventListener('click',ev=>{if(ev.target.closest('[data-swno]')){toast('Primeiro exercício do treino: é a variação principal, não dá para trocar');return}const sw=ev.target.closest('[data-sw]');if(sw){const[a,b]=sw.dataset.sw.split(',').map(Number);swRender(a,b,'g','');return}
  if(ev.target.closest('[data-chgx]')){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}try{localStorage.setItem('rpe6chg',JSON.stringify(l.filter(c=>c.w!==WK)))}catch(e){}const y=scrollY;renderCurrent();scrollTo(0,y)}});
 document.getElementById('swp').addEventListener('click',ev=>{const el=document.getElementById('swp'),p0=ev.target.closest('[data-swp]'),r=ev.target.closest('[data-swr]'),tb=ev.target.closest('[data-swt]'),so=ev.target.closest('[data-swo]');
  if(tb){const[a,b]=tb.dataset.k.split(',').map(Number);swRender(a,b,tb.dataset.swt,'');return}
  let p=p0;if(so){const v=(document.getElementById('swo').value||'').trim().slice(0,60);if(!v){toast('Digite o nome do exercício');return}p={dataset:{swp:v,k:so.dataset.k}}}
+ if((p||r)&&(p||r).dataset.k.split(',')[1]==='0'){const a=+(p||r).dataset.k.split(',')[0],L=mswL(),old=localStorage.getItem('rpe6msw|'+WK);
+  let N=L.filter(z=>z[0]!==a&&z[1]!==a);
+  if(p){const x=D.findIndex((d,i)=>i!==a&&d[4].length&&d[4][0][0]===p.dataset.swp);if(x<0)return;
+   if(mswLogged(a)||mswLogged(x)){toast('Já há séries registradas em um dos dois dias; desfaça antes de trocar');return}
+   N=N.filter(z=>z[0]!==x&&z[1]!==x);N.push([a,x])}
+  else{const z=L.find(z=>z[0]===a||z[1]===a);if(z&&(mswLogged(z[0])||mswLogged(z[1]))){toast('Já há séries registradas; não dá para desfazer');return}}
+  localStorage.setItem('rpe6msw|'+WK,JSON.stringify(N));mswApply();HC=null;
+  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=0;renderCurrent();scrollTo(0,y);
+  toastUndo(p?'Principais trocados entre os dias, com a carga':'Voltou ao original',()=>{if(old===null)localStorage.removeItem('rpe6msw|'+WK);else localStorage.setItem('rpe6msw|'+WK,old);mswApply();HC=null;const y2=scrollY;renderCurrent();scrollTo(0,y2)});return}
  if(p||r){const[a,b]=(p||r).dataset.k.split(',').map(Number),e=D[a][4][b],key='rpe6sub|'+WK+'|'+a+'|'+b;
   const oldSub=localStorage.getItem(key);if(p)localStorage.setItem(key,JSON.stringify({o:e[0],n:p.dataset.swp}));else localStorage.removeItem(key);HC=null;
   sets(e).forEach((s,si)=>{const v=get(K(a,b,si));if(v&&(v.kg||v.r||v.rpe||v.ok))putq(K(a,b,si),v)});
@@ -1002,7 +1014,7 @@ function renderSW(){const c={};const add=(k,v)=>{c[k]=(c[k]||0)+v};
  document.getElementById('sw').innerHTML=ks.map(k=>{const col=GC[k]||'#9a9aa1';return `<div class="swr"><b style="color:${col}">${esc(k)}</b><div class="bar" style="--c:${col};--c2:${col}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${fv(c[k])}</b></span></div>`}).join('')||'<small class="pzn">Sem treino nesta semana.</small>';
  document.getElementById('swn').textContent='Séries por músculo na semana: o músculo principal (agonista) conta 1 série e o ajudante (sinergista) conta meia série.'}
 const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
-function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
+function setWeek(w){WK=w;D=WDATA[w];mswApply();{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
  document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
  document.getElementById('wnote').textContent='';
  wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0);wsbUi()}
