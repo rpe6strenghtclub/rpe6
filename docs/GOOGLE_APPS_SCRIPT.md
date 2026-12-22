@@ -50,8 +50,7 @@ Por segurança (repo público), **não há IDs de scripts, planilhas ou formulá
 
 ## Riscos conhecidos
 
-- Algumas ações do web app (`ts`/`us`) funcionam sem token (pendência registrada pela própria equipe).
-- URLs `/exec` aparecem no app público (por design); qualquer pessoa que as obtiver pode chamá-las. Toda escrita deve validar token.
+- Toda escrita deve validar a sessão no servidor.
 - Código só no editor do Google: sem versionamento, sem teste, sem revisão. O plano é espelhar com `clasp pull` manual (ver DECISIONS.md).
 
 ## Não documentado / não verificado
