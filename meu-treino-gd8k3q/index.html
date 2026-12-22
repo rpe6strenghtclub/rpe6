@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1840">
-<script>(function(){var B="20261222-1840";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1910">
+<script>(function(){var B="20261222-1910";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -751,6 +751,9 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
   const nm0=exNm(+a,+b),f0=nzh(fromU(ins[0].value,nm0));ins.forEach((i,si)=>{let n;if(ab.dataset.d==='copy')n=f0;else{const cv=nzh(fromU(i.value,nm0))??f0??0;n=Math.max(0,cv+parseFloat(ab.dataset.d))}if(n==null)return;i.value=toU(br(n),nm0);const v=get(K(a,b,si))||{};v.kg=br(n);delete v.raw;put(K(a,b,si),v)})}});
 
 
+function trAv(a,orig,nova,tipo){try{const t=tkOf();if(!t||t.n==='Gabriel Duques'||!nova||nova===orig)return;const sk='rpe6tav|'+WK+'|'+a+'|'+nova;if(localStorage.getItem(sk))return;localStorage.setItem(sk,'1');
+ fetch(RXU,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({a:'nt',n:t.n,k:t.t,to:'Gabriel Duques',m:t.n+' trocou '+tipo+' '+orig+' por '+nova+' ('+(D[a]&&D[a][1]||'')+')'})}).catch(()=>{})}catch(e){}}
+function trWa(a,b){const e=D[a]&&D[a][4][b];if(!e)return'';const n=SUBN(a,b);if(!n)return'';let me='';try{me=(tkOf()||{}).n||''}catch(x){}return waLink((me?me+': ':'')+'Troquei o exercício '+e[0]+' por '+n+' ('+(D[a][1]||'')+'). Motivo: ')}
 function mswL(){try{return JSON.parse(localStorage.getItem('rpe6msw|'+WK)||'[]')}catch(e){return[]}}
 function mswApply(){if(!D.mo0)D.mo0=D.map(d=>d[4][0]);D.forEach((d,i)=>{if(d[4].length)d[4][0]=D.mo0[i]});mswL().forEach(([a,x])=>{const t=D[a][4][0];D[a][4][0]=D[x][4][0];D[x][4][0]=t})}
 function mswLogged(a){return sets(D[a][4][0]).some((s,si)=>{const v=get(K(a,0,si));return v&&(v.kg||v.r||v.rpe||v.ok)})}
@@ -776,11 +779,11 @@ document.getElementById('swp').addEventListener('click',ev=>{const el=document.g
   else{const z=L.find(z=>z[0]===a||z[1]===a);if(z&&(mswLogged(z[0])||mswLogged(z[1]))){toast('Já há séries registradas; não dá para desfazer');return}}
   localStorage.setItem('rpe6msw|'+WK,JSON.stringify(N));mswApply();HC=null;
   el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=0;renderCurrent();scrollTo(0,y);
-  toastUndo(p?'Principais trocados entre os dias, com a carga':'Voltou ao original',()=>{if(old===null)localStorage.removeItem('rpe6msw|'+WK);else localStorage.setItem('rpe6msw|'+WK,old);mswApply();HC=null;const y2=scrollY;renderCurrent();scrollTo(0,y2)});return}
+  if(p)trAv(a,D.mo0?D.mo0[a][0]:'',p.dataset.swp,'o principal');toastUndo(p?'Principais trocados entre os dias, com a carga':'Voltou ao original',()=>{if(old===null)localStorage.removeItem('rpe6msw|'+WK);else localStorage.setItem('rpe6msw|'+WK,old);mswApply();HC=null;const y2=scrollY;renderCurrent();scrollTo(0,y2)});return}
  if(p||r){const[a,b]=(p||r).dataset.k.split(',').map(Number),e=D[a][4][b],key='rpe6sub|'+WK+'|'+a+'|'+b;
   const oldSub=localStorage.getItem(key);if(p)localStorage.setItem(key,JSON.stringify({o:e[0],n:p.dataset.swp}));else localStorage.removeItem(key);HC=null;
   sets(e).forEach((s,si)=>{const v=get(K(a,b,si));if(v&&(v.kg||v.r||v.rpe||v.ok))putq(K(a,b,si),v)});
-  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toastUndo(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício original',()=>{if(oldSub===null)localStorage.removeItem(key);else localStorage.setItem(key,oldSub);HC=null;const y2=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y2)});if(p)setTimeout(()=>pbxShow('sw',{a,b}),700);return}
+  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toastUndo(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício original',()=>{if(oldSub===null)localStorage.removeItem(key);else localStorage.setItem(key,oldSub);HC=null;const y2=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y2)});if(p)trAv(a,e[0],p.dataset.swp,'o exercício');if(p)setTimeout(()=>pbxShow('sw',{a,b}),700);return}
  if(ev.target.closest('[data-swc]')||ev.target===el)el.hidden=true});
 /* ===== Histórico, foco, sessão, PR, e1RM ===== */
 let HC=null;
@@ -1216,7 +1219,7 @@ function pbxShow(t,o){if(pbxOff(t))return;const sk=t+'|'+WK+'|'+(o.a)+'|'+(o.b)+
  if(t==='ex')h='<h4>'+nm+' concluído</h4><p>Gravou o vídeo? Poste no Feed da equipe ou compartilhe o cartão do exercício.</p><button class="bt go" data-pbp="ex">Postar no Feed da equipe</button><button class="bt" data-pbs="ex">Compartilhar no Story ou WhatsApp</button>';
  else if(t==='pr')h='<h4>Novo PR</h4><p>'+nm+'. Quer postar e compartilhar?</p><button class="bt go" data-pbp="pr">Postar PR no Feed da equipe</button><button class="bt" data-pbs="pr">Compartilhar o cartão do PR</button>';
  else if(t==='rp')h='<h4>'+(o.why||'')+'</h4><p>Como foi?</p><div class="pbc">'+['Carga pesada','Dormi mal','Dor ou desconforto','Técnica ruim','Foi bem'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>';
- else if(t==='sw')h='<h4>Por que trocou?</h4><p>Fica na sua observação do exercício.</p><div class="pbc">'+['Equipamento ocupado','Dor ou desconforto','Pouco tempo','Preferência'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>';
+ else if(t==='sw')h='<h4>Por que trocou?</h4><p>Fica na sua observação do exercício.</p><div class="pbc">'+['Equipamento ocupado','Dor ou desconforto','Pouco tempo','Preferência'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>'+(trWa(o.a,o.b)?'<a class="wa" href="'+trWa(o.a,o.b)+'" target="_blank" rel="noopener">Avisar o treinador no WhatsApp</a>':'');
  h+='<div class="pbf"><button data-pbx>Agora não</button><button data-pbn>Não mostrar mais</button></div>';
  el.dataset.t=t;el.dataset.a=o.a;el.dataset.b=o.b;el.dataset.c=o.c==null?'':o.c;el.innerHTML='<div class="pbi">'+h+'</div>';el.hidden=false}
 function pbxClick(e){const el=document.getElementById('pbx'),t=el.dataset.t,a=+el.dataset.a,b=+el.dataset.b,c=el.dataset.c===''?null:+el.dataset.c;
