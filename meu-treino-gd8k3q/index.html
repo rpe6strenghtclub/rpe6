@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261223-0150">
-<script>(function(){var B="20261223-0150";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261223-0300">
+<script>(function(){var B="20261223-0300";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -733,7 +733,7 @@ function horOpen(di){if(SES&&SES.w===WK&&SES.di===di){startAdj();return}const x=
   else if(e.target.closest('[data-xrx]')||e.target===el)xrClose()}}
 function horUp(){try{if(sec==='treino'&&!wsumOn()&&day.querySelector('.ex'))refreshHead()}catch(e){}}
 function show(i){if(wsumOn()){showWsum();return}document.querySelector('#s-treino nav').style.display='';applyXs();[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
- day.innerHTML=head(i)+missTop(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`)+missEnd(i);fxReset()}
+ day.innerHTML=head(i)+missTop(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`)+missEnd(i);fxReset();try{nvPaint()}catch(e){}}
 const DNM=['seg','ter','qua','qui','sex','sáb','dom'],WAN='5512981521537';
 function dgGet(w,di){try{const v=localStorage.getItem('rpe6dg|'+w+'|'+di);return v===null?null:+v}catch(e){return null}}
 function missGet(w,di){try{return JSON.parse(localStorage.getItem('rpe6miss|'+w+'|'+di)||'null')}catch(e){return null}}
@@ -909,6 +909,43 @@ day.addEventListener('click',ev=>{const f=ev.target.closest('.fxf [data-fx]');if
  const[a,b]=row.dataset.k.split(',');if(+a===cur&&day.querySelector('.ex'))fxApply2()});
 function fxApply2(){const keep=fx;fxApply();fx=keep}
 day.addEventListener('input',ev=>{const row=ev.target.closest('.st');if(row)updLst(row)});
+/* aluno sem máxima (só beta): acha a carga pelo RPE quando o treino não traz carga */
+const BETA=(()=>{try{return parent.location.pathname.indexOf('/app/t635ae6a7a4a4fbdf')===0}catch(e){return false}})();
+function nvOn(){try{return localStorage.getItem('rpe6nv')==='1'}catch(e){return false}}
+/* % de 1RM por "reps possíveis" (reps feitas + 10 - RPE), de 1 a 14 em passos de 0,5 */
+const NVT=[100,97.8,95.5,93.9,92.2,90.7,89.2,87.8,86.3,85,83.7,82.4,81.1,79.9,78.6,77.4,76.2,75.1,73.9,72.3,70.7,69.4,68,66.7,65.3,64,62.6];
+function nvPct(r,rpe){const x=Math.min(14,Math.max(1,r+10-rpe));return NVT[Math.round((x-1)*2)]/100}
+function nvNum(v){const m=String(v==null?'':v).replace(',','.').match(/\d+(\.\d+)?/);return m?+m[0]:null}
+function nvBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
+ const forca=nvOn(),vazia=forca||ss.every(s=>!String(s.kg||'').trim());if(!vazia)return null;
+ let ult=null,prox=-1;ss.forEach((s,si)=>{const v=get(K(di,ei,si))||{},kg=nvNum(v.kg),r=nvNum(v.r),rpe=nvNum(v.rpe);if(kg&&r&&rpe)ult={kg,r,rpe};if(prox<0&&!v.kg&&!v.ok)prox=si});
+ const alvo=ss[prox<0?ss.length-1:prox],tr=nvNum(alvo.r)||6,te=nvNum(alvo.rpe)||7,nm=exNm(di,ei),passo=e[1]==='A'?1:2.5,rd=x=>Math.max(passo,Math.round(x/passo)*passo);
+ let t,kg=null;
+ if(ult){kg=rd(ult.kg/nvPct(ult.r,ult.rpe)*nvPct(tr,te));if(kg>ult.kg*1.1)kg=rd(ult.kg*1.1);
+  t=`<b>Próxima série: cerca de ${br(kg)} kg</b><span>Para ${tr} reps a RPE ${br(te)}. Calculado pela sua série de ${br(ult.kg)} kg × ${ult.r} a RPE ${br(ult.rpe)}.</span>`}
+ else{const h=lastOf(nm,di);
+  if(h&&h.length){const x=h[h.length-1];kg=x.kg;t=`<b>Última vez: ${br(x.kg)} kg × ${x.r}</b><span>Comece por essa carga e marque o RPE de cada série.</span>`}
+  else t=`<b>Primeira vez: vamos achar sua carga</b><span>Comece bem leve, faça ${tr} reps e marque o RPE (quantas reps sobraram: 4 = RPE 6, 3 = RPE 7, 2 = RPE 8). A próxima carga aparece aqui.</span>`}
+ return{t,kg:prox<0?null:kg,prox}}
+function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn();
+ const seen={};day.querySelectorAll('.st[data-k]').forEach(row=>{const[a,b,c]=row.dataset.k.split(',').map(Number);
+  if(forca){const i=row.querySelector('[data-f=kg]');if(i)i.placeholder='kg'}
+  if(seen[b])return;seen[b]=1;
+  let el=row.previousElementSibling;if(!el||!el.classList.contains('nvb')){el=null}
+  const o=nvBox(a,b);if(!o){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.className='nvb';el.style.cssText='grid-column:1/-1;margin:8px 0;padding:10px 12px;border-radius:12px;background:#171a22;border:1px solid #4a7fe066;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#d6d6dc';row.parentNode.insertBefore(el,row)}
+  const pode=o.kg&&unitOf(exNm(a,b)).u==='kg';
+  const h=o.t+(pode?`<button type="button" data-nvuse="${a},${b},${o.prox}" data-kg="${o.kg}" style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:800">Usar ${br(o.kg)} kg</button>`:'');
+  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}
+  if(forca){const box=row.parentNode.parentNode;box&&box.querySelectorAll('.rxn').forEach(x=>x.style.display='none');box&&box.querySelectorAll('.rxk b').forEach(x=>{if(x.textContent!=='a descobrir'){x.textContent='a descobrir';x.style.color='#8fb4ff';const n=x.nextElementSibling;if(n&&n.tagName==='I')n.remove()}})}
+ })}
+if(BETA){const bar=document.createElement('button');bar.type='button';bar.id='nvbar';bar.textContent=nvOn()?'Teste: vendo como aluno sem máxima. Toque para voltar':'Teste (beta): ver como aluno sem máxima';
+ bar.style.cssText='display:block;width:calc(100% - 24px);margin:8px 12px;padding:10px;border-radius:12px;border:1px dashed #4a7fe0;background:'+(nvOn()?'#15233f':'transparent')+';color:#cfe0ff;font:700 13px system-ui';
+ bar.onclick=()=>{try{nvOn()?localStorage.removeItem('rpe6nv'):localStorage.setItem('rpe6nv','1')}catch(e){}location.reload()};
+ day.parentNode.insertBefore(bar,day);
+ day.addEventListener('change',()=>setTimeout(nvPaint,0));
+ day.addEventListener('click',ev=>{const b=ev.target.closest('[data-nvuse]');if(!b){setTimeout(nvPaint,50);return}const row=day.querySelector('.st[data-k="'+b.dataset.nvuse+'"]'),i=row&&row.querySelector('[data-f=kg]');if(!i)return;i.value=String(b.dataset.kg).replace('.',',');i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)});
+ setTimeout(()=>{try{nvPaint()}catch(e){}},800)}
 /* sessão */
 let SES=null;try{SES=JSON.parse(localStorage.getItem('rpe6ses'))}catch(e){}
 const ses=document.getElementById('ses'),sumEl=document.getElementById('sum');
