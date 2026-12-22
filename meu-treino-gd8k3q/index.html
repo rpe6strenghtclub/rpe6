@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-0740">
-<script>(function(){var B="20261222-0740";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-0810">
+<script>(function(){var B="20261222-0810";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -465,9 +465,9 @@ body.emb #bn{display:none!important}body.emb{padding-bottom:110px}body.emb #ses{
 <main class="wrap"><details class="leg"><summary>Legenda das cores</summary><div class="legb"><b>RPE</b><div><i style="background:#8fe3a8">5</i><i style="background:#2fb873">6</i><i style="background:#f2e27a">7</i><i style="background:#e0a21a">8</i><i style="background:#ff8a8a">9</i><i style="background:#e0212e">10</i></div><b>Carga em % do 1RM</b><div><i style="background:#f6efa6">&lt;70</i><i style="background:#e8c13a">70-80</i><i style="background:#ff9a8a">80-88</i><i style="background:#ee3a3a">88-95</i><i style="background:#d4101c">95+</i></div><b>Dias</b><div><i style="background:#2fb873">feito</i><i style="background:#c4222d">não feito</i><i style="background:#4a7fe0">hoje</i></div></div></details><div id="fxn"></div><div id="day"></div>
 
 </main>
-<footer><div class="wrap">Treino lido da planilha GABRIEL DUQUES. O que você registra é salvo na aba REGISTROS.</div></footer></section>
+</section>
 <section id="s-evo" hidden><main class="wrap">
- <div class="sh2"><h2>Evolução das marcas</h2><span class="simtag">Exemplo: a aba MARCAS da planilha ainda está vazia</span></div>
+ <div class="sh2"><h2>Evolução das marcas</h2></div>
  <div class="kp" id="evk"></div>
  <div class="card"><div class="ct">Marcas (kg)</div><div class="lg" id="evl"></div><svg id="evs" class="ch" role="img" aria-label="Evolução das marcas de agachamento, supino e terra"></svg></div>
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Total e IPF GL</div><svg id="evt" class="ch" role="img" aria-label="Evolução do total"></svg></div>
@@ -651,7 +651,7 @@ function e1Html(di,ei){const o=e1x(di,ei);let main,sub;
 function SUBN(di,ei){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+WK+'|'+di+'|'+ei)||'null');const e=D[di]&&D[di][4][ei];return o&&e&&o.o===e[0]?o.n:''}catch(x){return''}}
 const MAING=new Set(['Agachamento','Supino','Terra']);
 function swAlts(name){const g=GRP[name];if(!g)return[];const mp=n=>{const m=MUS[n];return m?m[1]:''},p=mp(name);const w=name.toLowerCase().split(/\s+/).filter(x=>x.length>3);return Object.keys(GRP).filter(n=>n!==name&&(p?mp(n)===p:GRP[n]===g)).map(n=>({n,k:(GRP[n]===g?0:2)+(w.some(x=>n.toLowerCase().includes(x))?0:1)})).sort((a,b)=>a.k-b.k).slice(0,12).map(x=>x.n)}
-function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}a=a.filter(c=>c.w===WK);if(!a.length)return'';return '<div class="chg"><b>A planilha foi alterada</b>'+a.map(c=>(c.rem.length||c.add.length?'<div>'+esc(c.day)+': '+(c.rem.length?'saiu '+esc(c.rem.join(', ')):'')+(c.rem.length&&c.add.length?' · ':'')+(c.add.length?'entrou '+esc(c.add.join(', ')):'')+'</div>':'')+(c.mod||[]).map(m=>'<div'+(m.logged?' class="hot"':'')+'>'+esc(c.day)+', '+esc(m.n)+': '+esc(m.from||'sem prescrição')+' → '+esc(m.to||'sem prescrição')+(m.logged?' (já tem registro)':'')+'</div>').join('')).join('')+'<button data-chgx>Entendi</button></div>'}
+function chgHtml(){let a=[];try{a=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}a=a.filter(c=>c.w===WK);if(!a.length)return'';return '<div class="chg"><b>O treino foi alterado</b>'+a.map(c=>(c.rem.length||c.add.length?'<div>'+esc(c.day)+': '+(c.rem.length?'saiu '+esc(c.rem.join(', ')):'')+(c.rem.length&&c.add.length?' · ':'')+(c.add.length?'entrou '+esc(c.add.join(', ')):'')+'</div>':'')+(c.mod||[]).map(m=>'<div'+(m.logged?' class="hot"':'')+'>'+esc(c.day)+', '+esc(m.n)+': '+esc(m.from||'sem prescrição')+' → '+esc(m.to||'sem prescrição')+(m.logged?' (já tem registro)':'')+'</div>').join('')).join('')+'<button data-chgx>Entendi</button></div>'}
 function sbn0(di,ei,e){return SUBN(di,ei)||e[0]}
 function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  const rm1=RM1[e[1]];let anyR=false,rpeTxt='';
@@ -663,7 +663,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
   <input inputmode="decimal" aria-label="RPE feito série ${si+1}" data-f="rpe" placeholder="${esc(s.rpe||'RPE')}" value="${esc(v.rpe??'')}" style="${rcs(v.rpe)}">
   <button class="ok" aria-label="Concluir série ${si+1}" data-ok>✓</button>${lstSpan(di,ei,si)}${si<ss.length-1?'<button class="cpd" data-cpd>Copiar esta série para as de baixo</button>':''}</div>`}).join('')+`<div class="xsb"><button data-addset data-k="${di},${ei}">+ Adicionar série</button><button data-xrs="${di},${ei}">Tirar uma série</button><button data-xnf="${di},${ei}">Não fiz este exercício</button>${ss.some((q,i)=>skS(di,ei,i))?`<button data-xrund="${di},${ei}">Devolver série retirada</button>`:''}${e.xs?`<button data-rmset data-k="${di},${ei}">Remover série extra</button>`:''}</div>`;
  const ob=get(K(di,ei,'obs'))||'';const sbn=SUBN(di,ei);
- return `<article class="ex${skE(di,ei)?' xsk':''}" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3>${e[2]?`<div class="eq"><span>Equipamento</span><b>${esc(e[2])}</b></div>`:''}${(mo=>mo?`<div class="eq mus"><span>Músculo principal (agonista)</span><b>${esc(mo.a)}</b>${mo.s.length?`<span>Ajudante (sinergista)</span><b>${esc(mo.s.join(', '))}</b>`:''}${mo.t?`<span>${mo.t}</span>`:''}</div>`:'')(musOf(sbn||e[0]))}${e[10]?'<div class="swn" style="color:#ff8a8a">Exercício sem cadastro na lista da planilha</div>':''}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (planilha)</div>`:''}</div>
+ return `<article class="ex${skE(di,ei)?' xsk':''}" style="--c:${c}"><div class="exh"><div><span class="chip">${e[5]||CN[e[1]]}</span><h3>${esc(sbn||e[0])}</h3>${e[2]?`<div class="eq"><span>Equipamento</span><b>${esc(e[2])}</b></div>`:''}${(mo=>mo?`<div class="eq mus"><span>Músculo principal (agonista)</span><b>${esc(mo.a)}</b>${mo.s.length?`<span>Ajudante (sinergista)</span><b>${esc(mo.s.join(', '))}</b>`:''}${mo.t?`<span>${mo.t}</span>`:''}${(e[1]==='D'||/dead ?lift|terra/i.test(sbn||e[0]))?'<span>Paravertebrais: trabalho dinâmico e também isométrico, o que gera muita fadiga.</span>':''}</div>`:'')(musOf(sbn||e[0]))}${sbn?`<div class="swn">Troca de <b>${esc(e[0])}</b> (exercício original)</div>`:''}</div>
  </div>
  <div class="acts"><button class="wuin ac ac-wu" data-wu="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></i><span>Aquecimento</span></button><button class="pfb ac ac-pf" data-pf="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7"/></svg></i><span>Desempenho</span></button><button class="unb ac ac-sh" data-shx="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 8l4-4 4 4M5 14v5h14v-5"/></svg></i><span>Compartilhar</span></button><button class="unb ac ac-un" data-un="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3"/></svg></i><span>Unidade: ${ulab(unitOf(sbn0(di,ei,e)))}</span></button><button class="prbtn ac ac-pr" data-prr="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M9 20h6"/></svg></i><span>Meus PRs${(n=>n?' ('+n+')':'')(prCount(sbn||e[0]))}</span></button>${GRP[e[0]]?`<button class="swb ac ac-sw${ei===0?' ac-swno':''}" ${ei===0?'data-swno':'data-sw'}="${di},${ei}"><i class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i><span>${sbn?'Trocar de novo':'Trocar exercício'}</span></button>`:''}</div>${lastLine(di,ei)}
  <div class="rx">${rx}</div>
@@ -674,7 +674,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div></article>`}
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
- let av='';if(d[5])av=`<div class="av"><b>${off?'Plano novo: day off.':'Plano novo: '+d[2]+'.'}</b> ${d[3]}. O treino abaixo é o que está hoje na planilha${off?', só para conferência':''}.</div>`;
+ let av='';if(d[5])av=`<div class="av"><b>${off?'Plano novo: day off.':'Plano novo: '+d[2]+'.'}</b> ${d[3]}. O treino abaixo é o que está planejado hoje${off?', só para conferência':''}.</div>`;
  return chgHtml()+`<div class="dh"><h2>${d[1]}</h2><span class="split${off?' o':''}">${d[2]}</span></div>`+(d[4].length?`<div class="prog"><div><span>Séries feitas</span><b>${st.d} / ${st.t}</b><div class="bar" style="--c:var(--gr);--c2:#1d8a55"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div></div><div><span>Tonelagem</span><b>${Math.round(st.ton).toLocaleString('pt-BR')} kg</b></div><div><span>Exercícios</span><b>${d[4].length}</b></div></div>`:'')+(d[4].length?'<div class="shd"><button data-shd>Compartilhar treino</button></div>':'')+av}
 function show(i){if(wsumOn()){showWsum();return}document.querySelector('#s-treino nav').style.display='';applyXs();[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));put('rpe6tr|dia',i);cur=i;const d=D[i];
  day.innerHTML=head(i)+missTop(i)+(d[4].length?d[4].map((e,ei)=>ex(e,ei,i)).join(''):`<div class="offd"><h2>Day off</h2>Descanso. Sono, comida e água em dia.</div>`)+missEnd(i);fxReset()}
@@ -712,11 +712,11 @@ day.addEventListener('click',ev=>{const okb=ev.target.closest('[data-ok]');
 function swRender(a,b,tab,q){const e=D[a][4][b],cur=SUBN(a,b),el=document.getElementById('swp');
  const btn=n=>'<button data-swp="'+esc(n)+'" data-k="'+a+','+b+'">'+esc(n)+(n===cur?' (atual)':'')+'</button>';
  let body='';
- if(tab==='g'){const al=swAlts(e[0]);body='<p>Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]]||'')+'). Planilha: '+esc(e[0])+'</p>'+(al.length?al.map(btn).join(''):'<p>Nenhuma opção cadastrada para este músculo.</p>')}
+ if(tab==='g'){const al=swAlts(e[0]);body='<p>Mesmo músculo principal ('+esc((MUS[e[0]]||[])[1]||GRP[e[0]]||'')+'). Exercício original: '+esc(e[0])+'</p>'+(al.length?al.map(btn).join(''):'<p>Nenhuma opção cadastrada para este músculo.</p>')}
  else if(tab==='t'){const ql=(q||'').toLowerCase(),all=Object.keys(GRP).filter(n=>n!==e[0]&&(!ql||n.toLowerCase().includes(ql))).sort((x,y)=>(GRP[x]||'').localeCompare(GRP[y]||'')||x.localeCompare(y)).slice(0,80);let g='';body='<input id="swq" class="swq" placeholder="Buscar exercício" value="'+esc(q||'')+'" autocomplete="off">'+all.map(n=>{let h='';if(GRP[n]!==g){g=GRP[n];h='<div class="swg">'+esc(g)+'</div>'}return h+btn(n)}).join('')}
  else{body='<p>Fez um exercício que não está na lista? Digite o nome. O treino fica registrado com esse nome, e o previsto continua visível.</p><input id="swo" class="swq" placeholder="Nome do exercício" autocomplete="off"><button class="go" data-swo data-k="'+a+','+b+'">Usar este exercício</button>'}
  const tb=[['g','Mesmo músculo'],['t','Todos'],['o','Outro']].map(([k,t])=>'<button class="swt'+(k===tab?' on':'')+'" data-swt="'+k+'" data-k="'+a+','+b+'">'+t+'</button>').join('');
- el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício da planilha</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
+ el.innerHTML='<div class="sh3"><h4>Trocar exercício</h4><div class="swtabs">'+tb+'</div>'+body+(cur?'<button class="rc" data-swr data-k="'+a+','+b+'">Voltar ao exercício original</button>':'')+'<button class="cl" data-swc>Fechar</button></div>';el.hidden=false;
  if(tab==='t'){const i=document.getElementById('swq');if(i){i.oninput=()=>{const p=i.selectionStart;swRender(a,b,'t',i.value);const n=document.getElementById('swq');n.focus();n.setSelectionRange(p,p)}}}}
 day.addEventListener('click',ev=>{if(ev.target.closest('[data-swno]')){toast('Primeiro exercício do treino: é a variação principal, não dá para trocar');return}const sw=ev.target.closest('[data-sw]');if(sw){const[a,b]=sw.dataset.sw.split(',').map(Number);swRender(a,b,'g','');return}
  if(ev.target.closest('[data-chgx]')){let l=[];try{l=JSON.parse(localStorage.getItem('rpe6chg')||'[]')}catch(e){}try{localStorage.setItem('rpe6chg',JSON.stringify(l.filter(c=>c.w!==WK)))}catch(e){}const y=scrollY;renderCurrent();scrollTo(0,y)}});
@@ -726,7 +726,7 @@ document.getElementById('swp').addEventListener('click',ev=>{const el=document.g
  if(p||r){const[a,b]=(p||r).dataset.k.split(',').map(Number),e=D[a][4][b],key='rpe6sub|'+WK+'|'+a+'|'+b;
   const oldSub=localStorage.getItem(key);if(p)localStorage.setItem(key,JSON.stringify({o:e[0],n:p.dataset.swp}));else localStorage.removeItem(key);HC=null;
   sets(e).forEach((s,si)=>{const v=get(K(a,b,si));if(v&&(v.kg||v.r||v.rpe||v.ok))putq(K(a,b,si),v)});
-  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toastUndo(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício da planilha',()=>{if(oldSub===null)localStorage.removeItem(key);else localStorage.setItem(key,oldSub);HC=null;const y2=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y2)});if(p)setTimeout(()=>pbxShow('sw',{a,b}),700);return}
+  el.hidden=true;document.getElementById('prq').hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toastUndo(p?'Trocado por '+p.dataset.swp:'Voltou ao exercício original',()=>{if(oldSub===null)localStorage.removeItem(key);else localStorage.setItem(key,oldSub);HC=null;const y2=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y2)});if(p)setTimeout(()=>pbxShow('sw',{a,b}),700);return}
  if(ev.target.closest('[data-swc]')||ev.target===el)el.hidden=true});
 /* ===== Histórico, foco, sessão, PR, e1RM ===== */
 let HC=null;
@@ -812,7 +812,7 @@ function lstSpan(di,ei,si){return `<span class="lst">${lstInner(di,ei,si)}</span
 function updLst(row){const[a,b,c]=row.dataset.k.split(',');const el=row.querySelector('.lst');if(el)el.innerHTML=lstInner(+a,+b,+c)}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function parseRest(t){t=String(t||'').toLowerCase().replace(/\s/g,'');if(!t)return null;let m=t.match(/^(\d+)min(?:(\d+)s?)?/);if(m)return +m[1]*60+(+m[2]||0);m=t.match(/^(\d+)s/);if(m)return +m[1];return null}
-function autoRest(a,b){const sec=parseRest((D[a][4][b]||[])[8]);if(sec){document.getElementById('tml').textContent='Descanso da planilha';rest(sec)}else{document.getElementById('tml').textContent='Descanso';askRest()}}
+function autoRest(a,b){const sec=parseRest((D[a][4][b]||[])[8]);if(sec){document.getElementById('tml').textContent='Descanso';rest(sec)}else{document.getElementById('tml').textContent='Descanso';askRest()}}
 document.getElementById('tmc').onclick=()=>{clearTimeout(chT);tm.classList.add('ch');chT=setTimeout(()=>tm.classList.remove('ch'),12000)};
 let rendI=0,rendT=0;const rend=document.getElementById('rend');
 function rendUp(){const t=Math.max(0,Math.floor((Date.now()-rendT)/1000)),el=document.getElementById('rendt');if(el)el.textContent=t<2?'agora':'há '+fmt(t)}
@@ -958,11 +958,11 @@ function renderSW(){const c={};const add=(k,v)=>{c[k]=(c[k]||0)+v};
   const g=GRP[e[0]]||({S:'Agachamento',B:'Supino',D:'Terra'})[e[1]]||(e[10]?'Sem cadastro':null);if(g)add(g,n)}));
  const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);const mx=Math.max(1,...ks.map(k=>c[k]));const fv=v=>Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');
  document.getElementById('sw').innerHTML=ks.map(k=>{const col=GC[k]||'#9a9aa1';return `<div class="swr"><b style="color:${col}">${esc(k)}</b><div class="bar" style="--c:${col};--c2:${col}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${fv(c[k])}</b></span></div>`}).join('')||'<small class="pzn">Sem treino nesta semana.</small>';
- document.getElementById('swn').textContent='Séries por músculo na semana: o músculo principal (agonista) conta 1 série e o ajudante (sinergista) conta meia série. No terra, os paravertebrais trabalham de forma dinâmica e também isométrica, o que gera muita fadiga.'}
+ document.getElementById('swn').textContent='Séries por músculo na semana: o músculo principal (agonista) conta 1 série e o ajudante (sinergista) conta meia série.'}
 const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
 function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
  document.getElementById('wlab').textContent=w===CUR?'Semana atual':w>CUR&&WEEKS.indexOf(w)<WEEKS.indexOf(CUR)?'Próxima semana':'Semana anterior';
- document.getElementById('wnote').textContent=SRC[w]==='planilha'?'Treino lido da planilha em tempo real.':{'21/12/26':'Semana montada por mim com o que você descreveu. Cargas copiadas das semanas anteriores, ajuste na planilha quando criar a aba.','14/12/26':'A aba 14/12 ainda não existe na planilha. Prescrição montada com os seus recados e as cargas da 07/12. Segunda já está registrada.','07/12/26':'Prescrição da aba 07/12/26.'}[w]||'';
+ document.getElementById('wnote').textContent='';
  wl.innerHTML=WEEKS.map(x=>`<button data-w="${x}" aria-current="${x===w}">${x===CUR?'Atual · ':x===WEEKS[0]?'Próxima · ':''}${x}</button>`).join('');renderSW();drawTabs();show(w===CUR?hj:0);wsbUi()}
 
 /* ===== resumo da semana anterior e desempenho por exercício ===== */
@@ -970,7 +970,7 @@ function setWeek(w){WK=w;D=WDATA[w];{const p=PER[w];pM.textContent=p[0];pB.textC
 /* ===== unidade de carga: kg, libras ou placas ===== */
 var UNK=null;
 function openUn(a,b){UNK=[a,b];const nm=exNm(a,b),U=unitOf(nm),el=document.getElementById('un');
- el.innerHTML='<div class="pq"><button class="cl" data-unx aria-label="Fechar">&#10005;</button><h4>Unidade de carga</h4><p class="nm">'+esc(nm)+'</p><button class="bt" data-uns="kg" aria-pressed="'+(U.u==='kg')+'">Quilos (kg)</button><button class="bt" data-uns="lb" aria-pressed="'+(U.u==='lb')+'">Libras (lb)</button><button class="bt" data-uns="pl" aria-pressed="'+(U.u==='pl')+'">Placas (sem numeração)</button><label>Peso de cada placa em kg (só para placas, neste exercício)<input id="unpk" inputmode="decimal" value="'+String(U.pk||10).replace('.',',')+'"></label><p style="margin-top:10px;font-size:12px;color:#9a9aa2">Quilos e libras valem para todos os exercícios. Placas valem só para este. A planilha sempre recebe kg.</p></div>';el.hidden=false}
+ el.innerHTML='<div class="pq"><button class="cl" data-unx aria-label="Fechar">&#10005;</button><h4>Unidade de carga</h4><p class="nm">'+esc(nm)+'</p><button class="bt" data-uns="kg" aria-pressed="'+(U.u==='kg')+'">Quilos (kg)</button><button class="bt" data-uns="lb" aria-pressed="'+(U.u==='lb')+'">Libras (lb)</button><button class="bt" data-uns="pl" aria-pressed="'+(U.u==='pl')+'">Placas (sem numeração)</button><label>Peso de cada placa em kg (só para placas, neste exercício)<input id="unpk" inputmode="decimal" value="'+String(U.pk||10).replace('.',',')+'"></label><p style="margin-top:10px;font-size:12px;color:#9a9aa2">Quilos e libras valem para todos os exercícios. Placas valem só para este. O treino é sempre salvo em kg.</p></div>';el.hidden=false}
 document.getElementById('un').addEventListener('click',ev=>{const el=document.getElementById('un');if(ev.target===el||ev.target.closest('[data-unx]')){el.hidden=true;return}const b=ev.target.closest('[data-uns]');if(!b||!UNK)return;const[a,c]=UNK,nm=exNm(a,c),k=prNm(nm);
  try{if(b.dataset.uns==='pl'){const pk=nzh(document.getElementById('unpk').value);if(!pk||pk<=0){toast('Informe o peso de cada placa em kg');return}localStorage.setItem('rpe6unx|'+k,'pl');localStorage.setItem('rpe6pk|'+k,String(pk))}else{localStorage.removeItem('rpe6unx|'+k);localStorage.setItem('rpe6un',b.dataset.uns)}}catch(e){}
  el.hidden=true;const y=scrollY;FXKEEP=fx;renderCurrent();scrollTo(0,y);toast('Unidade: '+ulab(unitOf(nm)))});
@@ -1113,13 +1113,13 @@ function useLive(j,first){if(!applyLive(j))return;LIVEW=j.semanas||[];
 const _sw=setWeek;
 setWeek=async function(w){if(LIVEW.indexOf(w)>=0&&SRC[w]!=='planilha'){try{applyLive(await apiTreino(w))}catch(e){}}_sw(w)};
 document.getElementById('refw').onclick=async()=>{const b=document.getElementById('refw');b.disabled=true;b.textContent='Atualizando...';
- try{const j=await apiTreino(WK,true);if(j.ok){if(j.semana===CUR){try{localStorage.setItem('rpe6lv',JSON.stringify(j))}catch(e){}useLive(j,false)}else{applyLive(j);setWeek(WK)}toast('Treino atualizado da planilha')}else toast('Não consegui ler a planilha ('+(j.erro||'erro')+')')}catch(e){toast('Sem conexão para atualizar')}
+ try{const j=await apiTreino(WK,true);if(j.ok){if(j.semana===CUR){try{localStorage.setItem('rpe6lv',JSON.stringify(j))}catch(e){}useLive(j,false)}else{applyLive(j);setWeek(WK)}toast('Treino atualizado')}else toast('Não consegui atualizar o treino')}catch(e){toast('Sem conexão para atualizar')}
  b.disabled=false;b.textContent='Atualizar treino'};
 async function liveInit(){if(!location.hostname.endsWith('rpe6.com.br'))return;
  try{const c=JSON.parse(localStorage.getItem('rpe6lv')||'null');if(c)useLive(c,true)}catch(e){}
- {const wn=document.getElementById('wnote');if(!/^Treino lido/.test(wn.textContent))wn.textContent='Atualizando o treino da planilha...'}
+ 
  try{const j=await apiTreino();if(j.ok){try{localStorage.setItem('rpe6lv',JSON.stringify(j))}catch(e){}useLive(j,true)}
-  else document.getElementById('wnote').textContent='Não consegui ler a planilha ('+(j.erro||'erro')+'). Mostrando o último treino salvo.'}catch(e){}}
+  else document.getElementById('wnote').textContent='Não consegui atualizar o treino. Mostrando o último salvo.'}catch(e){}}
 
 const OneRM={S:242.5,B:145,D:287.5};
 const nz=x=>{const t=String(x??'').replace(',','.');if(/[-/]/.test(t)){const q=t.split(/[-/]/).map(parseFloat).filter(v=>!isNaN(v));return q.length?q.reduce((a,b)=>a+b)/q.length:null}const v=parseFloat(t);return isNaN(v)?null:v};
