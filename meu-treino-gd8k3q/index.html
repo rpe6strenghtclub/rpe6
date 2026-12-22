@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261222-1445">
-<script>(function(){var B="20261222-1445";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261222-1620">
+<script>(function(){var B="20261222-1620";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -495,17 +495,15 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
  <div class="card" style="--c:#e0b043"><div class="ct">Sua academia</div>
   <div class="aqg">
    <label>Tipo de anilha<select id="aqt"><option value="nao">Não olímpica</option><option value="oli">Olímpica</option></select></label>
-   <label>Maior anilha (kg)<select id="aqM"><option>25</option><option>20</option><option>15</option><option>10</option></select></label>
-   <label>Menor anilha (kg)<select id="aqm"></select></label>
    <label>Barra (kg)<select id="aqb"><option value="20">20 kg masculina</option><option value="15">15 kg feminina</option><option value="10">10 kg</option></select></label>
-  </div><small class="pzn" id="aqh" style="display:block;margin-top:8px;text-align:center"></small></div>
+  </div><div class="pzn" style="margin-top:10px">Anilhas que existem na sua academia (toque para marcar ou desmarcar)</div><div class="aqpl" id="aqpl"></div><small class="pzn" id="aqh" style="display:block;margin-top:8px;text-align:center"></small></div>
  <div class="card" style="--c:#ea2530;margin-top:10px"><div class="ct">Série principal de hoje</div><div class="aqn" id="aqn" hidden></div>
   <div class="aqv" id="aqv"></div>
   <label class="aqk">Carga da série principal (kg)<input id="aqk" inputmode="decimal" placeholder="ex.: 140"></label>
   <div class="aqg" id="aqa" hidden style="margin-top:8px"><label>Repetições da série<input id="aqre" inputmode="numeric"></label><label>RPE prescrito<input id="aqrp" inputmode="decimal" placeholder="8"></label><label>Equipamento<select id="aqe"><option value="barra">Barra ou halter com anilhas</option><option value="pino">Polia ou máquina de pino</option><option value="anil">Máquina de anilhas (sem barra)</option></select></label><label id="aqsl">Pulo de carga (kg)<select id="aqs"><option>1</option><option>2,5</option><option>5</option><option>10</option></select></label><div id="mqi" class="mqi" hidden></div></div>
   <small id="aqr" class="pzn"></small></div>
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Séries de aquecimento</div><div id="aqo"></div>
-  <small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
+  <small class="pzn" style="display:block;margin-bottom:8px;color:#e0b043">Anote em "Usei" a carga que você fez de verdade no aquecimento. É opcional, mas ajuda o app a calibrar as suas próximas séries.</small><small class="pzn">No máximo 6 reps no aquecimento. Cada série igual à principal: mesmo brace, mesma descida, mesmas pausas. Descanso de 30 s a 2 min, mais perto da carga de trabalho, mais descanso. Séries de trabalho: 2 a 5 min. Linha cinza: anilhas de cada lado da barra.</small></div>
 </main></section>
 <div id="swp" hidden></div><div id="un" hidden role="dialog" aria-modal="true"></div><div id="shs" hidden role="dialog" aria-modal="true"></div><div id="shr" hidden></div><div id="pf" hidden></div><div id="prp" hidden></div><div id="prq" hidden role="dialog" aria-modal="true"></div><div id="asb" hidden role="status"></div><div id="fin" hidden role="alertdialog" aria-modal="true"></div><div id="ses"></div><div class="rend" id="rend" hidden role="alertdialog" aria-live="assertive"></div><div class="toast" id="toast" hidden role="status"></div><div class="sum" id="sum" hidden></div>
 <nav class="bn" id="bn" aria-label="Seções"><button data-s="treino" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button><button data-s="aq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.1 2 .9 3 2 3 0-3-1-5 .8-8.8z"/></svg>Aquecimento</button><button data-s="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button><button data-s="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Resumo</button><button data-s="gui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Guia</button></nav>
@@ -516,7 +514,7 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
 (function(){let CT='Gabriel Duques',ok=true;
  try{if(window.frameElement&&frameElement.id==='trv'){CT='';try{CT=(JSON.parse(localStorage.getItem('rpe6tk')||'null')||{}).n||''}catch(e){}
   if(!CT){const v=localStorage.getItem('rpe6me')||'';CT=v;try{const j=JSON.parse(v);CT=typeof j==='string'?j:''}catch(e){}}}}catch(e){}
- const RX=/^rpe6(?:(?:tr|act|aq|aqd|aqm|arc|bak|chg|cmp|cq|cqlv|cqsel|dg|eff|evq|exs2|ids|ks|kt|lh|miss|mq|nb|nbs|prm|prmig|prq|queue|ses|sh|sim|sk|sub|trd|un|unx|wk|xs)(?:\||$)|(?:pk|pr|prs)\|)/;
+ const RX=/^rpe6(?:(?:tr|act|aq|aqd|aqm|aqw|arc|bak|chg|cmp|cq|cqlv|cqsel|dg|eff|evq|exs2|ids|ks|kt|lh|miss|mq|nb|nbs|prm|prmig|prq|queue|ses|sh|sim|sk|sub|trd|un|unx|wk|xs)(?:\||$)|(?:pk|pr|prs)\|)/;
  const mv=(a,b)=>{const v=localStorage.getItem(a);if(v===null)return;localStorage.setItem(b,v);localStorage.removeItem(a)};
  try{const ow=localStorage.getItem('rpe6own')||'Gabriel Duques';
   if(CT&&CT!==ow){const ks=Object.keys(localStorage).filter(k=>RX.test(k)).sort((a,b)=>(b==='rpe6queue')-(a==='rpe6queue'));
@@ -1423,11 +1421,13 @@ const aqSave=()=>{try{localStorage.setItem('rpe6aq',JSON.stringify(AQS))}catch(e
 const PCOL={25:['#ea2530','#fff',40],20:['#4a7fe0','#fff',36],15:['#e0b043','#111',32],10:['#2fb873','#04140b',28],5:['#e9e9ec','#111',24],2.5:['#2a2a2e','#e9e9ec',24],1.25:['#3a3a40','#e9e9ec',22]};
 const chip=p=>{const c=PCOL[p]||['#2a2a2e','#bdbdc2',22];return `<i class="pc" style="background:${c[0]};color:${c[1]};min-width:${c[2]}px">${fk(p)}</i>`};
 const mr=(x,m)=>Math.round(x/m+1e-9)*m,fk=v=>String(Math.round(v*100)/100).replace('.',',');
+const PALL=[30,25,20,15,10,5,4,3,2.5,2,1.25,1,0.5];
+function aqPlates(){let p=AQS.plates;if(!Array.isArray(p)||!p.length)p=AQS.tipo==='nao'?[25,20,10,5,4,2,1,0.5]:[25,20,15,10,5,2.5,1.25,0.5];return p.map(Number).sort((a,b)=>b-a)}
+function aqG(){const p=aqPlates();return p[p.length-1]}
 function aqMenores(){return AQS.tipo==='nao'?[2,1,0.5]:[2.5,1.25,0.5]}
-function aqCalc(){const main=num(AQS.kg);if(!main)return null;const nao=AQS.tipo==='nao',bar=+AQS.bar,menor=+AQS.menor,dl=AQS.mov==='D';
- const g=nao?(menor>=2?2:menor>=1?1:0.5):(menor>=2.5?2.5:menor>=1.25?1.25:menor>=0.5?0.5:0.25);
- const pl=(nao?[25,20,10,5,4,2,1,0.5]:[25,20,15,10,5,2.5,1.25,0.5,0.25]).filter(p=>p<=+AQS.maior&&p>=g);
- const rd=main>=60?Math.ceil((nao?4:5)/(2*g))*(2*g):2*g;
+function aqCalc(){const main=num(AQS.kg);if(!main)return null;const bar=+AQS.bar,dl=AQS.mov==='D';
+ const pl=aqPlates(),g=aqG();
+ const rd=main>=60?Math.ceil((pl.includes(2.5)||pl.includes(1.25)?5:4)/(2*g))*(2*g):2*g;
  const rm=AQRM[AQS.mov],it=rm?main/rm:1;
  const last=mr((it>=0.9?0.95:it>=0.8?0.92:0.88)*main,2*g);
  const out=[];const s1=dl?bar+40:bar;out.push({kg:s1,r:6});let mx=s1;
@@ -1441,15 +1441,14 @@ function aqCalc(){const main=num(AQS.kg);if(!main)return null;const nao=AQS.tipo
  return{rows:out.map(o=>({...o,p:lado(o.kg)})),main,mp:lado(main),it,rm}}
 function renderAq(){
  const $=id=>document.getElementById(id);
- $('aqt').value=AQS.tipo;$('aqM').value=String(AQS.maior);$('aqb').value=String(AQS.bar);
- const ms=aqMenores();if(!ms.includes(+AQS.menor))AQS.menor=ms[1];
- $('aqm').innerHTML=ms.map(x=>`<option value="${x}">${fk(x)}</option>`).join('');$('aqm').value=String(AQS.menor);
+ $('aqt').value=AQS.tipo;$('aqb').value=String(AQS.bar);
  $('aqv').innerHTML=['S','B','D','O','A'].map(m=>`<button data-m="${m}" aria-pressed="${AQS.mov===m}">${AQN[m]}</button>`).join('');
- $('aqh').textContent='Anilhas: '+(AQS.tipo==='nao'?'25, 20, 10, 5, 4, 2, 1':'25, 20, 15, 10, 5, 2,5, 1,25')+' kg';
+ {const pl=aqPlates();$('aqpl').innerHTML=PALL.map(p=>`<button type="button" data-p="${p}" aria-pressed="${pl.includes(p)}">${fk(p)}</button>`).join('');$('aqh').textContent=Array.isArray(AQS.plates)&&AQS.plates.length?'Barra montada só com: '+pl.map(fk).join(', ')+' kg. Menor pulo: '+fk(2*aqG())+' kg.':'Marque as anilhas da sua academia: o aquecimento da barra usa só elas. Sem marcar, vale o padrão.'}
  $('aqk').value=AQS.kg;{const n=$('aqn'),on=AQS.ctx&&AQS.exn;n.hidden=!on;if(on)n.innerHTML='Exercício: <b>'+esc(AQS.exn)+'</b>'+(AQS.eqn?' · '+esc(AQS.eqn):'')}$('aqa').hidden=AQS.mov!=='A';$('aqre').value=AQS.re||'';mqFill();$('aqe').value=AQS.ae||'pino';mqInfo();$('aqs').value=AQS.as||'5';$('aqsl').hidden=(AQS.ae||'pino')!=='pino';$('aqrp').value=AQS.rp||'';
  const c=aqCalc();$('aqr').textContent=AQRM[AQS.mov]?'1RM atual de '+AQN[AQS.mov]+': '+fk(AQRM[AQS.mov])+' kg.':'';
  aqPaint()}
-['aqt','aqM','aqm','aqb'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{const k={aqt:'tipo',aqM:'maior',aqm:'menor',aqb:'bar'}[id];AQS[k]=e.target.value;aqSave();renderAq()}));
+['aqt','aqb'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{const k={aqt:'tipo',aqb:'bar'}[id];AQS[k]=e.target.value;if(id==='aqt')delete AQS.plates;aqSave();renderAq()}));
+document.getElementById('aqpl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=+b.dataset.p;let pl=aqPlates();pl=pl.includes(p)?pl.filter(x=>x!==p):pl.concat(p);if(!pl.length)return;AQS.plates=pl.sort((x,y)=>y-x);aqSave();renderAq()});
 document.getElementById('aqk').addEventListener('input',e=>{AQS.kg=e.target.value;aqSave();const keep=document.activeElement;const c=aqCalc();aqPaint()});
 document.getElementById('aqv').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;AQS.mov=b.dataset.m;aqSave();renderAq()});
 day.addEventListener('click',ev=>{const w=ev.target.closest('[data-wu]');if(!w)return;const[a,b]=w.dataset.wu.split(',').map(Number);const e=D[a][4][b];const l=e[3][0]||[];
@@ -1464,7 +1463,9 @@ function aqMem(){try{return JSON.parse(localStorage.getItem('rpe6aqm')||'{}')}ca
 function aqMemSave(){if(!AQS.exn)return;const m=aqMem();m[AQS.exn]={ae:AQS.ae,as:AQS.as};try{localStorage.setItem('rpe6aqm',JSON.stringify(m))}catch(e){}}
 function aqKey(){const c=AQS.ctx;return c?'rpe6aqd|'+c.w+'|'+c.di+'|'+c.ei:null}
 function aqDone(){try{return JSON.parse(localStorage.getItem(aqKey())||'[]')}catch(e){return[]}}
-function aqPaint(){aqPaint0();const k=aqKey();if(!k)return;const d=aqDone();document.querySelectorAll('#aqo .aql:not(.pr)').forEach((r,i)=>{r.classList.toggle('dn',d.includes(i));const b=document.createElement('button');b.className='aqd';b.dataset.i=i;b.setAttribute('aria-label','Marcar série de aquecimento como feita');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';r.appendChild(b)})}
+function aqWk(){const c=AQS.ctx;return c?'rpe6aqw|'+c.w+'|'+c.di+'|'+c.ei:null}
+function aqPaint(){aqPaint0();const k=aqKey();if(!k)return;const d=aqDone();let W={};try{W=JSON.parse(localStorage.getItem(aqWk())||'{}')}catch(e){}document.querySelectorAll('#aqo .aql:not(.pr)').forEach((r,i)=>{r.classList.toggle('dn',d.includes(i));{const w=document.createElement('label');w.className='aqu';w.innerHTML='Usei (kg)<input inputmode="decimal" data-wi="'+i+'" placeholder="'+String(r.dataset.kg||'').replace('.',',')+'" value="'+(W[i]!=null?String(W[i]).replace('.',','):'')+'">';r.appendChild(w)}const b=document.createElement('button');b.className='aqd';b.dataset.i=i;b.setAttribute('aria-label','Marcar série de aquecimento como feita');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';r.appendChild(b)})}
+document.getElementById('aqo').addEventListener('change',e=>{const t=e.target.closest('[data-wi]');if(!t)return;const k=aqWk();if(!k)return;let W={};try{W=JSON.parse(localStorage.getItem(k)||'{}')}catch(x){}const v=num(t.value);if(v)W[t.dataset.wi]=v;else delete W[t.dataset.wi];try{localStorage.setItem(k,JSON.stringify(W))}catch(x){}});
 document.getElementById('aqo').addEventListener('click',e=>{const b=e.target.closest('.aqd');if(!b)return;const k=aqKey();if(!k)return;let d=aqDone();const i=+b.dataset.i;d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);try{localStorage.setItem(k,JSON.stringify(d))}catch(x){}aqPaint()});
 
 /* ===== Máquinas salvas (pesos próprios, por aluno) ===== */
@@ -1483,7 +1484,7 @@ function mqPaint(o,kg,re,rp,p,ae){const m=mqGet(ae.slice(3));if(!m||!m.v.length)
  const f=m.un==='lb'?0.45359237:1,st=m.v.map(x=>({u:x,kg:x*f})),near=t=>st.reduce((a,b)=>Math.abs(b.kg-t)<Math.abs(a.kg-t)?b:a);
  const fmt=s=>m.un==='lb'?fk(s.u)+' lb <span class="sa">('+fk(Math.round(s.kg*10)/10)+' kg)</span>':fk(s.u)+' kg';
  const wk=near(kg),rows=kg<=12?[[0.6,6]]:[[0.5,8],[0.75,4]],seen=[];let h='',i=0;
- rows.forEach(q=>{const s=near(kg*q[0]);if(s.u>=wk.u||seen.includes(s.u))return;seen.push(s.u);i++;h+='<div class="aql"><b>'+i+'ª</b><span>'+fmt(s)+' × '+q[1]+'</span><em>'+Math.round(q[0]*100)+'% da carga de trabalho (degrau mais próximo da máquina)</em></div>'});
+ rows.forEach(q=>{const s=near(kg*q[0]);if(s.u>=wk.u||seen.includes(s.u))return;seen.push(s.u);i++;h+='<div class="aql" data-kg="'+s.kg.toFixed(1)+'"><b>'+i+'ª</b><span>'+fmt(s)+' × '+q[1]+'</span><em>'+Math.round(q[0]*100)+'% da carga de trabalho (degrau mais próximo da máquina)</em></div>'});
  if(!h)h='<p class="pzn">A carga de trabalho já é o menor peso desta máquina. Faça uma série de adaptação leve, com menos esforço.</p>';
  o.innerHTML=h+'<div class="aql pr"><b>Série</b><span>'+fmt(wk)+' × '+fk(re)+' · RPE '+fk(rp)+'</span><em>'+(Math.abs(wk.kg-kg)>0.05?'Carga prescrita '+fk(kg)+' kg; este é o degrau mais próximo. ':'')+(p?fk(re)+' reps no RPE '+fk(rp)+' equivale a cerca de '+Math.round(p)+'% do 1RM estimado deste exercício.':'')+'</em></div>'}
 function mqImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
@@ -1505,14 +1506,35 @@ function mqOpen(id){const m=id?mqGet(id):null;let foto=m&&m.f?m.f:'';const d=doc
  const x2=q('#mqx2');if(x2)x2.onclick=()=>{if(!x2.dataset.c){x2.dataset.c='1';x2.textContent='Toque de novo para excluir';setTimeout(()=>{x2.dataset.c='';x2.textContent='Excluir'},4000);return}
   mqPut(mqAll().filter(x=>x.id!==m.id));if(AQS.ae==='mq:'+m.id){AQS.ae='pino';aqSave()}d.remove();renderAq()}}
 (function(){const st=document.createElement('style');st.textContent='.mqi{grid-column:1/-1;display:flex;gap:10px;align-items:center;border:1px solid #ffffff2e;border-radius:12px;padding:8px;background:linear-gradient(160deg,#2a0a0d,#541016)}.mqi img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none}.mqi.big{flex-direction:column;align-items:stretch}.mqi.big img{width:100%;height:auto;max-height:70vh}.mqi small{display:block;color:#d6d6da;margin:2px 0 6px}.mqi button{padding:7px 10px;border-radius:10px;border:1px solid #ffffff44;background:#00000066;color:#fff;font-weight:700}.mqd{position:fixed;inset:0;z-index:200;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}.mqb{width:min(94vw,380px);max-height:94vh;overflow:auto;border-radius:18px;padding:18px;background:linear-gradient(160deg,#0b0b0d,#2a0507);border:2px solid #b3121a;color:#fff}.mqb h3{margin:0 0 6px}.mqb p,.mqb small{font-size:13px;color:#d8d8de;margin:0 0 10px;display:block}.mqb label{display:block;font-size:13px;margin:8px 0}.mqb input,.mqb select,.mqb textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:11px;border-radius:10px;border:1px solid #ffffff44;background:#000;color:#fff;font-size:16px}.mqf{margin:10px 0}.mqf img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px}.mqbtn{padding:11px;border-radius:10px;border:1px solid #ffffff44;background:#ffffff14;text-align:center;font-weight:700;cursor:pointer}.mqe{min-height:18px;color:#ff8a7c;font-size:13px;margin:6px 0}.mqa{display:flex;flex-direction:column;gap:6px}.mqa button{padding:13px;border-radius:12px;border:0;font-weight:800;font-size:15px;background:#ffffff14;color:#fff}.mqa .mqs{background:linear-gradient(135deg,#8e0f16,#d3171f)}.mqa .mqr{background:#4a1014}';document.head.appendChild(st)})();
+
+/* ===== Sugestões de carga na série (digitar continua livre) ===== */
+function ksgList(row){const[a,b,c]=row.dataset.k.split(',').map(Number),e=D[a]&&D[a][4][b];if(!e)return null;const nm=exNm(a,b);if(unitOf(nm).u!=='kg')return null;
+ const s=sets(e)[c];let ref=0;const nums=String(s&&s.kg||'').split(/[-/]/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0);
+ if(nums.length)ref=nums.reduce((x,y)=>x+y,0)/nums.length;
+ for(let i=c-1;i>=0&&!ref;i--){const v=get(K(a,b,i));if(v&&num(v.kg))ref=num(v.kg)}
+ if(!ref){const L=lastOf(nm,a);if(L&&L.length)ref=num(L[L.length-1].kg)||0}
+ if(!ref)return null;
+ const M=aqMem()[nm],ae=(M&&M.ae)||((e[1]==='A'||e[1]==='O')?(/barra|halter/i.test(String(e[2]||''))?'barra':'pino'):'barra'),out=[];
+ if(String(ae).startsWith('mq:')){const m=mqGet(ae.slice(3));if(m){const f=m.un==='lb'?0.45359237:1;m.v.forEach(x=>{const kg=Math.round(x*f*10)/10;if(kg>=ref*0.75&&kg<=ref*1.25)out.push([kg,m.un==='lb'?x+' lb':'',Math.abs(kg-ref)<=ref*0.04])})}}
+ else{const st=(ae==='barra'||ae==='anil')?2*aqG():(num(M&&M.as)||5),lo=Math.ceil(ref*0.8/st-1e-9),hi=Math.floor(ref*1.2/st+1e-9);let best=null;for(let i=lo;i<=hi;i++){const kg=Math.round(i*st*100)/100;const o=[kg,'',false];out.push(o);if(!best||Math.abs(kg-ref)<Math.abs(best[0]-ref))best=o}if(best)best[2]=true}
+ return out}
+let ksgEl=null;const ksgClose=()=>{if(ksgEl){ksgEl.remove();ksgEl=null}};
+document.addEventListener('focusin',ev=>{try{const t=ev.target;if(!t.matches||!t.matches('.st input[data-f=kg]')){if(!(t.closest&&t.closest('.ksg')))ksgClose();return}
+ ksgClose();const row=t.closest('.st'),L=ksgList(row);if(!L||!L.length)return;
+ ksgEl=document.createElement('div');ksgEl.className='ksg';ksgEl.innerHTML='<small>Sugestões de carga. Você pode digitar outro valor.</small><div class="ksr">'+L.map(x=>'<button type="button" data-v="'+String(x[0]).replace('.',',')+'"'+(x[2]?' class="ref"':'')+'>'+fk(x[0])+(x[1]?'<i>'+x[1]+'</i>':'')+'</button>').join('')+'</div>';
+ row.insertAdjacentElement('afterend',ksgEl);const ksr=ksgEl.querySelector('.ksr'),rf=ksgEl.querySelector('.ref');if(rf)ksr.scrollLeft=rf.offsetLeft-ksr.clientWidth/2+rf.clientWidth/2;
+ ksgEl.addEventListener('pointerdown',e=>e.preventDefault());
+ ksgEl.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;t.value=bt.dataset.v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))})}catch(x){}});
+document.addEventListener('pointerdown',ev=>{if(ksgEl&&!ev.target.closest('.ksg')&&!ev.target.closest('.st input[data-f=kg]'))ksgClose()});
+(function(){const st=document.createElement('style');st.textContent='.aqpl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.aqpl button{min-width:48px;padding:9px 10px;border-radius:10px;border:1px solid #ffffff33;background:#1d1d21;color:#cfcfd4;font-weight:700;font-size:14px}.aqpl button[aria-pressed=true]{background:linear-gradient(160deg,#8e0f16,#d3171f);color:#fff;border-color:#ffffff55}.aqu{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfcfd4;margin-left:auto}.aqu input{width:64px;padding:6px;border-radius:8px;border:1px solid #ffffff44;background:#000;color:#fff;font-size:15px;text-align:center}.ksg{margin:4px 0 8px}.ksg small{display:block;font-size:11.5px;color:#b9b9c0;margin-bottom:4px}.ksr{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}.ksr button{flex:none;padding:9px 13px;border-radius:10px;border:1px solid #ffffff33;background:linear-gradient(160deg,#2a0a0d,#541016);color:#fff;font-weight:700;font-size:15px}.ksr button i{display:block;font-style:normal;font-size:10px;font-weight:400;color:#d6d6da}.ksr .ref{border-color:#e0b043;box-shadow:0 0 0 1px #e0b043}';document.head.appendChild(st)})();
 function syncAq(){const x=document.getElementById('aqx');if(x)x.hidden=!(AQFROM&&sec==='aq')}
 function aqPaint0(){const o=document.getElementById('aqo');
  if(AQS.mov==='A'){const kg=num(AQS.kg),re=num(AQS.re),rp=num(AQS.rp)||8;if(!kg||!re){o.innerHTML='<p class="pzn">Informe a carga e as repetições da série de trabalho.</p>';return}
   const ae=AQS.ae||'pino',st=num(AQS.as)||5,bar=+AQS.bar,p=pct(Math.min(16,Math.max(1,Math.round(re))),rp);if(String(ae).startsWith('mq:')){mqPaint(o,kg,re,rp,p,ae);return}
-  const g=AQS.tipo==='nao'?(+AQS.menor>=2?2:+AQS.menor>=1?1:0.5):(+AQS.menor>=2.5?2.5:+AQS.menor>=1.25?1.25:0.5);
+  const g=aqG();
   const m=ae==='pino'?st:2*g,lo=ae==='barra'?bar:m,r=x=>Math.max(lo,Math.round(x/m)*m),rows=kg<=12&&ae!=='barra'?[[0.6,6]]:[[0.5,8],[0.75,4]];
-  o.innerHTML=rows.map((q,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r(kg*q[0]))} kg × ${q[1]}</span><em>${Math.round(q[0]*100)}% da carga de trabalho${ae==='barra'?' (peso total, com a barra)':ae==='anil'?' (só anilhas)':''}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(kg)} kg × ${fk(re)} · RPE ${fk(rp)}</span><em>${p?fk(re)+' reps no RPE '+fk(rp)+' equivale a cerca de '+Math.round(p)+'% do 1RM estimado deste exercício.':''}</em></div>`;return}
- const c=aqCalc();o.innerHTML=c?c.rows.map((r,i)=>`<div class="aql"><b>${i+1}ª</b><span>${fk(r.kg)} kg × ${r.r}</span><em>${r.p}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(c.main)} kg · ${Math.round(c.it*100)}% do 1RM</span><em>${c.mp}</em></div>`:'<p class="pzn">Digite a carga da série principal para ver o aquecimento.</p>'}
+  o.innerHTML=rows.map((q,i)=>`<div class="aql" data-kg="${r(kg*q[0])}"><b>${i+1}ª</b><span>${fk(r(kg*q[0]))} kg × ${q[1]}</span><em>${Math.round(q[0]*100)}% da carga de trabalho${ae==='barra'?' (peso total, com a barra)':ae==='anil'?' (só anilhas)':''}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(kg)} kg × ${fk(re)} · RPE ${fk(rp)}</span><em>${p?fk(re)+' reps no RPE '+fk(rp)+' equivale a cerca de '+Math.round(p)+'% do 1RM estimado deste exercício.':''}</em></div>`;return}
+ const c=aqCalc();o.innerHTML=c?c.rows.map((r,i)=>`<div class="aql" data-kg="${r.kg}"><b>${i+1}ª</b><span>${fk(r.kg)} kg × ${r.r}</span><em>${r.p}</em></div>`).join('')+`<div class="aql pr"><b>Série</b><span>${fk(c.main)} kg · ${Math.round(c.it*100)}% do 1RM</span><em>${c.mp}</em></div>`:'<p class="pzn">Digite a carga da série principal para ver o aquecimento.</p>'}
 
 let sec='treino';
 
