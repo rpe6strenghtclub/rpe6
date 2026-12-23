@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261223-0800">
-<script>(function(){var B="20261223-0800";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261223-0900">
+<script>(function(){var B="20261223-0900";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -77,8 +77,8 @@ main{padding:16px 0}
 .ok{height:44px;border-radius:10px;border:1px solid #2a2a2e;background:#050505;font-size:20px;color:#555}
 .st.d .ok{background:linear-gradient(180deg,#38cf86,#1d8a55);border-color:#46e094;color:#fff}
 .st.d input{border-color:#1d5a3a;background:#07160e}
-.acc{display:flex;gap:6px;padding:0 14px 6px;align-items:center;font-size:12px;color:var(--mu)}
-.acc button{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #2a2a2e;background:#151518;font-size:13px}
+.acc{display:flex;gap:8px;margin:6px 14px 10px;padding:8px 10px;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--tx,#f2f2f2);border:1px solid #3a3a40;border-radius:10px;background:#101013}
+.acc button{min-height:40px;min-width:68px;padding:0 12px;border-radius:9px;border:1px solid #5a1d22;background:#2a1013;font-size:14px;font-weight:700}
 .obs{display:grid;gap:8px;padding:8px 14px 12px}
 .ot{border-radius:10px;padding:8px 10px;background:#1a0709;border:1px solid #4a1016;font-size:14px}
 .ot span,.oa span{display:block;font:600 11px Inter;color:#ff8f96;margin-bottom:2px}
@@ -739,7 +739,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  <div class="sets"><div class="sh"><span>Série</span><span>Carga (${ulab(unitOf(sbn0(di,ei,e)))})</span><span>Reps feitas</span><span>RPE feito</span><span></span></div>${rows}</div>
  <div class="fbw" data-fbw="${di},${ei}">${fbBtns(di,ei)}</div>
  ${['S','B','D','O'].includes(e[1])?`<div class="e1b" data-e1="${di},${ei}">${e1Html(di,ei)}</div>`:''}
- ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
+ ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}"><span>Ajustar carga de todas as séries</span><span style="display:flex;gap:6px"><button data-d="-2.5">−2,5 kg</button><button data-d="2.5">+2,5 kg</button></span></div>`:''}
  ${(()=>{const t=esc(X[e[4]]||e[4]||''),u=/^https:\/\//.test(e[7]||'')?esc(e[7]):'';if(!t&&!u)return'';return `<div class="tec"><span>Técnica padrão</span>${t?`<p>${t}</p>`:''}${u?`<a class="vd" href="${u}" target="_blank" rel="noopener">Toque aqui para ver o vídeo</a>`:''}</div>`})()}
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div></article>`}
