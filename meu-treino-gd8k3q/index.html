@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261223-0400">
-<script>(function(){var B="20261223-0400";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261223-0500">
+<script>(function(){var B="20261223-0500";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -612,7 +612,7 @@ function ensureSim(w){if(SIMC[w])return SIMC[w];const o={};(WDATA[w]||[]).forEac
  let rpe=parseFloat(String(l[3]||'').replace(',','.'));if(isNaN(rpe))rpe=e[1]==='A'?9:Math.min(9,7.5+i*0.5);
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|'+n]={kg:String(kg).replace('.',','),r:String(r),rpe:String(rpe).replace('.',','),ok:true};n++}});
  o['rpe6sim|'+w+'|'+di+'|'+ei+'|obs']=SO[e[0]]||'Série tranquila, técnica boa.'}));SIMC[w]=o;return o}
-const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return !OTHER&&SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
+const get=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}if(v!=null)return v;if(k.startsWith('rpe6sim|')){/* a semana atual começa vazia na simulação; só as anteriores trazem séries de exemplo */if(k.split('|')[1]===CUR)return null;const x=ensureSim(k.split('|')[1])[k];return x===undefined?null:cl(x)}return !OTHER&&SEED[k]!==undefined?JSON.parse(JSON.stringify(SEED[k])):null};
 const API='https://script.google.com/macros/s/AKfycbz-QLBnxJ10jl-Yq4aDz95-G83bfzAqkNnM50UhwWhvNs2rZmOURoSzqexFP1xceo50/exec';let AKEY='';
 /* sessão da conta (a mesma do app da equipe), vence em 90 dias */
 function sesTk(){if(INAPP)return'';try{const j=JSON.parse(localStorage.getItem('rpe6tk')||'null'),m=j&&j.n==='Gabriel Duques'&&/^A1\.(\d{10})\./.exec(j.t||'');return m&&+m[1]*1000>Date.now()?j.t:''}catch(e){return''}}
