@@ -93,7 +93,7 @@ details.ex2 p{margin:-4px 14px 12px;font-size:14px;color:#d2d2d6;border-left:2px
 .pf img{width:84px;height:84px;border-radius:50%;border:3px solid #ff9f43;box-shadow:0 0 0 4px #ff9f4330;object-fit:cover}
 .lv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px;color:#d9c3a5}
 .lvb{font:700 13px Oswald;text-transform:uppercase;padding:2px 10px;border-radius:99px;background:linear-gradient(180deg,#ffb466,#d9731a);color:#1d0d00}
-.fbv{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;background:#1c1c1f;border:1px solid #333;color:#fff;font:700 14px Inter}
+.fbv{display:block;width:100%;margin:10px 0 0;min-height:48px;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg,#e11d2a,#8a0f18);border:0;color:#fff;font:800 14px/1.25 Inter;box-shadow:0 4px 14px #e11d2a44}.fbv small{display:block;font-weight:600;opacity:.9;font-size:12px}.fbt{margin:12px 0 0;font:700 12px Inter;color:#ff8f96;text-transform:uppercase;letter-spacing:.04em}
 .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:linear-gradient(180deg,#2fd17a,#138a4a);color:#fff;font:700 14px Inter;text-decoration:none;box-shadow:0 4px 14px #1f9d5a55;text-align:center}
 @media(max-width:640px){.pf{grid-template-columns:64px minmax(0,1fr)}.pf img{width:64px;height:64px}.wa{grid-column:1/-1;justify-content:center}}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -729,7 +729,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  ${['S','B','D','O'].includes(e[1])?`<div class="e1b" data-e1="${di},${ei}">${e1Html(di,ei)}</div>`:''}
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
  ${(()=>{const t=esc(X[e[4]]||e[4]||''),u=/^https:\/\//.test(e[7]||'')?esc(e[7]):'';if(!t&&!u)return'';return `<div class="tec"><span>Técnica padrão</span>${t?`<p>${t}</p>`:''}${u?`<a class="vd" href="${u}" target="_blank" rel="noopener">Toque aqui para ver o vídeo</a>`:''}</div>`})()}
- <button class="fbv" data-fbv="${di},${ei}">Gravou vídeo? Mande para o treinador para feedback</button>
+ <div class="fbw" data-fbw="${di},${ei}">${fbBtns(di,ei)}</div>
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div></article>`}
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
@@ -1300,18 +1300,24 @@ function pbxOff(t){try{return localStorage.getItem('rpe6nb|'+t)==='1'}catch(e){r
 function mainIdx(a){const L=D[a][4];let i=L.findIndex((e,j)=>/agachamento|squat|supino|bench|terra|deadlift/i.test(subOf(WK,a,j,e[0])));return i<0?0:i}
 function pbxSeen(k){try{return localStorage.getItem('rpe6nbs|'+k)==='1'}catch(e){return false}}
 /* vídeo para feedback: o aluno escolhe o vídeo e o celular abre o compartilhar com a legenda pronta (grupo ou conversa) */
-function fbCap(a,b){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{const m=localStorage.getItem('rpe6me');me=JSON.parse(m)||m}catch(x){me=localStorage.getItem('rpe6me')||''}}
- let best=null;sets(D[a][4][b]).forEach((_,i)=>{const v=get(K(a,b,i))||{};if(v.ok&&parseFloat(String(v.kg).replace(',','.'))>=(best?parseFloat(String(best.kg).replace(',','.')):-1))best=v});
- const dias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=new Date();
- return 'Feedback de vídeo'+(me?' · '+me:'')+'\n'+exNm(a,b)+(best?': '+best.kg+' kg × '+(best.r||'')+(best.rpe?' @'+best.rpe:''):'')+'\n'+dias[d.getDay()]+', '+dmy(d)}
-function fbVideo(a,b){if(DEMO){toast('Indisponível no modo simulação');return}
+function fbSet(a,b,i){const S=sets(D[a][4][b]),e=D[a][4][b],sp=S[i]||{},v=get(K(a,b,i))||{};let nm='';if(e[3].length>1)nm=sp.top?'top set':'back off';return{n:i+1,t:S.length,nm,v}}
+function fbBtns(di,ei){const S=sets(D[di][4][ei]),done=[];S.forEach((sp,i)=>{const v=get(K(di,ei,i))||{};if(v.ok)done.push(i)});
+ if(!done.length)return '<button class="fbv" data-fbv="'+di+','+ei+',-1">Gravou vídeo? Mande para o treinador para feedback</button>';
+ const gs={};done.forEach(i=>{const g=S[i].li;gs[g]=i});/* uma por grupo de séries: a última feita do grupo */
+ return '<div class="fbt">Gravou vídeo? Mande para o treinador para feedback</div>'+Object.values(gs).map(i=>{const f=fbSet(di,ei,i),v=f.v;return '<button class="fbv" data-fbv="'+di+','+ei+','+i+'">Enviar vídeo da série '+f.n+(f.nm?' ('+f.nm+')':'')+'<small>'+(v.kg?v.kg+' kg × ':'')+(v.r||'')+(v.rpe?' @'+v.rpe:'')+'</small></button>'}).join('')}
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-ok],[data-cpd]');if(!o)return;const w=o.closest('article.ex')&&o.closest('article.ex').querySelector('.fbw');if(!w)setTimeout(()=>{},0);else setTimeout(()=>{try{const[a,b]=w.dataset.fbw.split(',').map(Number);w.innerHTML=fbBtns(a,b)}catch(x){}},500)});
+function fbCap(a,b,i){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{const m=localStorage.getItem('rpe6me');me=JSON.parse(m)||m}catch(x){me=localStorage.getItem('rpe6me')||''}}
+ const dias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=new Date();let ln='';
+ if(i>=0){const f=fbSet(a,b,i),v=f.v;ln='Série '+f.n+' de '+f.t+(f.nm?' ('+f.nm+')':'')+': '+(v.kg||'')+' kg × '+(v.r||'')+(v.rpe?' @'+v.rpe:'')}
+ return 'Feedback de vídeo'+(me?' · '+me:'')+'\n'+exNm(a,b)+(ln?'\n'+ln:'')+'\n'+dias[d.getDay()]+', '+dmy(d)}
+function fbVideo(a,b,i){if(DEMO){toast('Indisponível no modo simulação');return}
  const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
- inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;const tx=fbCap(a,b);
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;const tx=fbCap(a,b,i);
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:tx});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(tx)}catch(e){}
   toast('Este aparelho não abre o compartilhar com vídeo. Texto copiado: abra o WhatsApp e anexe o vídeo.')};
  inp.click()}
-document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b)},true);
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b,i]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b,isNaN(i)?-1:i)},true);
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
 function mvCode(n){n=String(n).toLowerCase();return/agachamento|squat/.test(n)?'S':/supino|bench/.test(n)?'B':/terra|deadlift/.test(n)?'D':'O'}
 function pbxShow(t,o){if(pbxOff(t))return;const sk=t+'|'+WK+'|'+(o.a)+'|'+(o.b)+'|'+(o.c==null?'':o.c);if(pbxSeen(sk))return;try{localStorage.setItem('rpe6nbs|'+sk,'1')}catch(e){}
