@@ -93,6 +93,7 @@ details.ex2 p{margin:-4px 14px 12px;font-size:14px;color:#d2d2d6;border-left:2px
 .pf img{width:84px;height:84px;border-radius:50%;border:3px solid #ff9f43;box-shadow:0 0 0 4px #ff9f4330;object-fit:cover}
 .lv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px;color:#d9c3a5}
 .lvb{font:700 13px Oswald;text-transform:uppercase;padding:2px 10px;border-radius:99px;background:linear-gradient(180deg,#ffb466,#d9731a);color:#1d0d00}
+.fbv{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;background:#1c1c1f;border:1px solid #333;color:#fff;font:700 14px Inter}
 .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:linear-gradient(180deg,#2fd17a,#138a4a);color:#fff;font:700 14px Inter;text-decoration:none;box-shadow:0 4px 14px #1f9d5a55;text-align:center}
 @media(max-width:640px){.pf{grid-template-columns:64px minmax(0,1fr)}.pf img{width:64px;height:64px}.wa{grid-column:1/-1;justify-content:center}}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -728,6 +729,7 @@ function ex(e,ei,di){const c=C[e[1]];const ss=sets(e);
  ${['S','B','D','O'].includes(e[1])?`<div class="e1b" data-e1="${di},${ei}">${e1Html(di,ei)}</div>`:''}
  ${e[1]==='A'?`<div class="acc" data-k="${di},${ei}">Carga para todas as séries: <button data-d="-2.5">−2,5</button><button data-d="2.5">+2,5</button></div>`:''}
  ${(()=>{const t=esc(X[e[4]]||e[4]||''),u=/^https:\/\//.test(e[7]||'')?esc(e[7]):'';if(!t&&!u)return'';return `<div class="tec"><span>Técnica padrão</span>${t?`<p>${t}</p>`:''}${u?`<a class="vd" href="${u}" target="_blank" rel="noopener">Toque aqui para ver o vídeo</a>`:''}</div>`})()}
+ <button class="fbv" data-fbv="${di},${ei}">Gravou vídeo? Mande para o treinador para feedback</button>
  <div class="obs">${e[6]?`<div class="ot"><span>Observação do treinador</span>${esc(e[6])}</div>`:''}
  <div class="oa"><span>Sua observação</span><textarea data-obs="${di},${ei}" placeholder="Como foi? Dor, técnica, sensação da carga...">${esc(ob)}</textarea></div></div></article>`}
 function head(di){const d=D[di],off=d[2]==='Day off',st=stats(di);
@@ -1297,12 +1299,25 @@ const WKV='https://rpe6-videos.duquesdc.workers.dev';
 function pbxOff(t){try{return localStorage.getItem('rpe6nb|'+t)==='1'}catch(e){return false}}
 function mainIdx(a){const L=D[a][4];let i=L.findIndex((e,j)=>/agachamento|squat|supino|bench|terra|deadlift/i.test(subOf(WK,a,j,e[0])));return i<0?0:i}
 function pbxSeen(k){try{return localStorage.getItem('rpe6nbs|'+k)==='1'}catch(e){return false}}
+/* vídeo para feedback: o aluno escolhe o vídeo e o celular abre o compartilhar com a legenda pronta (grupo ou conversa) */
+function fbCap(a,b){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{const m=localStorage.getItem('rpe6me');me=JSON.parse(m)||m}catch(x){me=localStorage.getItem('rpe6me')||''}}
+ let best=null;sets(D[a][4][b]).forEach((_,i)=>{const v=get(K(a,b,i))||{};if(v.ok&&parseFloat(String(v.kg).replace(',','.'))>=(best?parseFloat(String(best.kg).replace(',','.')):-1))best=v});
+ const dias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],d=new Date();
+ return 'Feedback de vídeo'+(me?' · '+me:'')+'\n'+exNm(a,b)+(best?': '+best.kg+' kg × '+(best.r||'')+(best.rpe?' @'+best.rpe:''):'')+'\n'+dias[d.getDay()]+', '+dmy(d)}
+function fbVideo(a,b){if(DEMO){toast('Indisponível no modo simulação');return}
+ const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;const tx=fbCap(a,b);
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:tx});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(tx)}catch(e){}
+  toast('Este aparelho não abre o compartilhar com vídeo. Texto copiado: abra o WhatsApp e anexe o vídeo.')};
+ inp.click()}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b)},true);
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
 function mvCode(n){n=String(n).toLowerCase();return/agachamento|squat/.test(n)?'S':/supino|bench/.test(n)?'B':/terra|deadlift/.test(n)?'D':'O'}
 function pbxShow(t,o){if(pbxOff(t))return;const sk=t+'|'+WK+'|'+(o.a)+'|'+(o.b)+'|'+(o.c==null?'':o.c);if(pbxSeen(sk))return;try{localStorage.setItem('rpe6nbs|'+sk,'1')}catch(e){}
  let el=document.getElementById('pbx');if(!el){el=document.createElement('div');el.id='pbx';el.className='pbx';document.body.appendChild(el);el.onclick=pbxClick}
  const nm=esc(exNm(o.a,o.b));let h='';
- if(t==='ex')h='<h4>'+nm+' concluído</h4><p>Gravou o vídeo? Poste no Feed da equipe ou compartilhe o cartão do exercício.</p><button class="bt go" data-pbp="ex">Postar no Feed da equipe</button><button class="bt" data-pbs="ex">Compartilhar no Story ou WhatsApp</button>';
+ if(t==='ex')h='<h4>'+nm+' concluído</h4><p>Gravou o vídeo? Poste no Feed da equipe ou compartilhe o cartão do exercício.</p><button class="bt go" data-pbp="ex">Postar no Feed da equipe</button><button class="bt" data-pbs="ex">Compartilhar no Story ou WhatsApp</button><button class="bt" data-fbv="'+o.a+','+o.b+'">Enviar vídeo ao treinador para feedback</button>';
  else if(t==='pr')h='<h4>Novo PR</h4><p>'+nm+'. Quer postar e compartilhar?</p><button class="bt go" data-pbp="pr">Postar PR no Feed da equipe</button><button class="bt" data-pbs="pr">Compartilhar o cartão do PR</button>';
  else if(t==='rp')h='<h4>'+(o.why||'')+'</h4><p>Como foi?</p><div class="pbc">'+['Carga pesada','Dormi mal','Dor ou desconforto','Técnica ruim','Foi bem'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>';
  else if(t==='sw')h='<h4>Por que trocou?</h4><p>Fica na sua observação do exercício.</p><div class="pbc">'+['Equipamento ocupado','Dor ou desconforto','Pouco tempo','Preferência'].map(r=>'<button data-pbr="'+r+'">'+r+'</button>').join('')+'</div>'+(trWa(o.a,o.b)?'<a class="wa" href="'+trWa(o.a,o.b)+'" target="_blank" rel="noopener">Avisar o treinador no WhatsApp</a>':'');
