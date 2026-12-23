@@ -945,12 +945,13 @@ function nvBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if
   if(h&&h.length){const x=h[h.length-1];kg=x.kg;t=`<b>Última vez: ${br(x.kg)} kg × ${x.r}</b><span>Comece por essa carga e marque o RPE de cada série.</span>`}
   else t=`<b>Primeira vez: vamos achar sua carga</b><span>Comece bem leve, faça ${tr} reps e marque o RPE (quantas reps sobraram: 4 = RPE 6, 3 = RPE 7, 2 = RPE 8). A próxima carga aparece aqui.</span>`}
  return{t,kg:prox<0?null:kg,prox}}
-function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn();
+function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn(),hpm=hpOn();
  const seen={};day.querySelectorAll('.st[data-k]').forEach(row=>{const[a,b,c]=row.dataset.k.split(',').map(Number);
   if(forca){const i=row.querySelector('[data-f=kg]');if(i)i.placeholder='kg'}
+  if(hpm)hpChips(row);
   if(seen[b])return;seen[b]=1;
   let el=row.previousElementSibling;if(!el||!el.classList.contains('nvb')){el=null}
-  const o=nvBox(a,b);if(!o){if(el)el.remove();return}
+  const o=hpm?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.className='nvb';el.style.cssText='grid-column:1/-1;margin:8px 0;padding:10px 12px;border-radius:12px;background:#171a22;border:1px solid #4a7fe066;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#d6d6dc';row.parentNode.insertBefore(el,row)}
   const pode=o.kg&&unitOf(exNm(a,b)).u==='kg';
   const h=o.t+(pode?`<button type="button" data-nvuse="${a},${b},${o.prox}" data-kg="${o.kg}" style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:800">Usar ${br(o.kg)} kg</button>`:'');
@@ -959,11 +960,48 @@ function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn();
  })}
 if(BETA){const bar=document.createElement('button');bar.type='button';bar.id='nvbar';bar.textContent=nvOn()?'Teste: vendo como aluno sem máxima. Toque para voltar':'Teste (beta): ver como aluno sem máxima';
  bar.style.cssText='display:block;width:calc(100% - 24px);margin:8px 12px;padding:10px;border-radius:12px;border:1px dashed #4a7fe0;background:'+(nvOn()?'#15233f':'transparent')+';color:#cfe0ff;font:700 13px system-ui';
- bar.onclick=()=>{try{nvOn()?localStorage.removeItem('rpe6nv'):localStorage.setItem('rpe6nv','1')}catch(e){}location.reload()};
+ bar.onclick=()=>{try{nvOn()?localStorage.removeItem('rpe6nv'):(localStorage.setItem('rpe6nv','1'),localStorage.removeItem('rpe6hp'))}catch(e){}location.reload()};
  day.parentNode.insertBefore(bar,day);
+ const hb=document.createElement('button');hb.type='button';hb.textContent=hpOn()?'Teste: vendo como aluno de hipertrofia. Toque para voltar':'Teste (beta): ver como aluno de hipertrofia';hb.style.cssText=bar.style.cssText.replace(/background:[^;]*;/,'background:'+(hpOn()?'#15233f':'transparent')+';');hb.onclick=()=>{try{hpOn()?localStorage.removeItem('rpe6hp'):(localStorage.setItem('rpe6hp','1'),localStorage.removeItem('rpe6nv'))}catch(e){}location.reload()};day.parentNode.insertBefore(hb,day);
  day.addEventListener('change',()=>setTimeout(nvPaint,0));
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-nvuse]');if(!b){setTimeout(nvPaint,50);return}const row=day.querySelector('.st[data-k="'+b.dataset.nvuse+'"]'),i=row&&row.querySelector('[data-f=kg]');if(!i)return;i.value=String(b.dataset.kg).replace('.',',');i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)});
  setTimeout(()=>{try{nvPaint()}catch(e){}},800)}
+/* hipertrofia (só beta): aluno sem acompanhamento. Carga por % pelo esforço da última série de referência */
+function hpOn(){try{return localStorage.getItem('rpe6hp')==='1'}catch(e){return false}}
+const HPN={6:'Leve',7:'Moderado',8:'Pesado',9:'Muito pesado',10:'Máximo'};
+function hpLab(r){return HPN[Math.max(6,Math.min(10,Math.round(r)))]}
+function hpF(r){return r<=6.5?1:r<=7.5?.75:r<=8.5?.5:r<=9.5?.25:0}
+function hpComp(nm){const m=musOf(nm);return !!(m&&m.s.length)}
+function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
+ if(!ss.every(s=>!String(s.kg||'').trim()))return null;
+ const nm=exNm(di,ei),passo=e[1]==='A'?1:2.5,rd=x=>Math.max(passo,Math.round(x/passo)*passo),top=e[3].length>1,comp=hpComp(nm);
+ const vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
+ let prox=-1;vs.forEach((v,si)=>{if(prox<0&&!v.has&&!v.ok)prox=si});if(prox<0)return null;
+ const alvo=ss[prox],tr=nvNum(alvo.r)||8;let t,kg=null;
+ const prev=prox>0?vs[prox-1]:null;
+ if(prev&&prev.kg&&prev.rpe){
+  if(top&&prox===1){const q=prev.rpe>=9?.2:comp?.15:.1;kg=rd(prev.kg*(1-q));
+   t=`<b>Back off: cerca de ${br(kg)} kg</b><span>${Math.round(q*100)}% abaixo do top set${prev.rpe>=9?', porque o top set foi muito pesado':''}. Deve sair só pesado.</span>`}
+  else if(prev.rpe>=10&&comp){kg=rd(prev.kg*.95);t=`<b>Próxima série: cerca de ${br(kg)} kg</b><span>A última foi no máximo. Baixe um pouco para conseguir repetir.</span>`}
+  else{kg=prev.kg;t=`<b>Próxima série: ${br(kg)} kg</b><span>Mantenha a carga da série anterior.</span>`}
+  return{t,kg,prox}}
+ const h=lastOf(nm,di);
+ if(h&&h.length){const le=(WDATA[h[0].w]||[])[h[0].di],lE=le&&le[4][h[0].ei],lTop=!!(lE&&lE[3].length>1);
+  const ref=lTop?h[0]:h[h.length-1],ls=lE?sets(lE)[ref.si]:null,lt=ls?nvNum(ls.r):null,eff=ref.rpe||8;
+  let lo=0,hi=5,why='mesmas reps';
+  if(top&&!lTop){lo=5;hi=10;why='agora tem top set'}else if(lt&&tr<lt){lo=2.5;hi=5;why='as reps baixaram de '+lt+' para '+tr}
+  let pct=lo+hpF(eff)*(hi-lo);const fail=lt&&ref.r<lt;if(fail){pct=-5;why='faltaram reps na última vez'}
+  kg=rd(ref.kg*(1+pct/100));if(kg>ref.kg*1.1)kg=rd(ref.kg*1.1);
+  t=`<b>Sugestão: cerca de ${br(kg)} kg para ${tr} reps</b><span>Na última vez: ${br(ref.kg)} kg × ${ref.r}, esforço ${hpLab(eff).toLowerCase()}. ${pct>0?'Sobe '+br(Math.round(pct*10)/10)+'%':pct<0?'Cai 5%':'Mantém'} (${why}).</span>`;
+  return{t,kg,prox}}
+ t=`<b>Primeira vez: vamos achar sua carga</b><span>Comece leve, faça ${tr} reps e marque o esforço. Da próxima vez o app calcula a carga pelo seu esforço.</span>`;
+ return{t,kg:null,prox}}
+function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.style.visibility='hidden';
+ let c=row.nextElementSibling;if(!c||!c.classList.contains('hpe')){c=document.createElement('div');c.className='hpe';c.style.cssText='grid-column:1/-1;display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap';c.dataset.k=row.dataset.k;row.parentNode.insertBefore(c,row.nextSibling)}
+ const cur=Math.round(nvNum(i.value)||0);const h=[6,7,8,9,10].map(n=>`<button type="button" data-hpe="${n}" style="flex:1 1 0;min-width:58px;padding:8px 4px;border-radius:10px;border:1px solid ${cur===n?'#fff':'#444'};background:${cur===n?'#2a3a5e':'#171a22'};color:#fff;font:700 12px system-ui">${HPN[n]}</button>`).join('');
+ if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
+if(BETA&&hpOn()){document.body.classList.add('hp');const st=document.createElement('style');st.textContent='body.hp .g3>.card:nth-child(2),body.hp .grid2,body.hp .tags span:nth-child(n+2),body.hp .pf .lv,body.hp .rxr{display:none!important}';document.head.appendChild(st);
+ day.addEventListener('click',ev=>{const b=ev.target.closest('[data-hpe]');if(!b)return;const row=b.parentNode.previousElementSibling,i=row&&row.querySelector('[data-f=rpe]');if(!i)return;i.value=b.dataset.hpe;i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)})}
 /* sessão */
 let SES=null;try{SES=JSON.parse(localStorage.getItem('rpe6ses'))}catch(e){}
 const ses=document.getElementById('ses'),sumEl=document.getElementById('sum');
