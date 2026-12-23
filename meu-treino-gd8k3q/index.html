@@ -1303,7 +1303,7 @@ function pbxSeen(k){try{return localStorage.getItem('rpe6nbs|'+k)==='1'}catch(e)
 function fbSet(a,b,i){const S=sets(D[a][4][b]),e=D[a][4][b],sp=S[i]||{},v=get(K(a,b,i))||{};let nm='';if(e[3].length>1)nm=sp.top?'top set':'back off';return{n:i+1,t:S.length,nm,v}}
 function fbBtns(di,ei){const S=sets(D[di][4][ei]),done=[];S.forEach((sp,i)=>{const v=get(K(di,ei,i))||{};if(v.ok)done.push(i)});
  if(!done.length)return '<button class="fbv" data-fbv="'+di+','+ei+',-1">Gravou vídeo? Mande para o treinador para feedback</button>';
- const gs={};done.forEach(i=>{const g=S[i].li;gs[g]=i});/* uma por grupo de séries: a última feita do grupo */
+ const gs={};done.forEach(i=>{const v=get(K(di,ei,i))||{};gs[String(v.kg).replace(',','.')]=i});/* uma por carga: a última série feita com essa carga */
  return '<div class="fbt">Gravou vídeo? Mande para o treinador para feedback</div>'+Object.values(gs).map(i=>{const f=fbSet(di,ei,i),v=f.v;return '<button class="fbv" data-fbv="'+di+','+ei+','+i+'">Enviar vídeo da série '+f.n+(f.nm?' ('+f.nm+')':'')+'<small>'+(v.kg?v.kg+' kg × ':'')+(v.r||'')+(v.rpe?' @'+v.rpe:'')+'</small></button>'}).join('')}
 document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-ok],[data-cpd]');if(!o)return;const w=o.closest('article.ex')&&o.closest('article.ex').querySelector('.fbw');if(!w)setTimeout(()=>{},0);else setTimeout(()=>{try{const[a,b]=w.dataset.fbw.split(',').map(Number);w.innerHTML=fbBtns(a,b)}catch(x){}},500)});
 function fbCap(a,b,i){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{const m=localStorage.getItem('rpe6me');me=JSON.parse(m)||m}catch(x){me=localStorage.getItem('rpe6me')||''}}
