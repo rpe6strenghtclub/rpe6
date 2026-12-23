@@ -1311,12 +1311,9 @@ function fbCap(a,b,i){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{
  if(i>=0){const f=fbSet(a,b,i),v=f.v;ln='Série '+f.n+' de '+f.t+(f.nm?' ('+f.nm+')':'')+': '+(v.kg||'')+' kg × '+(v.r||'')+(v.rpe?' @'+v.rpe:'')}
  return 'Feedback de vídeo'+(me?' · '+me:'')+'\n'+exNm(a,b)+(ln?'\n'+ln:'')+'\n'+dias[d.getDay()]+', '+dmy(d)}
 function fbVideo(a,b,i){if(DEMO){toast('Indisponível no modo simulação');return}
- const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
- inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;const tx=fbCap(a,b,i);
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:tx});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(tx)}catch(e){}
-  toast('Este aparelho não abre o compartilhar com vídeo. Texto copiado: abra o WhatsApp e anexe o vídeo.')};
- inp.click()}
+ const tx=fbCap(a,b,i);const ok=()=>toast('Texto copiado. Abra o grupo com o treinador no WhatsApp, cole e anexe o vídeo.');
+ try{navigator.clipboard.writeText(tx).then(ok,()=>{fbCopia(tx);ok()})}catch(e){fbCopia(tx);ok()}}
+function fbCopia(tx){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b,i]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b,isNaN(i)?-1:i)},true);
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
 function mvCode(n){n=String(n).toLowerCase();return/agachamento|squat/.test(n)?'S':/supino|bench/.test(n)?'B':/terra|deadlift/.test(n)?'D':'O'}
