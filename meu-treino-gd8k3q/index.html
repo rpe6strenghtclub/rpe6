@@ -1311,8 +1311,9 @@ function fbCap(a,b,i){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{
  if(i>=0){const f=fbSet(a,b,i),v=f.v;ln='Série '+f.n+' de '+f.t+(f.nm?' ('+f.nm+')':'')+': '+(v.kg||'')+' kg × '+(v.r||'')+(v.rpe?' @'+v.rpe:'')}
  return 'Feedback de vídeo'+(me?' · '+me:'')+'\n'+exNm(a,b)+(ln?'\n'+ln:'')+'\n'+dias[d.getDay()]+', '+dmy(d)}
 function fbVideo(a,b,i){if(DEMO){toast('Indisponível no modo simulação');return}
- const tx=fbCap(a,b,i);const ok=()=>toast('Texto copiado. Abra o grupo com o treinador no WhatsApp, cole e anexe o vídeo.');
- try{navigator.clipboard.writeText(tx).then(ok,()=>{fbCopia(tx);ok()})}catch(e){fbCopia(tx);ok()}}
+ const tx=fbCap(a,b,i);let gp='';try{gp=localStorage.getItem('rpe6grp')||''}catch(x){}const ok=()=>toast(gp?'Texto copiado. Cole no grupo e anexe o vídeo.':'Texto copiado. Abra o grupo com o treinador no WhatsApp, cole e anexe o vídeo.');
+ try{navigator.clipboard.writeText(tx).then(ok,()=>{fbCopia(tx);ok()})}catch(e){fbCopia(tx);ok()}
+ if(/^https:\/\/chat\.whatsapp\.com\//.test(gp))setTimeout(()=>{try{window.open(gp,'_blank','noopener')||(location.href=gp)}catch(e){}},250)}
 function fbCopia(tx){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b,i]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b,isNaN(i)?-1:i)},true);
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
@@ -1451,7 +1452,7 @@ function finReview(cb0){const cb=t=>cb0(t);if(!SES||SES.w!==WK){cb();return}sesD
   if(o&&o.method==='POST'){let b={};try{b=JSON.parse(o.body)}catch(x){}
    const r=await via({op:'gravar',rows:b.rows,ev:b.ev?{tipo:b.ev.tp,semana:b.ev.w,dia:b.ev.dia,motivo:b.ev.r,texto:b.ev.x}:undefined});if(r===undefined)return F0(u,o);if(!r.ok)throw new Error('gravar');return jr({ok:true})}
   if(a==='treino'||a==='ler'){const w=(/[?&]w=([^&]*)/.exec(q)||[])[1],nc=/[?&]nc=1/.test(q);
-   const r=await via({op:a,w:w?decodeURIComponent(w):'',nc:nc?1:0});if(r===undefined)return F0(u,o);return jr(r.ok?(r.d||{ok:false}):{ok:false,erro:r.erro||'ponte'})}
+   const r=await via({op:a,w:w?decodeURIComponent(w):'',nc:nc?1:0});if(r===undefined)return F0(u,o);if(r.ok&&r.d&&typeof r.d.grp==='string'){try{r.d.grp?localStorage.setItem('rpe6grp',r.d.grp):localStorage.removeItem('rpe6grp')}catch(x){}}return jr(r.ok?(r.d||{ok:false}):{ok:false,erro:r.erro||'ponte'})}
   if(a==='push'||a==='pushx'){if(BR===true)return jr({ok:false});return F0(u,o)}
   return F0(u,o)};
  window.rpe6Ponte=()=>BR})();
