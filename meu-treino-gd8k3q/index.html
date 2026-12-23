@@ -989,31 +989,38 @@ const HPN={6:'Leve',7:'Moderado',8:'Pesado',9:'Muito pesado',10:'Máximo'};
 function hpLab(r){return HPN[Math.max(6,Math.min(10,Math.round(r)))]}
 function hpF(r){return r<=6.5?1:r<=7.5?.75:r<=8.5?.5:r<=9.5?.25:0}
 function hpComp(nm){const m=musOf(nm);return !!(m&&m.s.length)}
+function hpSnap(nm,x,e){let m={};try{m=aqMem()[nm]||{}}catch(z){}const ae=String(m.ae||'');
+ if(ae.startsWith('mq:')){const q=mqGet(ae.slice(3));if(q&&q.v.length){const f=q.un==='lb'?0.45359237:1;return q.v.reduce((a,b)=>Math.abs(b*f-x)<Math.abs(a*f-x)?b:a)*f}}
+ const st=ae==='pino'?(parseFloat(String(m.as||'').replace(',','.'))||5):(parseFloat(String(m.as||'').replace(',','.'))||(e[1]==='A'?1:2.5));return Math.max(st,Math.round(x/st)*st)}
+function hpStep(nm,e){return Math.abs(hpSnap(nm,1e6,e)-hpSnap(nm,1e6+0.01,e))||0}
+function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];
+ const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,cyc=Math.max(1,hi-lo+1),o0=wkIdx(WK)*10+di;
+ const ses=new Set(H().filter(h=>h.n===nm&&h.o<o0).map(h=>h.o)),k=ses.size,lv=Math.floor(k/2)%cyc,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
+ const danger=(['S','B','D','O'].includes(e[1])&&!/m[aá]quina/i.test(e[2]||''))||/squat|agachamento|bench|supino|dead ?lift|terra|good ?morning/i.test(nm)&&!/m[aá]quina|hack|leg|smith/i.test(nm+' '+(e[2]||''));
+ return{nm,e,k,lo,hi,N,reps:hi-lv,prevReps:hi-(Math.floor(Math.max(0,k-1)/2)%cyc),phase:k%2===0?'work':'top',danger,comp:hpComp(nm)}}
 function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
  if(!ss.every(s=>!String(s.kg||'').trim()))return null;
- const nm=exNm(di,ei),passo=e[1]==='A'?1:2.5,rd=x=>Math.max(passo,Math.round(x/passo)*passo),top=e[3].length>1,comp=hpComp(nm);
- const vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
+ const P=hpPlan(di,ei),nm=P.nm,N=ss.length,vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
  let prox=-1;vs.forEach((v,si)=>{if(prox<0&&!v.has&&!v.ok)prox=si});if(prox<0)return null;
- const alvo=ss[prox],tr=nvNum(alvo.r)||8;let t,kg=null;
- const prev=prox>0?vs[prox-1]:null;
- if(prev&&prev.kg&&prev.rpe){
-  if(top&&prox===1){const q=prev.rpe>=9?.2:comp?.15:.1;kg=rd(prev.kg*(1-q));
-   t=`<b>Back off: cerca de ${br(kg)} kg</b><span>${Math.round(q*100)}% abaixo do top set${prev.rpe>=9?', porque o top set foi muito pesado':''}. Deve sair só pesado.</span>`}
-  else if(prev.rpe>=10&&comp){kg=rd(prev.kg*.95);t=`<b>Próxima série: cerca de ${br(kg)} kg</b><span>A última foi no máximo. Baixe um pouco para conseguir repetir.</span>`}
-  else{kg=prev.kg;t=`<b>Próxima série: ${br(kg)} kg</b><span>Mantenha a carga da série anterior.</span>`}
-  return{t,kg,prox}}
- const h=lastOf(nm,di);
- if(h&&h.length){const le=(WDATA[h[0].w]||[])[h[0].di],lE=le&&le[4][h[0].ei],lTop=!!(lE&&lE[3].length>1);
-  const ref=lTop?h[0]:h[h.length-1],ls=lE?sets(lE)[ref.si]:null,lt=ls?nvNum(ls.r):null,eff=ref.rpe||8;
-  let lo=0,hi=5,why='mesmas reps';
-  if(top&&!lTop){lo=5;hi=10;why='agora tem top set'}else if(lt&&tr<lt){lo=2.5;hi=5;why='as reps baixaram de '+lt+' para '+tr}
-  let pct=lo+hpF(eff)*(hi-lo);const fail=lt&&ref.r<lt;if(fail){pct=-5;why='faltaram reps na última vez'}
-  kg=rd(ref.kg*(1+pct/100));if(kg>ref.kg*1.1)kg=rd(ref.kg*1.1);
-  t=`<b>Sugestão: cerca de ${br(kg)} kg para ${tr} reps</b><span>Na última vez: ${br(ref.kg)} kg × ${ref.r}, esforço ${hpLab(eff).toLowerCase()}. ${pct>0?'Sobe '+br(Math.round(pct*10)/10)+'%':pct<0?'Cai 5%':'Mantém'} (${why}).</span>`;
-  return{t,kg,prox}}
- t=`<b>Primeira vez: vamos achar sua carga</b><span>Comece leve, faça ${tr} reps e marque o esforço. Da próxima vez o app calcula a carga pelo seu esforço.</span>`;
- return{t,kg:null,prox}}
-function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.style.visibility='hidden';
+ const sn=x=>hpSnap(nm,x,e),R=P.reps,top=P.phase==='top',st=hpStep(nm,e);
+ const head=top?`Esta semana: top set de ${R} + ${N-1} back offs de ${R}`:`Esta semana: ${N} séries de ${R} (work sets)`;
+ const warn=P.danger?`<span style="color:#ffb86b">Exercício com risco: de preferência, chame alguém para observar (professor ou parceiro de treino).</span>`:'';
+ const fmt=(a,b)=>a===b?br(a)+' kg':'de '+br(a)+' a '+br(b)+' kg';
+ const h=lastOf(nm,di);let e1=null,ref=null,why='';
+ if(h&&h.length){const le=(WDATA[h[0].w]||[])[h[0].di],lE=le&&le[4][h[0].ei],lTop=P.k>0&&(P.k-1)%2===1;ref=lTop?h[0]:h[h.length-1];const eff=ref.rpe||8;e1=ref.kg/nvPct(ref.r,eff);
+  if(ref.r<P.prevReps){e1*=.95;why='faltaram reps na última vez, então a carga recua 5%'}else why='na última vez: '+br(ref.kg)+' kg × '+ref.r+', esforço '+hpLab(eff).toLowerCase()}
+ let lo,hi,tt;const topR=P.danger?9:10;
+ const topRange=()=>[e1*nvPct(R,topR-1),e1*nvPct(R,topR)];
+ if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];tt=`Back off: ${fmt(Math.min(sn(lo),sn(hi)),sn(hi))}`;why=`${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje`}
+ else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>`,kg,prox}}
+ else if(e1){let r;if(top){r=topRange();if(!P.danger)r=topRange();if(prox>0){const c=(r[0]+r[1])/2;r=[c*.8,c*.9]}}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
+  const cap=ref.kg*1.1;if(hi>cap){hi=cap;lo=Math.min(lo,cap)}
+  if(ref.kg&&st/ref.kg>.05){hi=Math.min(hi,ref.kg+st);lo=Math.min(lo,hi);why+='. Carga baixa: o menor salto já pesa bastante, então a faixa sobe no máximo um degrau'}
+  tt=(top?(prox===0?'Top set: ':'Back off: '):'Carga: ')+fmt(Math.min(sn(lo),sn(hi)),sn(hi))}
+ else return{t:`<b>${head}</b>${warn}<span>Primeira vez: comece leve, faça ${R} reps e marque o esforço. Da próxima vez o app mostra a faixa de carga.</span>`,kg:null,prox};
+ const a=Math.min(sn(lo),sn(hi)),b=sn(hi),mid=sn((lo+hi)/2);
+ return{t:`<b>${head}</b>${warn}<span>${tt.replace(/^(Top set|Back off|Carga): ?/,m=>'<b style="display:inline">'+m+'</b>')}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>`,kg:mid,prox}}
+function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.style.visibility='hidden';try{const[a,b]=row.dataset.k.split(',').map(Number),P=hpPlan(a,b),r=row.querySelector('[data-f=r]');if(r&&!r.value)r.placeholder=String(P.reps)}catch(x){}
  let c=row.nextElementSibling;if(!c||!c.classList.contains('hpe')){c=document.createElement('div');c.className='hpe';c.style.cssText='grid-column:1/-1;display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap';c.dataset.k=row.dataset.k;row.parentNode.insertBefore(c,row.nextSibling)}
  const cur=Math.round(nvNum(i.value)||0);const h=[6,7,8,9,10].map(n=>`<button type="button" data-hpe="${n}" style="flex:1 1 0;min-width:58px;padding:8px 4px;border-radius:10px;border:1px solid ${cur===n?'#fff':'#444'};background:${cur===n?'#2a3a5e':'#171a22'};color:#fff;font:700 12px system-ui">${HPN[n]}</button>`).join('');
  if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
