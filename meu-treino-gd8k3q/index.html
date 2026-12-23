@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261223-0600">
-<script>(function(){var B="20261223-0600";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261223-0700">
+<script>(function(){var B="20261223-0700";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1385,7 +1385,7 @@ function fbCap(a,b,i){let me='';try{me=(tkOf()||{}).n||''}catch(x){}if(!me){try{
 function fbVideo(a,b,i){if(DEMO){toast('Indisponível no modo simulação');return}
  const tx=fbCap(a,b,i);let gp='';try{gp=localStorage.getItem('rpe6grp')||''}catch(x){}const ok=()=>toast(gp?'Texto copiado. Cole no grupo e anexe o vídeo.':'Texto copiado. Abra o grupo com o treinador no WhatsApp, cole e anexe o vídeo.');
  try{navigator.clipboard.writeText(tx).then(ok,()=>{fbCopia(tx);ok()})}catch(e){fbCopia(tx);ok()}
- if(/^https:\/\/chat\.whatsapp\.com\//.test(gp))setTimeout(()=>{try{window.open(gp,'_blank','noopener')||(location.href=gp)}catch(e){}},250)}
+ if(/^https:\/\/chat\.whatsapp\.com\//.test(gp))setTimeout(()=>{try{const l=document.createElement('a');l.href=gp;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}catch(e){}},250)}
 function fbCopia(tx){const t=document.createElement('textarea');t.value=tx;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-fbv]');if(!x)return;e.preventDefault();e.stopPropagation();const[a,b,i]=x.dataset.fbv.split(',').map(Number);if(x.closest('#pbx'))pbxClose();fbVideo(a,b,isNaN(i)?-1:i)},true);
 function pbxClose(){const el=document.getElementById('pbx');if(el)el.hidden=true}
