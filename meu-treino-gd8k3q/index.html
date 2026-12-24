@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261223-1600">
-<script>(function(){var B="20261223-1600";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261223-2200">
+<script>(function(){var B="20261223-2200";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1154,13 +1154,19 @@ async function wlSync(){const on=!!SES||!!tmE;try{if(on&&'wakeLock' in navigator
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wlSync()});
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 if(!INAPP&&location.hostname.endsWith('rpe6.com.br')){OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OSID,serviceWorkerPath:'meu-treino-gd8k3q/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/meu-treino-gd8k3q/'},notifyButton:{enable:false}});await OS.login('treino-gd');osPerm=!!OS.Notifications.permission;OS.Notifications.addEventListener('permissionChange',v=>{osPerm=!!v;pushUi()});pushUi()}catch(e){}})}
-function askPush(){try{OneSignalDeferred.push(async OS=>{try{if(!OS.Notifications.permission)await OS.Notifications.requestPermission();osPerm=!!OS.Notifications.permission;pushUi()}catch(e){}})}catch(e){}}
-function pushUi(){const b=document.getElementById('pushbtn'),t=document.getElementById('pushst');if(!b)return;t.textContent=osPerm?'Ativado: você recebe o aviso mesmo com o app fechado.':'Desativado. Ative para ser avisado quando o descanso acabar com o app fechado.';b.hidden=osPerm}
-document.getElementById('pushbtn').onclick=askPush;
-async function pushCancel(){const id=pushId;pushId=null;if(!id)return;try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
+/* dentro do app da equipe o aviso sai pelo servidor de contas (a=pd), para os aparelhos inscritos no app */
+const pdPerm=()=>{try{const N=parent.Notification||window.Notification;return N?N.permission:'sem'}catch(e){return'sem'}};
+let PDOFF=0;
+function pdSend(o){let t=null;try{t=JSON.parse(localStorage.getItem('rpe6tk')||'null')}catch(e){}if(!t||!t.n||!t.t||(window.CONTA&&window.CONTA!==t.n)||Date.now()<PDOFF)return Promise.resolve(null);
+ return fetch(RXU,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({a:'pd',n:t.n,k:t.t},o))}).then(r=>r.json()).then(j=>{if(!j||!j.pd)PDOFF=Date.now()+6e5;return j}).catch(()=>null)}
+function askPush(b){if(INAPP){if(b!==true&&!(b&&b.type==='click'))return;try{const P=parent;if(P.OneSignalDeferred)P.OneSignalDeferred.push(async OS=>{try{await OS.Notifications.requestPermission()}catch(e){}pushUi()})}catch(e){}return}try{OneSignalDeferred.push(async OS=>{try{if(!OS.Notifications.permission)await OS.Notifications.requestPermission();osPerm=!!OS.Notifications.permission;pushUi()}catch(e){}})}catch(e){}}
+function pushUi(){if(INAPP)osPerm=pdPerm()==='granted';const b=document.getElementById('pushbtn'),t=document.getElementById('pushst');if(!b)return;t.textContent=osPerm?'Ativado: você recebe o aviso mesmo com o app fechado.':'Desativado. Ative para ser avisado quando o descanso acabar com o app fechado.';if(INAPP&&pdPerm()==='denied')t.textContent='Bloqueado neste aparelho. Libere as notificações do app nos Ajustes do celular.';if(INAPP&&pdPerm()==='sem')t.textContent='No iPhone, o aviso só funciona com o app instalado na Tela de Início.';b.hidden=osPerm||(INAPP&&pdPerm()!=='default')}
+document.getElementById('pushbtn').onclick=askPush;if(INAPP){pushUi();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pushUi()})}
+async function pushCancel(){const id=pushId;pushId=null;if(!id)return;if(INAPP){if(Date.now()<id)pdSend({x:1,q:Date.now()});return}try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
 let pushTk=0;
-async function pushSched(sec){await pushCancel();if(!osPerm||DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
+async function pushSched(sec){if(INAPP)pushId=null;else await pushCancel();if(INAPP)osPerm=pdPerm()==='granted';if(!osPerm||DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
  let m='Hora da próxima série',c=RCTX;try{if(c){const e=D[c.a][4][c.b],ss=sets(e),nx=ss[c.c+1];if(nx){m=e[0]+': série '+(c.c+2)+' de '+ss.length+(nx.kg&&!/[-/]/.test(String(nx.kg))?' · '+nx.kg+' kg':'')+(nx.r?' × '+nx.r:'')}else m=e[0]+': última série feita. Próximo exercício.'}}catch(e){}
+ if(INAPP){pushId=Date.now()+(sec+4)*1000;pdSend({s:sec+4,q:Date.now(),m});return}
  try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+(sec+4)+'&t='+encodeURIComponent('Descanso encerrado')+'&m='+encodeURIComponent(m));const j=await r.json();if(j.ok&&j.id){if(tk!==pushTk||!tmE){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else pushId=j.id}}catch(e){}}
 wlSync();
 /* e1RM por movimento */
