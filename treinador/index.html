@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>RPE6 Treinador</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../app/icon-192.png">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<style>
+@font-face{font-family:Osw;src:url(oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:#000;color:#fff;font:14px/1.4 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Osw,Impact,sans-serif;text-transform:uppercase;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #6bb6ff;outline-offset:2px}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px 24px;border-bottom:1px solid #26262b}
+.top h1{font-size:24px;font-weight:700}.top h1 em{color:#e0222b;font-style:normal}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{padding:9px 16px;border-radius:10px;border:0;background:none;color:#b9b9c0;font-weight:600}
+.nav button.on{background:linear-gradient(180deg,#e0222b,#9d0d14);color:#fff}
+.nav button:disabled{color:#85858e;opacity:1}
+.wk{margin-left:auto;display:flex;align-items:center;gap:10px}
+.bt{display:inline-block;border:1px solid #ffffff3d;border-radius:10px;padding:9px 14px;font-weight:600;background:#0b0b0d;color:#fff;text-decoration:none}
+.bt:hover{border-color:#ffffff88}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 68px)}
+.m{padding:20px 24px;min-width:0}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.st div{background:#0d0d10;border:1px solid #26262b;border-left:4px solid var(--c);border-radius:12px;padding:10px 16px}
+.st b{font:600 28px/1.15 Osw,Impact,sans-serif;display:block}.st small{color:#b9b9c0;font-size:13px}
+.d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.c{background:#0b0b0d;border:1px solid #26262b;border-radius:14px;padding:10px 8px 12px;min-width:0}
+.c.h{border-color:#e0222b}.c.alvo{background:#1b0a0c;border-style:dashed;border-color:#ff5560}
+.c h3{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 4px}
+.c h3 small{font:600 12px Inter,"Segoe UI",Arial,sans-serif;color:#a5a5ad}
+.pt{color:#a5a5ad;font-size:12px;padding:0 4px 6px}
+.a{display:flex;align-items:stretch;background:#151518;border:1px solid #2a2a30;border-left:4px solid var(--k);border-radius:10px;margin-top:7px;min-height:52px}
+.a[draggable]{cursor:grab}
+.a.ok{background:#0c1a12}.a.s{outline:2px solid #ff5560}
+.a .ck{flex:none;width:38px;border:0;background:none;display:grid;place-items:center;padding:0}
+.a .ck i{width:20px;height:20px;border-radius:6px;border:2px solid #7a7a85;display:grid;place-items:center}
+.a .ck:hover i{border-color:#fff}
+.a .ck[aria-checked=true] i{background:#2fae66;border-color:#2fae66}
+.a .nm{flex:1;min-width:0;border:0;background:none;text-align:left;padding:8px 6px 8px 0;font-weight:600;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.a.ok .nm{color:#a9d9bd}.a .nm small{display:block;font-weight:500;font-size:11px;color:#9a9aa3}
+.lgd{color:#a5a5ad;font-size:12px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.lgd span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:6px}
+.lgd b{margin-left:auto;font-weight:500}
+.p{border-left:1px solid #26262b;background:#09090b;padding:20px 22px}
+.p h2{font-size:22px}.p p{color:#b9b9c0}
+.lb{display:block;color:#b9b9c0;font-size:13px;margin:14px 0 6px}
+.sd{border:1px solid var(--c,#2fae66);background:#0d0d10;border-radius:12px;padding:12px 14px;margin-top:14px;display:flex;align-items:center;gap:10px}
+.sd>div{flex:1;min-width:0}.sd small{display:block;color:#cfcfd6}.sd .bt{flex:none}
+.pv{background:#1c1c20;border-radius:14px;padding:12px;display:flex;gap:11px;align-items:center}
+.pv i{width:40px;height:40px;border-radius:10px;background:#d3171f;display:grid;place-items:center;font:600 13px Osw,Impact,sans-serif;flex:none}
+.pv div{min-width:0;overflow-wrap:anywhere}
+.ta{width:100%;background:#141416;border:1px solid #ffffff44;border-radius:12px;padding:11px 13px}
+.ta::placeholder{color:#8f8f97}
+textarea.wp{width:100%;background:#0d2b20;border:1px solid #1d5a41;border-radius:12px;padding:12px 14px;color:#e6f5ec;resize:vertical;min-height:112px}
+.go,.g2{display:block;width:100%;border-radius:12px;padding:13px;text-align:center;font-weight:700;color:#fff;text-decoration:none}
+.go{margin-top:12px;background:linear-gradient(180deg,#24894f,#166238);border:1px solid #57d891}
+.g2{margin-top:9px;background:none;border:1px solid #ffffff44;font-weight:600}.g2:hover{border-color:#ffffff99}
+.vz{color:#b9b9c0;padding:40px 10px;text-align:center}.vz button{margin-top:14px}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-top:14px}
+.ls button{background:#151518;border:1px solid #2a2a30;border-left:4px solid var(--k);border-radius:10px;padding:11px 12px;text-align:left;font-weight:600}
+.ls button.s{outline:2px solid #ff5560}.ls small{display:block;color:#a5a5ad;font-weight:500;font-size:12px}
+.er{color:#ff8a8a;min-height:20px;margin-top:8px}
+.log{max-width:380px;margin:12vh auto 0;background:#0b0b0d;border:1px solid #26262b;border-radius:16px;padding:26px}
+.log h2{font-size:24px;margin-bottom:4px}.log p{color:#b9b9c0;margin-bottom:16px}.log input{margin-bottom:10px}
+.log .go{background:linear-gradient(180deg,#e0222b,#9d0d14);border-color:#ff5560;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c1c20;border:1px solid #ffffff55;border-radius:12px;padding:12px 18px;font-weight:600;z-index:9;max-width:90vw}
+@media(max-width:1250px){.d{grid-template-columns:repeat(4,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr) 330px}.st{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.lay{display:block}.p{border-left:0;border-top:1px solid #26262b}.d{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{margin-left:0}.top,.m{padding-left:14px;padding-right:14px}.lgd b{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="bt" href="../app/">Voltar ao app</a>
+ <h1><em>RPE6</em> Treinador</h1>
+ <nav class="nav" id="nav" hidden>
+  <button type="button" data-v="agenda" class="on">Agenda</button>
+  <button type="button" data-v="avisar">Avisar aluno</button>
+  <button type="button" disabled>Alunos (em breve)</button>
+  <button type="button" disabled>Montar treino (em breve)</button>
+ </nav>
+ <div class="wk" id="wk" hidden>
+  <button type="button" class="bt" id="inst" hidden>Instalar</button>
+  <button type="button" class="bt" id="ant">Anterior</button><b id="sem"></b><button type="button" class="bt" id="pro">Próxima</button>
+ </div>
+</header>
+<main id="app"></main>
+<script>
+(function(){
+'use strict';
+var U='https://script.google.com/macros/s/AKfycbyBIU-6acRaLYw68aJAIYsehKMYl3RMdAZQxX6RNm4udgix4ZDehFpmAx_32A5G9cpT/exec?z=ac&k=x';
+var LINK='https://rpe6.com.br/app/#treino',ESPERA=10;
+var DN=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],COR={0:'#7a7a85',1:'#2fae66',2:'#f0c24a',3:'#e0222b'};
+var CK='<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l4 4 6-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>';
+var J=null,W='',V='agenda',SEL=null,PEND=null,BUSCA='',LIDO=0,PEDIDO=0,REC={},FIM={},fila=Promise.resolve(),GRAV=0,$=function(i){return document.getElementById(i)},app=$('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bonito(s){return String(s).toLowerCase().replace(/moraês/g,'moraes').replace(/(^|\s)(\S)/g,function(a,b,c){return b+c.toUpperCase()}).replace(/ (De|Da|Do|Dos)(?= )/g,function(a){return a.toLowerCase()})}
+function pri(s){return bonito(s).split(' ')[0]}
+function sess(){try{return JSON.parse(localStorage.getItem('rpe6tk')||'null')}catch(e){return null}}
+function post(o,keep){return fetch(U,{method:'POST',keepalive:!!keep,headers:{'content-type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function api(x,o,keep){var t=sess()||{};o=o||{};o.a='tr';o.x=x;o.n=t.n;o.k=t.t;return post(o,keep).then(function(j){if(j&&j.e==='auth'){login('Entre de novo para continuar.');throw new Error('auth')}return j})}
+function toast(t){[].forEach.call(document.querySelectorAll('.toast'),function(x){x.remove()});var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+/* grava uma coisa por vez, na ordem dos cliques */
+function grava(f){GRAV++;var p=fila.then(f);fila=p.catch(function(){}).then(function(){GRAV--});return p}
+
+function login(msg){
+ J=null;$('nav').hidden=$('wk').hidden=true;
+ app.innerHTML='<form class="log"><h2>Entrar</h2><p>Use o mesmo e-mail e senha do app da equipe. Esta página é só do treinador.</p><input class="ta" type="email" name="e" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required><input class="ta" type="password" name="x" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required><button class="go">Entrar</button><div class="er" role="alert">'+esc(msg||'')+'</div></form>';
+ var f=app.firstChild,b=f.querySelector('button'),er=f.querySelector('.er');
+ f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;er.textContent='';
+  post({a:'cl',e:f.e.value.trim(),x:f.x.value}).then(function(j){b.disabled=false;
+   if(j&&j.ok&&j.t){try{localStorage.setItem('rpe6tk',JSON.stringify({n:j.n,t:j.t}));localStorage.setItem('rpe6acct','1');localStorage.setItem('rpe6me',j.n)}catch(e){}ler();return}
+   er.textContent=j&&j.e==='cred'?'E-mail ou senha incorretos.':j&&j.e==='lock'?'Conta bloqueada por muitas tentativas. Aguarde cerca de 1 hora.':'Não foi possível entrar agora. Tente de novo.'
+  }).catch(function(){b.disabled=false;er.textContent='Sem conexão. Tente de novo.'})}
+}
+function ler(w,quieto){
+ var id=++PEDIDO;if(w!==undefined)W=w;
+ if(!quieto)app.innerHTML='<div class="vz">Carregando a agenda...</div>';
+ return api('ler',{w:W}).then(function(j){
+  if(id!==PEDIDO||(quieto&&(GRAV||PEND)))return;
+  if(!j||!j.ok)throw new Error('ler');
+  J=j;W=j.w;LIDO=Date.now();$('nav').hidden=$('wk').hidden=false;
+  if(SEL&&SEL.d>=0){var a=acha(SEL.nome);SEL=a?{d:a.d,r:a.a.r,nome:a.a.n,k:a.a.k,w:W}:null}
+  tela()
+ }).catch(function(e){if(id!==PEDIDO||e.message==='auth'||quieto)return;app.innerHTML='<div class="vz">Não foi possível carregar a agenda.<br><button type="button" class="bt" id="dnv">Tentar de novo</button></div>';$('dnv').onclick=function(){ler()}})
+}
+function acha(nome){var o=null;(J&&J.dias||[]).forEach(function(x,d){x.a.forEach(function(a){if(a.n===nome)o={d:d,a:a}})});return o}
+function cap(s){s=String(s||'').trim();return s.charAt(0).toUpperCase()+s.slice(1)}
+function plural(n,a,b){return n===1?a:b}
+
+function tela(){
+ if(!J)return;
+ $('sem').textContent='Semana '+J.w+' a '+J.fim;
+ [].forEach.call($('nav').querySelectorAll('[data-v]'),function(b){b.className=b.dataset.v===V?'on':''});
+ $('ant').hidden=$('pro').hidden=$('sem').hidden=V!=='agenda';
+ app.innerHTML='<div class="lay"><section class="m">'+(V==='agenda'?agenda():lista())+'</section><aside class="p" id="pn"></aside></div>';
+ painel();
+ var cs=$('cs');if(cs)cs.onclick=function(){cs.disabled=true;cs.textContent='Criando a semana...';grava(function(){return api('semana',{w:J.ant})}).then(function(j){if(j&&j.ok)ler(j.w);else{toast('A semana anterior ('+J.ant+') não existe na planilha, então não há de onde copiar.');cs.disabled=false;cs.textContent='Criar a semana'}}).catch(function(){toast('Sem conexão. Tente de novo.');cs.disabled=false;cs.textContent='Criar a semana'})};
+ var bu=$('bu');if(bu)bu.oninput=function(){BUSCA=bu.value;$('ls').innerHTML=itens()};
+}
+function agenda(){
+ if(!J.dias)return '<div class="vz">A semana '+esc(J.w)+' a '+esc(J.fim)+' ainda não existe na agenda.<br><button type="button" class="bt" id="cs">Criar a semana</button><br><br>Copia os alunos e os dias da semana '+esc(J.ant)+', com tudo desmarcado.</div>';
+ var n=0,f=0,pt=0,pf=0,at=0,hoje=-1;
+ J.dias.forEach(function(x,i){if(x.d===J.hoje&&J.w===J.seg)hoje=i});
+ var passada=J.w!==J.seg&&antes(J.w,J.seg);
+ var cols=J.dias.map(function(x,i){var o=0,s=0,h=x.a.map(function(a){n++;s+=a.c;pt+=a.c;if(a.ok){f++;o++;pf+=a.c}else if(passada||i<hoje)at++;
+   var al=J.al[a.k],sub=a.av?'Avisado '+a.av:al&&!al.app?'Só WhatsApp':'';
+   return '<div class="a'+(a.ok?' ok':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm">'+esc(bonito(a.n))+(sub?'<small>'+esc(sub)+'</small>':'')+'</button></div>'}).join('');
+  return '<div class="c'+(i===hoje?' h':'')+'" data-dia="'+i+'"><h3>'+DN[i]+'<small>'+x.d+'</small></h3><div class="pt">'+o+' de '+x.a.length+' '+plural(x.a.length,'feito','feitos')+', '+s+' pts</div>'+h+'</div>'}).join('');
+ return '<div class="st">'+[['#2fae66',f+' de '+n,'treinos feitos na semana'],['#f0c24a',n-f,plural(n-f,'falta fazer','faltam fazer')],['#e0222b',at,plural(at,'atrasado de dia anterior','atrasados de dias anteriores')],['#6bb6ff',pf+' de '+pt,'pontos de carga de trabalho']].map(function(x){return '<div style="--c:'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div><div class="d">'+cols+'</div><div class="lgd"><span style="--k:'+COR[3]+'">Pesado, 3 pontos</span><span style="--k:'+COR[2]+'">Médio, 2 pontos</span><span style="--k:'+COR[1]+'">Leve, 1 ponto</span><b>Arraste o aluno para mudar de dia. Tudo é gravado também na planilha da agenda.</b></div>'
+}
+function num(w){var a=w.split('/');return +a[1]*100+ +a[0]}
+function antes(a,b){var x=num(a)-num(b);return Math.abs(x)>600?x>0:x<0}/* virada do ano: dezembro vem antes de janeiro */
+function sa(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function itens(){var q=sa(BUSCA.trim());return Object.keys(J.al).sort().filter(function(k){return !q||k.indexOf(q)>=0||sa(J.al[k].n).indexOf(q)>=0}).map(function(k){var a=J.al[k];return '<button type="button" data-k="'+esc(k)+'" class="'+(SEL&&SEL.k===k?'s':'')+'" style="--k:'+(a.app?'#2fae66':'#7a7a85')+'">'+esc(bonito(a.n))+'<small>'+(a.app?'Recebe no app':'Só WhatsApp, com a planilha')+'</small></button>'}).join('')||'<p>Nenhum aluno com esse nome.</p>'}
+function lista(){return '<input class="ta" id="bu" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno" value="'+esc(BUSCA)+'"><div class="ls" id="ls">'+itens()+'</div><div class="lgd"><b style="margin:0">Use aqui quando mudar um treino fora do dia da agenda. Nada é marcado na planilha.</b></div>'}
+
+function chave(){return SEL?(SEL.d>=0?SEL.w+'|':'')+SEL.k:''}
+function texto(al,r){return 'Oi, '+pri(al.n)+'! Acabei de fazer seu treino, dá uma conferida. '+(r?r+(/[.!?]$/.test(r)?' ':'. '):'')+'Qualquer dúvida, me chama.\n'+(al.app?LINK:'https://docs.google.com/spreadsheets/d/'+al.p+'/edit')}
+function painel(){
+ var pn=$('pn');if(!pn)return;
+ if(!SEL){pn.innerHTML='<h2>'+(V==='agenda'?'Marque um treino':'Escolha um aluno')+'</h2><p style="margin-top:6px">'+(V==='agenda'?'Ao marcar o treino como feito, o aluno recebe a notificação e o texto do WhatsApp aparece aqui. Clique no nome para abrir sem marcar.':'Clique em um aluno para mandar a notificação ou copiar o texto do WhatsApp.')+'</p>';return}
+ var al=J.al[SEL.k],x=SEL.d>=0?acha(SEL.nome):null,a=x&&x.a,r=REC[chave()]||'',nome=bonito(SEL.nome||al.n);
+ if(!al){pn.innerHTML='<h2>'+esc(nome)+'</h2><p>Este nome não está na lista de alunos (planilha mestra), então não há app, grupo nem planilha ligados a ele.</p>';return}
+ pn.innerHTML='<h2>'+esc(nome)+'</h2><p>'+(a?(a.ok?'Treino feito':'Treino ainda não marcado')+', semana '+J.w:al.app?'Recebe no app':'Ainda não liberado no app')+'</p><div id="sd"></div>'
+ +(al.app?'<span class="lb">Notificação no celular do aluno</span><div class="pv"><i>RPE6</i><div><b>Seu treino está pronto</b><br><span id="pv"></span></div></div>':'')
+ +'<label class="lb" for="rc">Recado (opcional'+(al.app?', entra nos dois':'')+')</label><input class="ta" id="rc" maxlength="120" placeholder="Ex.: mudei o supino de quinta" value="'+esc(r)+'">'
+ +'<label class="lb" for="tx">Texto para o WhatsApp (pode editar)</label><textarea class="wp" id="tx"></textarea>'
+ +(al.g?'<button type="button" class="go" id="wa">Copiar e abrir o grupo</button>':'<p style="margin-top:12px">O link do grupo deste aluno não está na planilha mestra.</p>')
+ +'<button type="button" class="g2" id="cp">Só copiar o texto</button><a class="g2" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/'+esc(al.p)+'/edit">Abrir a planilha de treino</a>';
+ var rc=$('rc'),tx=$('tx');
+ function up(){var v=cap(rc.value);if($('pv'))$('pv').textContent='Acabei de fazer seu treino. Dá uma conferida.'+(v?' '+v:'');tx.value=texto(al,v)}up();
+ rc.oninput=function(){REC[chave()]=rc.value;up();if(PEND&&PEND.ch===chave()){PEND.t=Math.max(PEND.t,ESPERA);estado()}};
+ $('cp').onclick=function(){copia(tx,'Texto copiado.')};
+ if($('wa'))$('wa').onclick=function(){copia(tx,'Texto copiado. No grupo, cole com Ctrl+V e envie.');window.open('https://web.whatsapp.com/accept?code='+encodeURIComponent(al.g),'rpe6wa')};
+ estado()
+}
+function copia(tx,msg){function velho(){tx.focus();tx.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Selecione o texto e copie com Ctrl+C.')}}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx.value).then(function(){toast(msg)},velho);else velho()}
+var MSG={semaviso:['Sem notificação no celular','Este aluno ainda não ativou os avisos do app. Mande pelo WhatsApp.'],app:['Aluno ainda não liberado no app','Mande pelo WhatsApp, com o link da planilha.'],falha:['O aviso não foi enviado','Confira a conexão e tente de novo.']};
+function estado(){
+ var s=$('sd');if(!s||!SEL)return;var al=J.al[SEL.k],x=SEL.d>=0?acha(SEL.nome):null,av=x&&x.a.av,f=FIM[chave()],h;
+ if(PEND&&PEND.ch===chave())h=cx('#2fae66','Enviando o aviso em '+PEND.t+' s',PEND.marcou?'Marcou sem querer? Desfaça.':'Clicou sem querer? Cancele.','des',PEND.marcou?'Desfazer':'Cancelar');
+ else if(f==='indo')h=cx('#6bb6ff','Enviando o aviso...','');
+ else if(!al.app)h=cx('#f0c24a',MSG.app[0],MSG.app[1]);
+ else if(f&&MSG[f])h=cx('#f0c24a',MSG[f][0],MSG[f][1],'env','Tentar de novo');
+ else if(f||av)h=cx('#2fae66','Aviso enviado','Em '+(f||av)+'.','env','Avisar de novo');
+ else h=cx('#6bb6ff','Aviso ainda não enviado','A notificação sai 10 s depois do clique.','env','Enviar aviso');
+ s.innerHTML=h;var b=$('des');if(b)b.onclick=desfaz;b=$('env');if(b)b.onclick=function(){agenda1(false)}
+}
+function cx(c,t,p,id,bt){return '<div class="sd" style="--c:'+c+'"><div role="status"><b>'+t+'</b><small>'+esc(p)+'</small></div>'+(id?'<button type="button" class="bt" id="'+id+'">'+bt+'</button>':'')+'</div>'}
+/* contagem de 10 s antes do push; marcar outro aluno ou fechar a página envia o que estava na espera */
+function agenda1(marcou){solta();var p={ch:chave(),t:ESPERA,marcou:marcou,s:{w:SEL.w,d:SEL.d,r:SEL.r,nome:SEL.nome,k:SEL.k}};delete FIM[p.ch];p.i=setInterval(function(){p.t--;if(p.t<=0)solta();else if(SEL&&chave()===p.ch)estado()},1000);PEND=p;estado()}
+function solta(keep){if(!PEND)return;var p=PEND;PEND=null;clearInterval(p.i);envia(p,keep)}
+function envia(p,keep){
+ var o={nome:p.s.nome||J.al[p.s.k].n,rec:cap(REC[p.ch])};if(p.s.d>=0){o.w=p.s.w;o.d=p.s.d;o.r=p.s.r}
+ FIM[p.ch]='indo';estado();
+ var f=function(){return api('avisa',o,keep)};
+ (keep?f():grava(f)).then(function(j){
+  FIM[p.ch]=j&&j.ok?j.t:j&&MSG[j.e]?j.e:'falha';
+  if(j&&j.ok){if(p.s.d>=0&&J&&J.w===p.s.w){var x=acha(p.s.nome);if(x)x.a.av=j.t}toast('Aviso enviado para '+bonito(o.nome)+'.')}else toast(bonito(o.nome)+': '+MSG[FIM[p.ch]][0].toLowerCase()+'.');
+  redes()
+ }).catch(function(){FIM[p.ch]='falha';toast('O aviso para '+bonito(o.nome)+' não foi enviado.');estado()})
+}
+function desfaz(){if(!PEND)return;var p=PEND;PEND=null;clearInterval(p.i);if(p.marcou)marca(p.s.nome,0);else{toast('Aviso cancelado.');estado()}}
+/* redesenha só a agenda, sem apagar o que ele está digitando no painel */
+function redes(){var m=document.querySelector('.m');if(m&&J&&V==='agenda')m.innerHTML=agenda();estado()}
+function marca(nome,v){
+ var x=acha(nome);if(!x)return;var w=J.w,al=J.al[x.a.k],antesv=x.a.ok;
+ x.a.ok=v;
+ if(PEND&&PEND.s.nome===nome&&PEND.s.w===w){clearInterval(PEND.i);PEND=null}
+ else if(!v&&FIM[w+'|'+x.a.k])delete FIM[w+'|'+x.a.k];
+ SEL={d:x.d,r:x.a.r,nome:nome,k:x.a.k,w:w};
+ redes();painel();
+ if(v&&al&&al.app&&!x.a.av)agenda1(true);
+ grava(function(){return api('marca',{w:w,d:x.d,r:x.a.r,nome:nome,v:v})}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.e||'x')}).catch(function(e){
+  if(e.message==='auth')return;x.a.ok=antesv;if(PEND&&PEND.s.nome===nome){clearInterval(PEND.i);PEND=null}
+  if(e.message==='mudou'){toast('A agenda mudou na planilha. Atualizei a página, marque de novo.');ler()}else{toast('Não gravou na planilha. Confira a conexão e marque de novo.');redes();painel()}})
+}
+function mover(nome,pd){
+ var x=acha(nome);if(!x||x.d===pd||GRAV)return;solta();var w=J.w;toast('Movendo '+bonito(nome)+' para '+DN[pd].toLowerCase()+'...');
+ grava(function(){return api('mover',{w:w,d:x.d,r:x.a.r,nome:nome,pd:pd})}).then(function(j){toast(j&&j.ok?bonito(nome)+' foi para '+DN[pd].toLowerCase()+'.':j&&j.e==='cheio'?DN[pd]+' já está com todas as linhas da planilha ocupadas.':'A agenda mudou na planilha. Tente de novo.');return fila.then(function(){return ler(w,true)})}).catch(function(e){if(e.message!=='auth')toast('Não foi possível mover. Tente de novo.')})
+}
+app.addEventListener('click',function(e){
+ var k=e.target.closest('[data-k]');if(k){SEL={d:-1,k:k.dataset.k,nome:J.al[k.dataset.k].n,w:''};[].forEach.call(document.querySelectorAll('.ls button'),function(b){b.className=b===k?'s':''});painel();return}
+ var c=e.target.closest('.a');if(!c)return;var d=+c.dataset.d,r=+c.dataset.r,a=J.dias[d].a.filter(function(y){return y.r===r})[0];if(!a)return;
+ if(e.target.closest('.ck')){marca(a.n,a.ok?0:1);return}
+ SEL={d:d,r:r,nome:a.n,k:a.k,w:J.w};redes();painel()
+});
+var ARR=null;
+app.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.a');if(!c)return;var a=J.dias[+c.dataset.d].a.filter(function(y){return y.r===+c.dataset.r})[0];ARR=a.n;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',bonito(a.n))});
+function limpaAlvo(){[].forEach.call(document.querySelectorAll('.alvo'),function(x){x.classList.remove('alvo')})}
+app.addEventListener('dragover',function(e){var c=ARR&&e.target.closest('.c');if(!c)return;e.preventDefault();if(!c.classList.contains('alvo')){limpaAlvo();c.classList.add('alvo')}});
+app.addEventListener('drop',function(e){var c=ARR&&e.target.closest('.c');if(!c)return;e.preventDefault();var n=ARR;ARR=null;limpaAlvo();mover(n,+c.dataset.dia)});
+app.addEventListener('dragend',function(){ARR=null;limpaAlvo()});
+$('nav').onclick=function(e){var b=e.target.closest('[data-v]');if(!b||b.dataset.v===V)return;V=b.dataset.v;SEL=null;tela()};
+function troca(w){solta();SEL=null;fila.then(function(){ler(w)})}
+$('ant').onclick=function(){troca(J.ant)};$('pro').onclick=function(){troca(J.pro)};$('sem').title='Clique para voltar à semana atual';$('sem').style.cursor='pointer';$('sem').onclick=function(){troca('')};
+window.addEventListener('pagehide',function(){solta(true)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&J&&Date.now()-LIDO>60000&&!GRAV&&!PEND&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))ler(W,true)});
+var IP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;$('inst').hidden=false});
+$('inst').onclick=function(){if(IP){IP.prompt();IP=null;$('inst').hidden=true}};
+window.addEventListener('appinstalled',function(){$('inst').hidden=true});
+var t=sess();if(t&&t.n&&t.t)ler('');else login();
+})();
+</script>
+</body>
+</html>
