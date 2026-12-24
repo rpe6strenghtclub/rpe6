@@ -123,7 +123,7 @@ textarea.wp{width:100%;background:#0d2b20;border:1px solid #1d5a41;border-radius
   <button type="button" disabled>Montar treino (em breve)</button>
  </nav>
  <div class="wk" id="wk" hidden>
-  <button type="button" class="bt" id="inst" hidden>Instalar</button>
+  <button type="button" class="bt" id="atu">Atualizar</button><button type="button" class="bt" id="inst" hidden>Instalar</button>
   <button type="button" class="bt" id="ant">Anterior</button><b id="sem"></b><button type="button" class="bt" id="pro">Próxima</button>
  </div>
 </header>
@@ -282,6 +282,7 @@ function troca(w){solta();SEL=null;fila.then(function(){ler(w)})}
 $('ant').onclick=function(){troca(J.ant)};$('pro').onclick=function(){troca(J.pro)};$('sem').title='Clique para voltar à semana atual';$('sem').style.cursor='pointer';$('sem').onclick=function(){troca('')};
 window.addEventListener('pagehide',function(){solta(true)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&J&&Date.now()-LIDO>60000&&!GRAV&&!PEND&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))ler(W,true)});
+$('atu').onclick=function(){if(ED&&ED.dias&&edChs().length){toast('Publique ou descarte o rascunho antes de atualizar.');return}if(PEND||GRAV){toast('Aguarde o envio terminar.');return}$('atu').disabled=true;$('atu').textContent='Atualizando...';fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})};
 var IP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;$('inst').hidden=false});
 $('inst').onclick=function(){if(IP){IP.prompt();IP=null;$('inst').hidden=true}};
 window.addEventListener('appinstalled',function(){$('inst').hidden=true});
@@ -294,14 +295,14 @@ function clone(o){return JSON.parse(JSON.stringify(o))}
 function pn(s){var v=parseFloat(String(s).replace(',','.'));return isNaN(v)?0:v}
 function fnum(v){return String(Math.round(v*10)/10).replace('.',',')}
 function pct1(r,rpe){var x=r+(10-rpe);if(x<1||x>16)return null;var lo=Math.floor(x),hi=Math.ceil(x);return P10[lo]+(P10[hi]-P10[lo])*(x-lo)}
-function mov(s){s=String(s);return /agach|squat|hack|leg press/i.test(s)?'S':/bench|supino/i.test(s)?'B':/deadlift|terra|stiff|romanian/i.test(s)?'D':''}
+function mov(s){s=String(s);var x=ED&&ED.mv&&ED.mv[s.trim()];if(x)return x==='Agachamento'?'S':x==='Supino'?'B':x==='Terra'?'D':'';return /agach|squat|hack|leg press/i.test(s)?'S':/bench|supino/i.test(s)?'B':/deadlift|terra|stiff|romanian/i.test(s)?'D':''}
 function movTag(t){t=String(t);return /^SQUAT/i.test(t)?'S':/^BENCH/i.test(t)?'B':/^DEADLIFT/i.test(t)?'D':''}
 function vazia(r){return r.every(function(c){return !String(c).trim()})}
 function temDado(r){for(var j=3;j<10;j++)if(String(r[j]).trim())return true;return false}
 function blank(){return['','','','','','','','','','']}
 function edIni(j){
  var dia=ED?ED.dia:0;
- ED={w:j.w,tabs:j.tabs,h:j.h,ex:j.ex||[],dia:dia,dias:j.dias.map(function(d){var t=[];for(var i=0;i<12;i++)t.push('');d.tags.forEach(function(x){t[x.i]=x.t});return{n:d.n,r0:d.r0,rows:d.rows,tag:t,show:{}}})};
+ ED={mv:j.mv||{},w:j.w,tabs:j.tabs,h:j.h,ex:j.ex||[],dia:dia,dias:j.dias.map(function(d){var t=[];for(var i=0;i<12;i++)t.push('');d.tags.forEach(function(x){t[x.i]=x.t});return{n:d.n,r0:d.r0,rows:d.rows,tag:t,show:{}}})};
  ED.o=clone(ED.dias.map(function(d){return{rows:d.rows,tag:d.tag}}))
 }
 function edChs(){
