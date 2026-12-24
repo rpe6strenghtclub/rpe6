@@ -137,6 +137,13 @@ select{color-scheme:dark}select option{background:#0a0a0a;color:#fff}
 .eba{background:#000}
 .p{background:#000c}
 .top,.lay{background:transparent}
+.et th{color:#f2f2f6!important;font-size:14px!important;font-weight:700;letter-spacing:.5px;padding:9px 6px!important;border-bottom:2px solid #e0222b!important;background:#000}
+.pcq .top td{background:#2a0b0e!important;font-weight:800}
+.cq{width:100%;border-collapse:collapse;margin-bottom:12px;background:#000;border:1px solid #2c2c33}.cq th{font:600 12px Osw,Impact,sans-serif;text-transform:uppercase;color:#f2f2f6;padding:7px 4px;text-align:center;border-bottom:2px solid #e0222b}
+.cq td{padding:3px;border-top:1px solid #1f1f25;text-align:center}.cq input{width:100%;background:#000;border:1px solid #2c2c33;border-radius:2px;padding:5px;text-align:center;color:#fff;font-weight:600;min-width:0}.cq .rs{font-weight:800;color:#7fe0a5;font-variant-numeric:tabular-nums}
+.pop{position:absolute;z-index:30;background:#000;border:1px solid #ffffff55;box-shadow:0 10px 30px #000;width:260px}.pop .ph{padding:6px 10px;color:#fff;font:600 14px Osw,Impact,sans-serif;text-transform:uppercase}
+.pg2{display:grid;grid-template-columns:1fr 1fr;max-height:320px;overflow-y:auto}.pg2 button{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:#000;border:0;border-top:1px solid #1f1f25;color:#fff;font-size:13px;cursor:pointer}.pg2 button:hover,.pg2 button.on{background:#1b0a0c}.pg2 b{color:#b9b9c0;font-weight:600}.pg2 span{font-weight:800}
+.pcq th{font-size:13px}
 </style>
 </head>
 <body>
@@ -315,14 +322,14 @@ $('inst').onclick=function(){if(IP){IP.prompt();IP=null;$('inst').hidden=true}};
 window.addEventListener('appinstalled',function(){$('inst').hidden=true});
 /* ===== Alunos: editor de treino (imita a planilha). Rascunho local; só grava ao publicar. ===== */
 var ED=null,EDLOAD=0,P10=[0,100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68,65.3,62.6,59.9,57.4];
-var ECOL=[2,3,4,5,6,7,8,9,11,12],MC={S:'#4aa3ff',B:'#e0222b',D:'#2fae66','':'#3a3a42'};
+var ECOL=[2,3,4,5,6,7,8,9,11,12],MC={S:'#4aa3ff',B:'#e0222b',D:'#2fae66',O:'#8a6bd1','':'#3a3a42'};
 var TAGS=['SQUAT PRIMÁRIO','SQUAT SECUNDÁRIO','SQUAT TERCIÁRIO','SQUAT QUATERNÁRIO','BENCH PRIMÁRIO','BENCH SECUNDÁRIO','BENCH TERCIÁRIO','BENCH QUATERNÁRIO','DEADLIFT PRIMÁRIO','DEADLIFT SECUNDÁRIO','DEADLIFT TERCIÁRIO','DEADLIFT QUATERNÁRIO'];
 var EQS=['BARRA','HALTER','MÁQUINA','POLIA','PESO CORPORAL','SMITH','ELÁSTICO','KETTLEBELL','OUTRO'],DES=['','1min30s','2min','3min','5min','5min+'],SLOTS=[3,6,9];
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function pn(s){var v=parseFloat(String(s).replace(',','.'));return isNaN(v)?0:v}
 function fnum(v){return String(Math.round(v*10)/10).replace('.',',')}
 function pct1(r,rpe){var x=r+(10-rpe);if(x<1||x>16)return null;var lo=Math.floor(x),hi=Math.ceil(x);return P10[lo]+(P10[hi]-P10[lo])*(x-lo)}
-function mov(s){s=String(s);var x=ED&&ED.mv&&ED.mv[s.trim()];if(x)return x==='Agachamento'?'S':x==='Supino'?'B':x==='Terra'?'D':'';return /agach|squat|hack|leg press/i.test(s)?'S':/bench|supino/i.test(s)?'B':/deadlift|terra|stiff|romanian/i.test(s)?'D':''}
+function mov(s){s=String(s);var x=ED&&ED.mv&&ED.mv[s.trim()];if(x)return x==='Agachamento'?'S':x==='Supino'?'B':x==='Terra'?'D':x==='Desenvolvimento'?'O':'';return /agach|squat|hack|leg press/i.test(s)?'S':/bench|supino/i.test(s)?'B':/deadlift|terra|stiff|romanian/i.test(s)?'D':''}
 function movTag(t){t=String(t);return /^SQUAT/i.test(t)?'S':/^BENCH/i.test(t)?'B':/^DEADLIFT/i.test(t)?'D':''}
 function vazia(r){return r.every(function(c){return !String(c).trim()})}
 function temDado(r){for(var j=3;j<10;j++)if(String(r[j]).trim())return true;return false}
@@ -391,7 +398,7 @@ function edDesenha(){
   });
   var la=vi[vi.length-1];
   for(var v=1;v<=nv;v++){
-   var cv=function(j,cls,st){return '<td class="cl"><input class="'+cls+'" data-v="'+la+'" data-k="'+v+'" data-j="'+j+'" value="" style="'+st+'" autocomplete="off"></td>'};
+   var cv=function(j,cls,st){return '<td class="cl"><input class="'+cls+'" data-v="'+la+'" data-vk="'+v+'" data-j="'+j+'" value="" style="'+st+'" autocomplete="off"></td>'};
    lin+='<tr class="ln vz2" style="--cc:'+cor+'">'+cv(3,'n','width:46px')+cv(4,'n','width:54px')+cv(5,'n','width:66px')+cv(6,'n','width:46px')+'<td class="ro"></td>'+cv(8,'','')+'<td class="ac">'+(v===nv?'<button type="button" class="mini" data-add="'+la+'" title="Mais uma série">+</button>':'')+'</td></tr>'}
   lin+='<tr class="sp"><td colspan="9"></td></tr>'
  });
@@ -429,17 +436,39 @@ function e1s(){ /* melhor 1RM estimado pelo "Feito:" das observações do aluno,
  ED.dias.forEach(function(d){d.rows.forEach(function(r){var nm=String(r[0]).trim(),t=null;for(var k in L)if(L[k].test(nm))t=k;if(!t)return;
   var re=/(\d+(?:[.,]\d+)?)×(\d+) @(\d+(?:[.,]\d+)?)/g,m;while((m=re.exec(r[9]))){var kg=pn(m[1]),rp=+m[2],rpe=pn(m[3]),p=rpe>=6&&rpe<=10?pct1(rp,rpe):null,e=p?kg/(p/100):kg*(1+rp/30);if(e>best[t]){best[t]=e;orig[t]=nm+' '+m[1]+'×'+m[2]+' @'+m[3]}}})});
  return{best:best,orig:orig}}
+function pcn(v){v=String(v).replace('%','').replace(',','.').trim();var x=parseFloat(v);if(isNaN(x)||x<=0)return 0;return x>3?x/100:x}
 function edLado(){
  var p=$('ep');if(!p)return;var h=ED.h,m={S:pn(h.s),B:pn(h.b),D:pn(h.d),O:pn(h.ohp)};
- var ps=[100,95,90,85,80,75,70,65,60],q=function(v,x){return v?fnum(Math.round(v*x/100/2.5)*2.5):'-'};
- var t='<h2>Quadro de porcentagem</h2><table class="pcq"><tr><th></th><th style="background:'+MC.S+'">Squat</th><th style="background:'+MC.B+'">Bench</th><th style="background:'+MC.D+'">Deadlift</th><th style="background:#8a6bd1">OHP</th></tr>'
-  +'<tr class="mx"><td>1RM</td><td>'+fnum(m.S)+'</td><td>'+fnum(m.B)+'</td><td>'+fnum(m.D)+'</td><td>'+fnum(m.O)+'</td></tr>'
-  +ps.map(function(x){return '<tr><td><span class="pl">'+x+'%</span></td><td>'+q(m.S,x)+'</td><td>'+q(m.B,x)+'</td><td>'+q(m.D,x)+'</td><td>'+q(m.O,x)+'</td></tr>'}).join('')+'</table>';
- var e=e1s(),nm={S:'Agachamento',B:'Supino',D:'Terra'};
- t+='<h2>1RM estimado pela carga feita</h2><p class="pt" style="margin:4px 0 8px">Tabela de repetições e RPE, a mesma do app.</p>';
- ['S','B','D'].forEach(function(k){if(!e.best[k]){t+='<div class="nw n" style="border-left:4px solid '+MC[k]+'"><b>'+nm[k]+'</b> <span class="pt">sem série com RPE na semana</span></div>';return}
-  var nv=e.best[k]>m[k]+0.01,v=Math.round(e.best[k]*2)/2;t+='<div class="nw'+(nv?'':' n')+'" style="border-left:4px solid '+MC[k]+'"><b>'+nm[k]+': '+fnum(v)+'</b> '+(nv?'novo 1RM (marca '+fnum(m[k])+')':'<span class="pt">marca '+fnum(m[k])+'</span>')+'<br><span class="pt">'+esc(e.orig[k])+'</span></div>'});
- p.innerHTML=t}
+ var q=function(v,x){return v?fnum(Math.round(v*x/2.5)*2.5):'-'},rows='';
+ for(var i=0;i<=16;i++){var x=0.6+i*0.025;rows+='<tr'+(i===16?' class="top"':'')+'><td><span class="pl">'+fnum(Math.round(x*1000)/10)+'%</span></td><td>'+q(m.S,x)+'</td><td>'+q(m.B,x)+'</td><td>'+q(m.D,x)+'</td><td>'+q(m.O,x)+'</td></tr>'}
+ var t='<h2>Porcentagem</h2><table class="pcq"><tr><th></th><th style="background:'+MC.S+'">Squat</th><th style="background:'+MC.B+'">Bench</th><th style="background:'+MC.D+'">Deadlift</th><th style="background:'+MC.O+'">OHP</th></tr>'
+  +'<tr class="mx"><td>1RM</td><td>'+fnum(m.S)+'</td><td>'+fnum(m.B)+'</td><td>'+fnum(m.D)+'</td><td>'+fnum(m.O)+'</td></tr>'+rows+'</table>';
+ if(!ED.calc)ED.calc=[{c:'',p:'',n:''},{c:'',p:'',n:''},{c:'',p:'',n:''}];
+ t+='<h2>1RM estimado pela carga feita</h2><p class="pt" style="margin:4px 0 8px">Digite a carga e a % que ela representa. A nova % dá a nova carga.</p><table class="cq"><tr><th>Carga</th><th>%</th><th>1RM estimado</th><th>Nova %</th><th>Nova carga</th></tr>'
+  +ED.calc.map(function(r,i){return '<tr><td><input data-cc="'+i+'" data-f="c" value="'+esc(r.c)+'" inputmode="decimal" autocomplete="off"></td><td><input data-cc="'+i+'" data-f="p" value="'+esc(r.p)+'" inputmode="decimal" autocomplete="off"></td><td class="rs" id="cr'+i+'"></td><td><input data-cc="'+i+'" data-f="n" value="'+esc(r.n)+'" inputmode="decimal" autocomplete="off"></td><td class="rs" id="cn'+i+'"></td></tr>'}).join('')+'</table>';
+ p.innerHTML=t;ED.calc.forEach(function(r,i){calcLin(i)})}
+function calcLin(i){
+ var r=ED.calc[i],c=pn(r.c),pp=pcn(r.p),np=pcn(r.n),e=c&&pp?c/pp:0,a=$('cr'+i),b=$('cn'+i);if(!a)return;
+ a.textContent=e?fnum(e):'';b.textContent=e&&np?fnum(e*np):'';b.title=e&&np?'Arredondada para 2,5: '+fnum(Math.round(e*np/2.5)*2.5):''}
+app.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.cc!==undefined&&ED&&ED.calc){ED.calc[+t.dataset.cc][t.dataset.f]=t.value;calcLin(+t.dataset.cc)}});
+/* escolher a carga pelo quadro de porcentagem: clique na carga de um movimento principal ou variação */
+var POP=null;
+function fechaPop(){if(POP){POP.remove();POP=null}}
+document.addEventListener('mousedown',function(e){if(POP&&!e.target.closest('.pop')&&!(e.target.dataset&&e.target.dataset.j==='5'))fechaPop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechaPop()});
+app.addEventListener('focusin',function(e){
+ var t=e.target;fechaPop();if(V!=='alunos'||!ED||!ED.dias||!t.dataset||t.dataset.j!=='5'||t.dataset.i===undefined)return;
+ var d=ED.dias[ED.dia],i=+t.dataset.i,g=acha1(i),mv=mov(g.nm),h=ED.h,base={S:pn(h.s),B:pn(h.b),D:pn(h.d),O:pn(h.ohp)}[mv];
+ if(!mv||!base)return;
+ var nm={S:'Squat',B:'Bench',D:'Deadlift',O:'OHP'}[mv],r=t.getBoundingClientRect(),cur=pn(t.value),it='';
+ for(var k=16;k>=0;k--){var x=0.6+k*0.025,v=Math.round(base*x/2.5)*2.5;it+='<button type="button" data-v="'+v+'"'+(v===cur?' class="on"':'')+'><b>'+fnum(Math.round(x*1000)/10)+'%</b><span>'+fnum(v)+'</span></button>'}
+ var pop=document.createElement('div');pop.className='pop';pop.innerHTML='<div class="ph" style="background:'+MC[mv]+'">'+nm+' · 1RM '+fnum(base)+'</div><div class="pg2">'+it+'</div>';
+ document.body.appendChild(pop);POP=pop;
+ var top=r.bottom+window.scrollY+4,left=Math.min(r.left+window.scrollX,window.innerWidth-pop.offsetWidth-10);
+ if(r.bottom+pop.offsetHeight>window.innerHeight)top=Math.max(window.scrollY+8,r.top+window.scrollY-pop.offsetHeight-4);
+ pop.style.top=top+'px';pop.style.left=Math.max(6,left)+'px';
+ pop.onmousedown=function(ev){var b=ev.target.closest('button');if(!b)return;ev.preventDefault();t.value=fnum(+b.dataset.v);d.rows[i][5]=t.value;t.classList.toggle('ch',String(t.value)!==String(ED.o[ED.dia].rows[i][5]));fechaPop();edBarra()}
+});
 /* ---- edição ---- */
 function acha1(i){var d=ED.dias[ED.dia];return grupos(d).filter(function(g){return i>=g.a&&i<=g.b})[0]}
 function insAfter(i){ /* cria uma linha vazia do mesmo exercício logo depois da linha i; devolve o índice ou -1 se o dia estiver cheio */
@@ -464,7 +493,7 @@ function delLinha(i){var d=ED.dias[ED.dia];d.rows.splice(i,1);d.rows.push(blank(
 function remEx(a){var d=ED.dias[ED.dia],g=acha1(a),n=g.b-g.a+1;d.rows.splice(g.a,n);for(var q=0;q<n;q++)d.rows.push(blank());d.show={};edDesenha()}
 function novoEx(){var d=ED.dias[ED.dia],gs=grupos(d),u=-1;gs.forEach(function(g){if(g.nm)u=g.b});var i=u+1;while(i<12&&!vazia(d.rows[i]))i++;if(i>11||(i<=11&&!vazia(d.rows[i]))){toast('O dia está cheio: a planilha tem 12 linhas por dia.');return}d.show[i]=1;ED.foco={i:i,j:0};edDesenha()}
 app.addEventListener('input',function(e){
- var t=e.target;if(V==='alunos'&&ED&&ED.dias&&t.dataset.v!==undefined){mater(+t.dataset.v,+t.dataset.k,+t.dataset.j,t.value);return}
+ var t=e.target;if(V==='alunos'&&ED&&ED.dias&&t.dataset.v!==undefined){mater(+t.dataset.v,+t.dataset.vk,+t.dataset.j,t.value);return}
  if(V!=='alunos'||!ED||!ED.dias||t.dataset.i===undefined||t.dataset.t)return;var d=ED.dias[ED.dia],i=+t.dataset.i,j=+t.dataset.j;
  d.rows[i][j]=t.value;t.classList.toggle('ch',String(t.value)!==String(ED.o[ED.dia].rows[i][j]));edBarra();if(j>=3&&j<=6)edLado()
 });
