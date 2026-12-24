@@ -316,7 +316,7 @@ function troca(w){solta();SEL=null;fila.then(function(){ler(w)})}
 $('ant').onclick=function(){troca(J.ant)};$('pro').onclick=function(){troca(J.pro)};$('sem').title='Clique para voltar à semana atual';$('sem').style.cursor='pointer';$('sem').onclick=function(){troca('')};
 window.addEventListener('pagehide',function(){solta(true)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&J&&Date.now()-LIDO>60000&&!GRAV&&!PEND&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))ler(W,true)});
-$('atu').onclick=function(){if(ED&&ED.dias&&edChs().length){toast('Publique ou descarte o rascunho antes de atualizar.');return}if(PEND||GRAV){toast('Aguarde o envio terminar.');return}$('atu').disabled=true;$('atu').textContent='Atualizando...';fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){location.reload()})};
+$('atu').onclick=function(){if(ED&&ED.dias&&edChs().length){toast('Publique ou descarte o rascunho antes de atualizar.');return}if(PEND||GRAV){toast('Aguarde o envio terminar.');return}$('atu').disabled=true;$('atu').textContent='Atualizando...';var u='/treinador/';fetch(u,{cache:'reload'}).catch(function(){}).then(function(){location.replace(u+'?v='+Date.now())})};
 var IP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;$('inst').hidden=false});
 $('inst').onclick=function(){if(IP){IP.prompt();IP=null;$('inst').hidden=true}};
 window.addEventListener('appinstalled',function(){$('inst').hidden=true});
