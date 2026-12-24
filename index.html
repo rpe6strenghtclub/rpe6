@@ -61,6 +61,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .tapp .tg small{color:var(--c);letter-spacing:1.5px;font-size:12px}.tapp .tg b{display:block;text-transform:uppercase;margin:4px 0}.tapp .tg p{margin:0;font-size:15px;color:var(--muted)}
 .tapp blockquote{margin:0;padding:12px 16px;border-left:4px solid #f0c24a;background:#111;border-radius:0 12px 12px 0}
 .tapp blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:#888}
+.tapp .tg div{display:flex;flex-direction:column}.tapp .tg div img{width:min(100%,200px);height:auto;margin:16px auto 0;border:5px solid #222;border-radius:26px;background:#000}.tapp .tph{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}.tapp .tph img{width:min(30%,220px);min-width:150px;height:auto;border:5px solid #222;border-radius:26px;background:#000}
 .tapp .btnr{display:inline-block;margin-top:22px;padding:15px 28px;border-radius:12px;background:linear-gradient(90deg,#E5483B,#A32A22);color:#fff;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
 </style>
 <style>
@@ -384,6 +385,7 @@ header{position:sticky;top:0}header.hide{transform:none}
 .tabbar a[aria-current]{color:var(--redt)}
 body{padding-bottom:74px}
 .fab{bottom:86px !important}
+@media (max-width:760px){.fab{background:#050506;box-shadow:0 48px 0 #050506}}
 }
 </style>
 <style id="ck">#ckb{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#111;border-top:1px solid #c9a24a;padding:10px 16px;color:#eee;font:13px/1.4 Barlow,system-ui,sans-serif;box-shadow:0 -6px 24px #000a}#ckb p{margin:0;flex:1 1 340px}#ckb button{font:inherit;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #c9a24a;background:linear-gradient(135deg,#b3202a,#6d0f16);color:#fff;margin:0}#ckb button.n{background:#1a1a1a;color:#ddd}</style>
@@ -707,7 +709,7 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <div class="tapp"><span class="kick">APP DE TREINO RPE6</span>
 <h3>Você anota o treino no papel, no print ou <em>de cabeça?</em></h3>
 <p class="muted" style="max-width:720px;margin:0">O app abre o treino que o treinador montou para você, no dia certo, e registra cada série. Exclusivo para alunos da RPE6.</p>
-<div class="tg"><div style="--c:#E5483B"><small>NO DIA DO TREINO</small><b>Registre cada série</b><p>Carga, repetições e RPE em poucos toques, com descanso na tela.</p></div><div style="--c:#6bb6ff"><small>DEPOIS DO TREINO</small><b>Veja sua evolução</b><p>Histórico e marcas organizados, semana após semana.</p></div><div style="--c:#f0c24a"><small>COM O TREINADOR</small><b>O que você fez chega até ele</b><p>Cada registro ajuda a ajustar o seu próximo treino.</p></div></div>
+<div class="tg"><div style="--c:#E5483B"><small>NO DIA DO TREINO</small><b>Registre cada série</b><p>Carga, repetições e RPE em poucos toques, com descanso na tela.</p><img src="assets/app-treino-serie.jpg" width="300" height="650" alt="Tela do treino do dia no app da RPE6" loading="lazy"></div><div style="--c:#6bb6ff"><small>DEPOIS DO TREINO</small><b>Veja sua evolução</b><p>Histórico e marcas organizados, semana após semana.</p><img src="assets/app-treino-evolucao.jpg" width="300" height="650" alt="Evolução no app da RPE6" loading="lazy"></div><div style="--c:#f0c24a"><small>COM O TREINADOR</small><b>O que você fez chega até ele</b><p>Cada registro ajuda a ajustar o seu próximo treino.</p><img src="assets/app-treino-resumo.jpg" width="300" height="650" alt="Resumo do treino no app da RPE6" loading="lazy"></div></div>
 <div class="tg" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><blockquote>"O time/treinador de vocês tem APP próprio pra organizar os treinos, PR's, ranking, tudo envolvendo o esporte? Porque o nosso tem, e é a melhor equipe do Vale. Parabéns pela criação e dedicação."<cite>Christopher V.</cite></blockquote><blockquote>"Ficou top, parabéns."<cite>Taísa P.</cite></blockquote><blockquote>"Que interessante!!! Parabéns pela iniciativa"<cite>Rennan, consultor</cite></blockquote><blockquote>"Seloco ficou perfeito"<cite>Karina G.</cite></blockquote></div>
 <a class="btnr" href="#contato" data-treinador="" onclick="try{rpe6Track('app_treino_cta')}catch(e){}">Quero treinar com a RPE6</a></div>
 <h2>Aplicativo da equipe</h2>
