@@ -34,19 +34,22 @@ button:disabled{opacity:.5;cursor:default}
 .st div{background:#0d0d10;border:1px solid #26262b;border-left:4px solid var(--c);border-radius:12px;padding:10px 16px}
 .st b{font:600 28px/1.15 Osw,Impact,sans-serif;display:block}.st small{color:#b9b9c0;font-size:13px}
 .d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.c{background:#0b0b0d;border:1px solid #26262b;border-radius:14px;padding:10px 8px 12px;min-width:0}
-.c.h{border-color:#e0222b}.c.alvo{background:#1b0a0c;border-style:dashed;border-color:#ff5560}
-.c h3{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 4px}
-.c h3 small{font:600 12px Inter,"Segoe UI",Arial,sans-serif;color:#a5a5ad}
-.pt{color:#a5a5ad;font-size:12px;padding:0 4px 6px}
-.a{display:flex;align-items:stretch;background:#151518;border:1px solid #2a2a30;border-left:4px solid var(--k);border-radius:10px;margin-top:7px;min-height:52px}
+.c{background:#0b0b0d;border:1px solid #26262b;border-radius:14px;padding:0 8px 10px;min-width:0;overflow:hidden}
+.c.h{border-color:#e0222b;box-shadow:0 0 0 1px #e0222b}
+.cb{margin:0 -8px 10px;padding:10px 6px 9px;text-align:center;background:#1a1a1e;border-bottom:1px solid #2f2f36}
+.c.h .cb{background:linear-gradient(180deg,#e0222b,#9d0d14);border-color:#ff5560}
+.pg{height:4px;border-radius:4px;background:#ffffff26;margin:7px 8px 0;overflow:hidden}.pg i{display:block;height:100%;background:#2fae66}.c.h .pg i{background:#fff}
+.v{height:62px;margin-top:7px;border:1px dashed #202025;border-radius:10px}.c.alvo{background:#1b0a0c;border-style:dashed;border-color:#ff5560}
+.c h3{font-size:25px;line-height:1.15;letter-spacing:.3px}
+.dt{font-weight:600;font-size:13px;color:#d5d5da}.pt{color:#b9b9c0;font-size:12px}.c.h .dt,.c.h .pt{color:#fff}
+.a{display:flex;align-items:stretch;background:#151518;border:1px solid #2a2a30;border-left:4px solid var(--k);border-radius:10px;margin-top:7px;height:62px}
 .a[draggable]{cursor:grab}
 .a.ok{background:#0c1a12}.a.s{outline:2px solid #ff5560}
 .a .ck{flex:none;width:38px;border:0;background:none;display:grid;place-items:center;padding:0}
 .a .ck i{width:20px;height:20px;border-radius:6px;border:2px solid #7a7a85;display:grid;place-items:center}
 .a .ck:hover i{border-color:#fff}
 .a .ck[aria-checked=true] i{background:#2fae66;border-color:#2fae66}
-.a .nm{flex:1;min-width:0;border:0;background:none;text-align:left;padding:8px 6px 8px 0;font-weight:600;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.a .nm{flex:1;min-width:0;overflow:hidden;border:0;background:none;text-align:left;padding:4px 6px 4px 0;font-weight:600;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
 .a.ok .nm{color:#a9d9bd}.a .nm small{display:block;font-weight:500;font-size:11px;color:#9a9aa3}
 .lgd{color:#a5a5ad;font-size:12px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
 .lgd span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:6px}
@@ -74,7 +77,8 @@ textarea.wp{width:100%;background:#0d2b20;border:1px solid #1d5a41;border-radius
 .log h2{font-size:24px;margin-bottom:4px}.log p{color:#b9b9c0;margin-bottom:16px}.log input{margin-bottom:10px}
 .log .go{background:linear-gradient(180deg,#e0222b,#9d0d14);border-color:#ff5560;margin-top:4px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1c1c20;border:1px solid #ffffff55;border-radius:12px;padding:12px 18px;font-weight:600;z-index:9;max-width:90vw}
-@media(max-width:1250px){.d{grid-template-columns:repeat(4,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr) 330px}.st{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1500px){.a,.v{height:70px}.a .ck{width:32px}.a .nm{font-size:12.5px;padding-right:4px}.c{padding-left:6px;padding-right:6px}.cb{margin-left:-6px;margin-right:-6px}.c h3{font-size:22px}.lay{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:1300px){.d{grid-template-columns:repeat(4,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr) 330px}.st{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:820px){.lay{display:block}.p{border-left:0;border-top:1px solid #26262b}.d{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{margin-left:0}.top,.m{padding-left:14px;padding-right:14px}.lgd b{margin-left:0}}
 </style>
 </head>
@@ -149,13 +153,13 @@ function tela(){
 }
 function agenda(){
  if(!J.dias)return '<div class="vz">A semana '+esc(J.w)+' a '+esc(J.fim)+' ainda não existe na agenda.<br><button type="button" class="bt" id="cs">Criar a semana</button><br><br>Copia os alunos e os dias da semana '+esc(J.ant)+', com tudo desmarcado.</div>';
- var n=0,f=0,pt=0,pf=0,at=0,hoje=-1;
+ var n=0,f=0,pt=0,pf=0,at=0,hoje=-1,mx=Math.max.apply(null,J.dias.map(function(x){return x.a.length}));
  J.dias.forEach(function(x,i){if(x.d===J.hoje&&J.w===J.seg)hoje=i});
  var passada=J.w!==J.seg&&antes(J.w,J.seg);
  var cols=J.dias.map(function(x,i){var o=0,s=0,h=x.a.map(function(a){n++;s+=a.c;pt+=a.c;if(a.ok){f++;o++;pf+=a.c}else if(passada||i<hoje)at++;
    var al=J.al[a.k],sub=a.av?'Avisado '+a.av:al&&!al.app?'Só WhatsApp':'';
    return '<div class="a'+(a.ok?' ok':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm">'+esc(bonito(a.n))+(sub?'<small>'+esc(sub)+'</small>':'')+'</button></div>'}).join('');
-  return '<div class="c'+(i===hoje?' h':'')+'" data-dia="'+i+'"><h3>'+DN[i]+'<small>'+x.d+'</small></h3><div class="pt">'+o+' de '+x.a.length+' '+plural(x.a.length,'feito','feitos')+', '+s+' pts</div>'+h+'</div>'}).join('');
+  return '<div class="c'+(i===hoje?' h':'')+'" data-dia="'+i+'"><div class="cb"><h3>'+DN[i]+'</h3><div class="dt">'+(i===hoje?'Hoje, ':'')+x.d+'</div><div class="pt">'+o+' de '+x.a.length+' '+plural(x.a.length,'feito','feitos')+', '+s+' pts</div><div class="pg"><i style="width:'+(x.a.length?o/x.a.length*100:0)+'%"></i></div></div>'+h+new Array(mx-x.a.length+1).join('<div class="v"></div>')+'</div>'}).join('');
  return '<div class="st">'+[['#2fae66',f+' de '+n,'treinos feitos na semana'],['#f0c24a',n-f,plural(n-f,'falta fazer','faltam fazer')],['#e0222b',at,plural(at,'atrasado de dia anterior','atrasados de dias anteriores')],['#6bb6ff',pf+' de '+pt,'pontos de carga de trabalho']].map(function(x){return '<div style="--c:'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div><div class="d">'+cols+'</div><div class="lgd"><span style="--k:'+COR[3]+'">Pesado, 3 pontos</span><span style="--k:'+COR[2]+'">Médio, 2 pontos</span><span style="--k:'+COR[1]+'">Leve, 1 ponto</span><b>Arraste o aluno para mudar de dia. Tudo é gravado também na planilha da agenda.</b></div>'
 }
 function num(w){var a=w.split('/');return +a[1]*100+ +a[0]}
