@@ -1030,7 +1030,7 @@ function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn(),hpm=hpOn();
   if(hpm)hpChips(row);
   if(seen[b])return;seen[b]=1;
   let el=row.previousElementSibling;if(!el||!el.classList.contains('nvb')){el=null}
-  const o=(hpm||(!forca&&D[a][4][b][1]==='A'))?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
+  const o=hpm?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.className='nvb';el.style.cssText='grid-column:1/-1;margin:8px 0;padding:10px 12px;border-radius:12px;background:#171a22;border:1px solid #4a7fe066;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#d6d6dc';row.parentNode.insertBefore(el,row)}
   const pode=o.kg&&unitOf(exNm(a,b)).u==='kg';
   const h=o.t+(pode?`<button type="button" data-nvuse="${a},${b},${o.prox}" data-kg="${o.kg}" style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:800">Usar ${br(o.kg)} kg</button>`:'');
