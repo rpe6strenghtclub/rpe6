@@ -156,6 +156,7 @@ tr.sm td{padding:12px 8px!important;background:#0a0a0c}tr.sm .sx{cursor:pointer;
 @media(max-width:1400px){.ed7.rail{width:150px}.ed7.rail .tl{font-size:11.5px}.mg{width:230px}.pcq td{padding:2px 3px!important;font-size:12px!important}}
 @media(max-width:1250px){.lay{grid-template-columns:minmax(0,1fr)!important}.wb{flex-direction:column}.ed7.rail{flex-direction:row;flex-wrap:wrap;width:auto}.rail .dc{flex:1;min-width:130px}}
 .avl{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:13px;color:#e8e8ec;cursor:pointer}.avl input{width:16px;height:16px;accent-color:#e0222b}
+.a .pl2{flex:none;width:34px;display:grid;place-items:center;color:#8f8f99;border-left:1px solid #26262b}.a .pl2:hover{color:#fff;background:#1d1d22}
 </style>
 </head>
 <body>
@@ -235,7 +236,7 @@ function agenda(){
  var passada=J.w!==J.seg&&antes(J.w,J.seg);
  var cols=J.dias.map(function(x,i){var o=0,s=0,h=x.a.map(function(a){n++;s+=a.c;pt+=a.c;if(a.ok){f++;o++;pf+=a.c}else if(passada||i<hoje)at++;
    var al=J.al[a.k],sub=a.av?'Avisado '+a.av:al&&!al.app?'Só WhatsApp':'';
-   return '<div class="a'+(a.ok?' ok':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm">'+esc(bonito(a.n))+(sub?'<small>'+esc(sub)+'</small>':'')+'</button></div>'}).join('');
+   return '<div class="a'+(a.ok?' ok':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm">'+esc(bonito(a.n))+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'+(al&&al.p?'<a class="pl2" target="_blank" rel="noopener" draggable="false" title="Abrir a planilha de '+esc(bonito(a.n))+'" aria-label="Abrir a planilha de '+esc(bonito(a.n))+'" href="https://docs.google.com/spreadsheets/d/'+esc(al.p)+'/edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>':'')+'</div>'}).join('');
   return '<div class="c'+(i===hoje?' h':'')+'" data-dia="'+i+'"><div class="cb"><h3>'+DN[i]+'</h3><div class="dt">'+(i===hoje?'Hoje, ':'')+x.d+'</div><div class="pt">'+o+' de '+x.a.length+' '+plural(x.a.length,'feito','feitos')+', '+s+' pts</div><div class="pg"><i style="width:'+(x.a.length?o/x.a.length*100:0)+'%"></i></div></div>'+h+new Array(mx-x.a.length+1).join('<div class="v"></div>')+'</div>'}).join('');
  return '<div class="st">'+[['#2fae66',f+' de '+n,'treinos feitos na semana'],['#f0c24a',n-f,plural(n-f,'falta fazer','faltam fazer')],['#e0222b',at,plural(at,'atrasado de dia anterior','atrasados de dias anteriores')],['#6bb6ff',pf+' de '+pt,'pontos de carga de trabalho']].map(function(x){return '<div style="--c:'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div><div class="d">'+cols+'</div><div class="lgd"><span style="--k:'+COR[3]+'">Pesado, 3 pontos</span><span style="--k:'+COR[2]+'">Médio, 2 pontos</span><span style="--k:'+COR[1]+'">Leve, 1 ponto</span><b>Arraste o aluno para mudar de dia. Tudo é gravado também na planilha da agenda.</b></div>'
 }
@@ -316,6 +317,7 @@ app.addEventListener('click',function(e){
  var k=e.target.closest('[data-k]');if(k){SEL={d:-1,k:k.dataset.k,nome:J.al[k.dataset.k].n,w:''};[].forEach.call(document.querySelectorAll('.ls button'),function(b){b.className=b===k?'s':''});painel();return}
  var c=e.target.closest('.a');if(!c)return;var d=+c.dataset.d,r=+c.dataset.r,a=J.dias[d].a.filter(function(y){return y.r===r})[0];if(!a)return;
  if(e.target.closest('.ck')){marca(a.n,a.ok?0:1);return}
+ if(e.target.closest('.pl2'))return;
  SEL={d:d,r:r,nome:a.n,k:a.k,w:J.w};redes();painel()
 });
 var ARR=null;
