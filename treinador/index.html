@@ -159,6 +159,8 @@ tr.sm td{padding:12px 8px!important;background:#0a0a0c}tr.sm .sx{cursor:pointer;
 .a .pl2{flex:none;width:34px;display:grid;place-items:center;color:#8f8f99;border-left:1px solid #26262b}.a .pl2:hover{color:#fff;background:#1d1d22}
 tr.sm td{padding:7px 8px!important}tr.sm td.mg{padding:7px 12px!important}tr.sm td.mg .en{font-size:15px;padding:0;border:0;background:none;width:100%}.ms{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:12px;color:#222}.eq2{padding:0 7px;font-weight:700;font-size:11px;color:#111}
 tr.sm td.ro{font-size:14px}
+.et td.mg{background:#050507!important;border-left:3px solid var(--cc)}.et td.mg .en{color:var(--ec)!important;background:none!important;border:0!important;border-bottom:1px solid #2a2a30!important;font-weight:800;font-size:16px}.et td.mg .mr input{background:none!important;border:0!important;font-weight:800;font-size:12px;letter-spacing:.5px}.et td.mg select{background:#0c0c0f!important;color:#cfcfd6!important;border:1px solid #2a2a30!important}.eq2{background:none!important;padding:0;font-size:12px;font-weight:800;letter-spacing:.5px}.ms{color:#9a9aa3!important}
+.et td.cl,.et td.ro{border-left:1px solid #34343d}.et th+th{border-left:1px solid #34343d}.et td.cl input::placeholder{color:#6f6f78;font-size:11px;text-transform:uppercase;font-weight:600}.et th{text-align:center}
 </style>
 </head>
 <body>
@@ -386,6 +388,7 @@ function corRpe(rp,rf,ult){ /* mesmas faixas da coluna RPE FEITO da planilha */
  if(u!==null&&Math.abs(f-u)>=1)return 'background:rgb(244,198,195);color:#111;font-weight:800';
  if(u!==null&&Math.abs(f-u)>=0.5)return 'background:rgb(255,228,153);color:#111';
  return 'background:rgb(217,234,210);color:#111'}
+var PH={3:'Séries',4:'Reps',5:'Carga',6:'RPE',8:'Obs. treinador'};
 function edDesenha(){
  var h=ED.h,k=ED.dia,d=ED.dias[k],o=ED.o[k],foco=ED.foco;ED.foco=null;if(!ED.open)ED.open={};
  var abas=ED.tabs.map(function(t){return '<option value="'+t.n+'"'+(t.n===ED.w?' selected':'')+'>'+t.n+(t.h?' (oculta)':'')+'</option>'}).join('');
@@ -401,25 +404,25 @@ function edDesenha(){
   if(!g.nm){for(var q=g.a;q<=g.b;q++)if(!vazia(d.rows[q])||d.show[q])vi.push(q);if(!vi.length)return}
   else{for(var q=g.a;q<=g.b;q++)if(q===g.a||temDado(d.rows[q])||d.show[q]||String(d.rows[q][8]).trim())vi.push(q)}
   var nv=Math.max(0,3-vi.length),notas=vi.filter(function(i){return String(d.rows[i][9]).trim()}).length,span=vi.length+nv+notas;
-  var cor=MC[mov(g.nm)],ex0=d.rows[vi[0]],pst=corEx(g.nm),eq=EQC[String(ex0[1]).trim().toUpperCase()]||'#2a2a30';
+  var cor=MC[mov(g.nm)],ex0=d.rows[vi[0]],pst=corEx(g.nm),eq=EQC[String(ex0[1]).trim().toUpperCase()]||'#9a9aa3';
   var gkey=k+':'+g.a,hasd=g.nm&&vi.some(function(i){return temDado(d.rows[i])});
   if(hasd&&!ED.open[gkey]){
    var r0=d.rows[vi[0]],o0=o.rows[vi[0]],cl0=function(j){return String(r0[j])!==String(o0[j])?' ch':''},sm=[],lastRf=null,lastRs='',ob='';
    vi.forEach(function(i){var r=d.rows[i];if(String(r[6]).trim()&&/\d/.test(r[6]))ultRpe=pn(r[6]);
     if(temDado(r))sm.push('<span class="smr"><b>'+esc(r[3]||'-')+'\u00d7'+esc(r[4]||'-')+'</b>'+(String(r[6]).trim()?' @'+esc(r[6]):'')+(String(r[5]).trim()?' <b>'+esc(r[5])+(/^[\d.,]+$/.test(String(r[5]).trim())?' kg':'')+'</b>':'')+'</span>');
     if(String(r[7]).trim()){lastRf=r[7];lastRs=corRpe(r[6],r[7],ultRpe)}if(!ob&&String(r[8]).trim())ob=r[8]});
-   lin+='<tr class="ln gp sm" style="--cc:'+cor+'"><td class="mg" style="background:'+pst+'"><input class="en'+cl0(0)+'" data-i="'+vi[0]+'" data-j="0" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r0[0])+'" list="dle" value="'+esc(r0[0])+'" placeholder="Exerc\u00edcio" autocomplete="off"><div class="ms"><span class="eq2" style="background:'+eq+'">'+esc(r0[1]||'Equip.')+'</span><span>'+esc(r0[2]||'')+'</span></div></td>'
+   lin+='<tr class="ln gp sm" style="--cc:'+cor+'"><td class="mg" style="--ec:'+pst+'"><input class="en'+cl0(0)+'" data-i="'+vi[0]+'" data-j="0" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r0[0])+'" list="dle" value="'+esc(r0[0])+'" placeholder="Exerc\u00edcio" autocomplete="off"><div class="ms"><span class="eq2" style="color:'+eq+'">'+esc(r0[1]||'Equip.')+'</span><span>'+esc(r0[2]||'')+'</span></div></td>'
     +'<td class="sx" colspan="4" data-open="'+gkey+'" title="Clique para editar as s\u00e9ries">'+sm.join('<span class="smd">\u00b7</span>')+'</td>'
     +'<td class="ro" style="'+lastRs+'">'+esc(lastRf||'')+'</td><td class="so" data-open="'+gkey+'">'+esc(ob)+'</td><td class="ac"><button type="button" class="mini" data-open="'+gkey+'">Editar</button></td></tr>';
    vi.forEach(function(i){var an=String(d.rows[i][9]).trim();if(an){var dor=/dor|les[\u00e3a]o|machuc|desconfort/i.test(an);lin+='<tr class="nt" style="--cc:'+cor+'"><td colspan="8"><b>Aluno:</b> '+esc(an)+(dor?' <i>dor</i>':'')+'</td></tr>'}});
    lin+='<tr class="sp"><td colspan="9"></td></tr>';return}
   vi.forEach(function(i,n){
    var r=d.rows[i],oo=o.rows[i],prim=n===0,cl=function(j){return String(r[j])!==String(oo[j])?' ch':''};
-   var c=function(j,cls,st){return '<td class="cl"><input class="'+cls+cl(j)+'" data-i="'+i+'" data-j="'+j+'" value="'+esc(r[j])+'"'+(st?' style="'+st+'"':'')+' autocomplete="off"></td>'};
+   var c=function(j,cls,st){return '<td class="cl"><input class="'+cls+cl(j)+'" data-i="'+i+'" data-j="'+j+'" value="'+esc(r[j])+'"'+(st?' style="'+st+'"':'')+(PH[j]?' placeholder="'+PH[j]+'"':'')+' autocomplete="off"></td>'};
    if(String(r[6]).trim()&&/\d/.test(r[6]))ultRpe=pn(r[6]);
    var rs=corRpe(r[6],r[7],ultRpe);
    lin+='<tr class="ln'+(prim?' gp':'')+'" style="--cc:'+cor+'">'
-    +(prim?'<td class="mg" rowspan="'+span+'" style="background:'+pst+'"><input class="en'+cl(0)+'" data-i="'+i+'" data-j="0" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r[0])+'" list="dle" value="'+esc(r[0])+'" placeholder="Exercício" autocomplete="off"><div class="mr"><input class="'+cl(1).trim()+'" data-i="'+i+'" data-j="1" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r[1])+'" list="dlq" value="'+esc(r[1])+'" placeholder="Equip." style="background:'+eq+'" autocomplete="off"><select data-i="'+i+'" data-j="2" class="'+cl(2).trim()+'" title="Descanso">'+DES.map(function(x){return '<option'+(x===r[2]?' selected':'')+' value="'+x+'">'+(x||'Descanso')+'</option>'}).join('')+'</select></div></td>':'')
+    +(prim?'<td class="mg" rowspan="'+span+'" style="--ec:'+pst+'"><input class="en'+cl(0)+'" data-i="'+i+'" data-j="0" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r[0])+'" list="dle" value="'+esc(r[0])+'" placeholder="Exercício" autocomplete="off"><div class="mr"><input class="'+cl(1).trim()+'" data-i="'+i+'" data-j="1" data-a="'+g.a+'" data-b="'+g.b+'" data-old="'+esc(r[1])+'" list="dlq" value="'+esc(r[1])+'" placeholder="Equip." style="color:'+eq+'" autocomplete="off"><select data-i="'+i+'" data-j="2" class="'+cl(2).trim()+'" title="Descanso">'+DES.map(function(x){return '<option'+(x===r[2]?' selected':'')+' value="'+x+'">'+(x||'Descanso')+'</option>'}).join('')+'</select></div></td>':'')
     +c(3,'n','width:46px')+c(4,'n','width:54px')+c(5,'n','width:66px')+c(6,'n','width:46px')
     +'<td class="ro" style="'+rs+'">'+esc(r[7])+'</td>'+c(8,'','')
     +'<td class="ac">'+(n===vi.length-1&&nv===0?'<button type="button" class="mini" data-add="'+i+'" title="Mais uma série (ou Enter)">+</button>':'')+(!prim?'<button type="button" class="mini x" data-del="'+i+'" title="Remover esta linha">×</button>':'')+(prim&&g.nm?'<button type="button" class="mini" data-fold="'+gkey+'">Recolher</button><button type="button" class="mini x" data-rem="'+g.a+'" title="Remover o exercício inteiro">Remover</button>':'')+'</td></tr>';
@@ -427,7 +430,7 @@ function edDesenha(){
   });
   var la=vi[vi.length-1];
   for(var v=1;v<=nv;v++){
-   var cv=function(j,cls,st){return '<td class="cl"><input class="'+cls+'" data-v="'+la+'" data-vk="'+v+'" data-j="'+j+'" value="" style="'+st+'" autocomplete="off"></td>'};
+   var cv=function(j,cls,st){return '<td class="cl"><input class="'+cls+'" data-v="'+la+'" data-vk="'+v+'" data-j="'+j+'" value="" style="'+st+'"'+(PH[j]?' placeholder="'+PH[j]+'"':'')+' autocomplete="off"></td>'};
    lin+='<tr class="ln vz2" style="--cc:'+cor+'">'+cv(3,'n','width:46px')+cv(4,'n','width:54px')+cv(5,'n','width:66px')+cv(6,'n','width:46px')+'<td class="ro"></td>'+cv(8,'','')+'<td class="ac">'+(v===nv?'<button type="button" class="mini" data-add="'+la+'" title="Mais uma série">+</button>':'')+'</td></tr>'}
   lin+='<tr class="sp"><td colspan="9"></td></tr>'
  });
