@@ -1056,10 +1056,10 @@ function hpSnap(nm,x,e){let m={};try{m=aqMem()[nm]||{}}catch(z){}const ae=String
  const st=ae==='pino'?(parseFloat(String(m.as||'').replace(',','.'))||5):(parseFloat(String(m.as||'').replace(',','.'))||(e[1]==='A'?1:2.5));return Math.max(st,Math.round(x/st)*st)}
 function hpStep(nm,e){return Math.abs(hpSnap(nm,1e6,e)-hpSnap(nm,1e6+0.01,e))||0}
 function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];
- const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,cyc=Math.max(1,hi-lo+1),o0=wkIdx(WK)*10+di;
- const ses=new Set(H().filter(h=>h.n===nm&&h.o<o0).map(h=>h.o)),k=ses.size,lv=Math.floor(k/2)%cyc,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
+ const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,nL=Math.floor((hi-lo)/2)+1,rAt=q=>{const per=2*nL,lap=hi>lo?Math.floor(q/per)%2:0;return hi-lap-2*Math.floor((q%per)/2)},o0=wkIdx(WK)*10+di;
+ const ses=new Set(H().filter(h=>h.n===nm&&h.o<o0).map(h=>h.o)),k=ses.size,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
  const danger=(['S','B','D','O'].includes(e[1])&&!/m[aá]quina/i.test(e[2]||''))||/squat|agachamento|bench|supino|dead ?lift|terra|good ?morning/i.test(nm)&&!/m[aá]quina|hack|leg|smith/i.test(nm+' '+(e[2]||''));
- return{nm,e,k,lo,hi,N,reps:hi-lv,prevReps:hi-(Math.floor(Math.max(0,k-1)/2)%cyc),phase:k%2===0?'work':'top',danger,comp:hpComp(nm)}}
+ return{nm,e,k,lo,hi,N,reps:rAt(k),prevReps:rAt(Math.max(0,k-1)),phase:k%2===0?'work':'top',danger,comp:hpComp(nm)}}
 function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
  if(!ss.every(s=>!String(s.kg||'').trim()))return null;
  const P=hpPlan(di,ei),nm=P.nm,N=ss.length,vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
