@@ -50,7 +50,20 @@
   font-display: swap;
   src: url(assets/fonts/barlow-600.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}</style>
+}/* papel de parede com logo */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:url(assets/logo-wall.png) 0 0/130px auto;opacity:.09;transform:rotate(-12deg)}
+.tapp{margin:6px 0 34px;padding:26px;border:1px solid var(--line);border-radius:16px;background:rgba(17,17,17,.9)}
+.tapp .kick{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:3px;color:var(--redt)}
+.tapp h3{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:8px 0 10px;text-transform:uppercase}
+.tapp h3 em{font-style:normal;color:var(--redt)}
+.tapp .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.tapp .tg div{background:#111;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.tapp .tg small{color:var(--c);letter-spacing:1.5px;font-size:12px}.tapp .tg b{display:block;text-transform:uppercase;margin:4px 0}.tapp .tg p{margin:0;font-size:15px;color:var(--muted)}
+.tapp blockquote{margin:0;padding:12px 16px;border-left:4px solid #f0c24a;background:#111;border-radius:0 12px 12px 0}
+.tapp blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:#888}
+.tapp .tg div{display:flex;flex-direction:column}.tapp .tg div img{width:min(100%,200px);height:auto;margin:16px auto 0;border:5px solid #222;border-radius:26px;background:#000}.tapp .tph{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}.tapp .tph img{width:min(30%,220px);min-width:150px;height:auto;border:5px solid #222;border-radius:26px;background:#000}
+.tapp .btnr{display:inline-block;margin-top:22px;padding:15px 28px;border-radius:12px;background:linear-gradient(90deg,#E5483B,#A32A22);color:#fff;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+</style>
 <style>
 :root{--body:'Barlow',system-ui,sans-serif;--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
 *{box-sizing:border-box}
@@ -372,6 +385,7 @@ header{position:sticky;top:0}header.hide{transform:none}
 .tabbar a[aria-current]{color:var(--redt)}
 body{padding-bottom:74px}
 .fab{bottom:86px !important}
+@media (max-width:760px){.fab{background:#050506;box-shadow:0 48px 0 #050506}}
 }
 </style>
 <style id="ck">#ckb{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#111;border-top:1px solid #c9a24a;padding:10px 16px;color:#eee;font:13px/1.4 Barlow,system-ui,sans-serif;box-shadow:0 -6px 24px #000a}#ckb p{margin:0;flex:1 1 340px}#ckb button{font:inherit;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #c9a24a;background:linear-gradient(135deg,#b3202a,#6d0f16);color:#fff;margin:0}#ckb button.n{background:#1a1a1a;color:#ddd}</style>
@@ -692,6 +706,12 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 </section>
 
 <section class="panel wrap block" id="app" hidden>
+<div class="tapp"><span class="kick">APP DE TREINO RPE6</span>
+<h3>Você anota o treino no papel, no print ou <em>de cabeça?</em></h3>
+<p class="muted" style="max-width:720px;margin:0">O app abre o treino que o treinador montou para você, no dia certo, e registra cada série. Exclusivo para alunos da RPE6.</p>
+<div class="tg"><div style="--c:#E5483B"><small>NO DIA DO TREINO</small><b>Registre cada série</b><p>Carga, repetições e RPE em poucos toques, com descanso na tela.</p><img src="assets/app-treino-serie.jpg" width="300" height="650" alt="Tela do treino do dia no app da RPE6" loading="lazy"></div><div style="--c:#6bb6ff"><small>DEPOIS DO TREINO</small><b>Veja sua evolução</b><p>Histórico e marcas organizados, semana após semana.</p><img src="assets/app-treino-evolucao.jpg" width="300" height="650" alt="Evolução no app da RPE6" loading="lazy"></div><div style="--c:#f0c24a"><small>COM O TREINADOR</small><b>O que você fez chega até ele</b><p>Cada registro ajuda a ajustar o seu próximo treino.</p><img src="assets/app-treino-resumo.jpg" width="300" height="650" alt="Resumo do treino no app da RPE6" loading="lazy"></div></div>
+<div class="tg" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><blockquote>"O time/treinador de vocês tem APP próprio pra organizar os treinos, PR's, ranking, tudo envolvendo o esporte? Porque o nosso tem, e é a melhor equipe do Vale. Parabéns pela criação e dedicação."<cite>Christopher V.</cite></blockquote><blockquote>"Ficou top, parabéns."<cite>Taísa P.</cite></blockquote><blockquote>"Que interessante!!! Parabéns pela iniciativa"<cite>Rennan, consultor</cite></blockquote><blockquote>"Seloco ficou perfeito"<cite>Karina G.</cite></blockquote></div>
+<a class="btnr" href="#contato" data-treinador="" onclick="try{rpe6Track('app_treino_cta')}catch(e){}">Quero treinar com a RPE6</a></div>
 <h2>Aplicativo da equipe</h2>
 <p class="muted" style="max-width:720px">Quem treina com a RPE6 faz parte de uma comunidade, e o aplicativo da equipe é o lugar onde isso acontece. Rankings, recordes, PRs e interação, tudo no celular, com acesso exclusivo para a equipe.</p>
 <div class="aph">
@@ -706,7 +726,7 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 </div>
 <div class="fedblock"><h3>Hall da fama</h3><p class="muted" style="max-width:720px">Os títulos e pódios conquistados por atletas da equipe em campeonatos federados.</p></div>
 <div class="fedblock"><h3 style="color:#f0c24a">TOP 1</h3><div class="hall"><div class="hcard" style="--c:#f0c24a"><b>Christopher Valentim</b><span>Campeão · Paulista GPC · Open</span><small>Até 90 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Christopher Valentim</b><span>Campeão · Nacional GPC · Open</span><small>Até 90 kg · ago/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Anderson Alcantara</b><span>Campeão · Mundial IPF · Master 1</span><small>Até 66 kg · 2018</small></div><div class="hcard" style="--c:#f0c24a"><b>Murilo Mota</b><span>Campeão · Paulista GPC · Estreantes</span><small>Até 90 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Leonardo Kalil</b><span>Campeão · Paulista GPC · Estreantes</span><small>Até 110 kg · mar/2026</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Paulista GPC</span><small>Título da equipe</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Brasileiro de Terra</span><small>Título da equipe</small></div><div class="hcard" style="--c:#f0c24a"><b>Evanieli Tavares</b><span>Campeã · Copa Sorocaba</span><small>Também Overall</small></div></div></div>
-<div class="fedblock"><h3 style="color:#c9ced6">TOP 2</h3><div class="hall"><div class="hcard" style="--c:#c9ced6"><b>Otavio Hassei</b><span>Vice · Paulista IPF · Sub-júnior</span><small>120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>João Lourenço</b><span>Vice · Paulista IPF · Estreantes</span><small>74 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Brian Davis</b><span>Vice · Paulista IPF · Estreantes</span><small>+120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Bianca Moraês</b><span>Vice · Paulista IPF · Estreantes</span><small>57 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Juliana Santos</b><span>Vice · Paulista IPF · Júnior</span><small>84 kg · nov/2026</small></div></div></div>
+<div class="fedblock"><h3 style="color:#c9ced6">TOP 2</h3><div class="hall"><div class="hcard" style="--c:#c9ced6"><b>Otavio Hassei</b><span>Vice · Paulista IPF · Sub-júnior</span><small>120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>João Lourenço</b><span>Vice · Paulista IPF · Estreantes</span><small>74 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Brian Davis</b><span>Vice · Paulista IPF · Estreantes</span><small>+120 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Bianca Moraes</b><span>Vice · Paulista IPF · Estreantes</span><small>57 kg · nov/2026</small></div><div class="hcard" style="--c:#c9ced6"><b>Juliana Santos</b><span>Vice · Paulista IPF · Júnior</span><small>84 kg · nov/2026</small></div></div></div>
 <div class="fedblock"><h3 style="color:#d28b4f">TOP 3</h3><div class="hall"><div class="hcard" style="--c:#d28b4f"><b>Adelson Matheus</b><span>3º lugar · Paulista IPF · Estreantes</span><small>93 kg · nov/2026</small></div><div class="hcard" style="--c:#d28b4f"><b>Pedro Miguel</b><span>3º lugar · Paulista IPF · Estreantes</span><small>66 kg · nov/2026</small></div><div class="hcard" style="--c:#d28b4f"><b>Tássia Campos</b><span>3º lugar · Paulista IPF · Open</span><small>76 kg · jul/2026</small></div></div></div>
 <div class="fedblock"><p class="muted" style="max-width:640px">Quer fazer parte e descobrir o seu nível? Fale com a gente.</p><p><a class="btn" href="#contato" data-treinador="">Quero treinar com a RPE6</a></p></div>
 </section>
