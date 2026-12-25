@@ -657,7 +657,7 @@ function jrQ(){try{const L=jrLe();if(!L.length||DEMO)return;const m=JSON.parse(J
 const qsave=()=>{jrQ();try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}idbSet(Q)};
 let qT=0;
 /* registros do servidor + os deste aparelho ainda nao relidos: base do historico de cada exercicio */
-let HXR=null,HXL=[];const hxRow=q=>[q.t,q.w,q.d,q.e,q.s,q.kg,q.r,q.rpe,q.ok,q.tp,q.o,'pagina',q.id];try{HXL=Object.values(Q).map(hxRow)}catch(e){}
+let HXR=null,HXL=[],CFG=null,FX=null;const hxRow=q=>[q.t,q.w,q.d,q.e,q.s,q.kg,q.r,q.rpe,q.ok,q.tp,q.o,'pagina',q.id];try{HXL=Object.values(Q).map(hxRow)}catch(e){}
 function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,19).replace('T',' ')}
 function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1],a=+p[2],b=+p[3],c=p[4];const dd=(WDATA[w]||[])[a];if(!dd||!dd[4][b])return;
  const ex=dd[4][b][0],cd=dd[4][b][9]||'',id=w+'|'+a+'|'+b+'|'+c+(cd?'|'+cd:''),qk=cd?w+'|'+cd+'|'+c:id;
@@ -682,7 +682,7 @@ let envio=0;/* um envio por vez; se um travar, libera em 60 s */
 async function flush(){if(semSes()){entrar();return}if(window.CONTAOK===false||Date.now()-envio<6e4)return;evFlush();const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);const en=envio=Date.now();clearTimeout(qT);
  try{const rp=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})}),rj=await rp.json();if(sesFim(rj))return;if(!rj.ok)throw new Error('gravar');
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000+Math.random()*20000)}finally{if(envio===en)envio=0}}
-async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};HXR=j.rows;try{shRebuild(j.rows)}catch(e){}
+async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};HXR=j.rows;try{CFG=j.cfg||null;FX=j.fx||null;if(BETA){if(hpOn())hpCss();nvPaint();try{renderSW()}catch(x){}}}catch(e){}try{shRebuild(j.rows)}catch(e){}
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
  Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='conq'){if(p[1]==='pr'){const q=p.slice(2).join('|').split('|');if(q.length>=3)try{localStorage.setItem('rpe6cq|pr|'+q[0]+'|'+q[1]+'|'+q[2].replace('.',','),'1')}catch(e){}}return}if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
@@ -1024,13 +1024,14 @@ function nvBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if
   if(h&&h.length){const x=h[h.length-1];kg=x.kg;t=`<b>Última vez: ${br(x.kg)} kg × ${x.r}</b><span>Comece por essa carga e marque o RPE de cada série.</span>`}
   else t=`<b>Primeira vez: vamos achar sua carga</b><span>Comece bem leve, faça ${tr} reps e marque o RPE (quantas reps sobraram: 4 = RPE 6, 3 = RPE 7, 2 = RPE 8). A próxima carga aparece aqui.</span>`}
  return{t,kg:prox<0?null:kg,prox}}
-function nvPaint(){if(!BETA||DEMO)return;const forca=nvOn(),hpm=hpOn();
+function nvPaint(){if(!BETA||DEMO)return;HPM=null;const forca=nvOn(),hpm=hpOn();
  const seen={};day.querySelectorAll('.st[data-k]').forEach(row=>{const[a,b,c]=row.dataset.k.split(',').map(Number);
   if(forca){const i=row.querySelector('[data-f=kg]');if(i)i.placeholder='kg'}
   if(hpm)hpChips(row);
   if(seen[b])return;seen[b]=1;
   let el=row.previousElementSibling;if(!el||!el.classList.contains('nvb')){el=null}
-  const o=hpm?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
+  const o=(hpm||hpAcc(a,b))?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
+  if((hpm||hpAcc(a,b))&&o.aud){const hk=a+','+b+','+o.prox;if(!HPA[hk])HPA[hk]=o.aud}
   if(!el){el=document.createElement('div');el.className='nvb';el.style.cssText='grid-column:1/-1;margin:8px 0;padding:10px 12px;border-radius:12px;background:#171a22;border:1px solid #4a7fe066;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#d6d6dc';row.parentNode.insertBefore(el,row)}
   const pode=o.kg&&unitOf(exNm(a,b)).u==='kg';
   const h=o.t+(pode?`<button type="button" data-nvuse="${a},${b},${o.prox}" data-kg="${o.kg}" style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:800">Usar ${br(o.kg)} kg</button>`:'');
@@ -1042,11 +1043,15 @@ if(BETA){const bar=document.createElement('button');bar.type='button';bar.id='nv
  bar.onclick=()=>{try{nvOn()?localStorage.removeItem('rpe6nv'):(localStorage.setItem('rpe6nv','1'),localStorage.removeItem('rpe6hp'))}catch(e){}location.reload()};
  day.parentNode.insertBefore(bar,day);
  const hb=document.createElement('button');hb.type='button';hb.textContent=hpOn()?'Teste: vendo como aluno de hipertrofia. Toque para voltar':'Teste (beta): ver como aluno de hipertrofia';hb.style.cssText=bar.style.cssText.replace(/background:[^;]*;/,'background:'+(hpOn()?'#15233f':'transparent')+';');hb.onclick=()=>{try{hpOn()?localStorage.removeItem('rpe6hp'):(localStorage.setItem('rpe6hp','1'),localStorage.removeItem('rpe6nv'))}catch(e){}location.reload()};day.parentNode.insertBefore(hb,day);
+ if(hpOn()){const ab=document.createElement('button');ab.type='button';ab.textContent='Auditoria da onda (sugerido x feito)';ab.style.cssText=hb.style.cssText;ab.onclick=()=>{const rows=(HXR||[]).concat(HXL).filter(x=>x[9]==='conq'&&String(x[12]).startsWith('conq|aud|')),seen={};rows.forEach(x=>{seen[x[12]]=x});const L=Object.values(seen).sort((p,q)=>String(q[0]).localeCompare(String(p[0]))).slice(0,40);
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:#000d;overflow:auto;padding:16px';o.innerHTML='<div style="max-width:520px;margin:0 auto;background:#111;border-radius:14px;padding:14px;color:#eee;font:13px system-ui"><b style="font-size:15px">Auditoria da onda</b><p style="color:#aaa">Sugerido pelo app e o que o aluno fez, série a série. Só aparecem séries concluídas no modo de hipertrofia.</p>'+(L.length?L.map(x=>{let a={};try{a=JSON.parse(x[10])}catch(e){}const kg=num(x[5]),dentro=a.lo!=null&&kg!=null?(kg<a.lo?'abaixo da faixa':kg>a.hi?'acima da faixa':'dentro da faixa'):'sem faixa';return '<div style="border-top:1px solid #333;padding:8px 0"><b>'+esc(x[3])+'</b> · série '+x[4]+' · '+esc(String(x[2]))+'<br>Sugerido: '+(a.lo==null?'(primeira vez)':a.lo===a.hi?br(a.lo)+' kg':br(a.lo)+' a '+br(a.hi)+' kg')+' · '+(a.ph==='top'?'top set':'work sets')+' de '+a.R+' reps<br>Fez: '+(x[5]!==''?br(kg)+' kg':'sem carga')+' × '+esc(String(x[6]))+(x[7]!==''?', esforço '+hpLab(num(x[7])).toLowerCase():'')+' · <b>'+dentro+'</b>'+(a.g>7?' · '+a.g+' dias parado':'')+'</div>'}).join(''):'<p>Ainda não há séries registradas.</p>')+'<button type="button" style="margin-top:10px;padding:10px 16px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:700">Fechar</button></div>';o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o)};day.parentNode.insertBefore(ab,day)}
+ 
  day.addEventListener('change',()=>setTimeout(nvPaint,0));
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-nvuse]');if(!b){setTimeout(nvPaint,50);return}const row=day.querySelector('.st[data-k="'+b.dataset.nvuse+'"]'),i=row&&row.querySelector('[data-f=kg]');if(!i)return;i.value=String(b.dataset.kg).replace('.',',');i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)});
  setTimeout(()=>{try{nvPaint()}catch(e){}},800)}
 /* hipertrofia (só beta): aluno sem acompanhamento. Carga por % pelo esforço da última série de referência */
-function hpOn(){try{return localStorage.getItem('rpe6hp')==='1'}catch(e){return false}}
+function hpOn(){try{return localStorage.getItem('rpe6hp')==='1'||!!(BETA&&CFG&&CFG.prog==='Tudo')}catch(e){return false}}
+function hpAcc(di,ei){try{const e=D[di][4][ei];return !!(BETA&&CFG&&CFG.prog==='Acessórios'&&e&&e[1]==='A')}catch(x){return false}}
 const HPN={6:'Leve',7:'Moderado',8:'Pesado',9:'Muito pesado',10:'Máximo'};
 function hpLab(r){return HPN[Math.max(6,Math.min(10,Math.round(r)))]}
 function hpF(r){return r<=6.5?1:r<=7.5?.75:r<=8.5?.5:r<=9.5?.25:0}
@@ -1055,38 +1060,53 @@ function hpSnap(nm,x,e){let m={};try{m=aqMem()[nm]||{}}catch(z){}const ae=String
  if(ae.startsWith('mq:')){const q=mqGet(ae.slice(3));if(q&&q.v.length){const f=q.un==='lb'?0.45359237:1;return q.v.reduce((a,b)=>Math.abs(b*f-x)<Math.abs(a*f-x)?b:a)*f}}
  const st=ae==='pino'?(parseFloat(String(m.as||'').replace(',','.'))||5):(parseFloat(String(m.as||'').replace(',','.'))||(e[1]==='A'?1:2.5));return Math.max(st,Math.round(x/st)*st)}
 function hpStep(nm,e){return Math.abs(hpSnap(nm,1e6,e)-hpSnap(nm,1e6+0.01,e))||0}
-function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];
- const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,cyc=Math.max(1,hi-lo+1),o0=wkIdx(WK)*10+di;
- const ses=new Set(H().filter(h=>h.n===nm&&h.o<o0).map(h=>h.o)),k=ses.size,lv=Math.floor(k/2)%cyc,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
+let HPM=null,HPA={};
+function hpHist(nm,di){if(!HPM){HPM={};try{hxAll().forEach(g=>{g.L=g.L.filter(x=>x.kg&&x.r);if(!g.L.length||isNaN(g.dt))return;(HPM[g.n]||(HPM[g.n]=[])).push(g)})}catch(e){}}
+ return(HPM[nm]||[]).filter(g=>!(g.w===WK&&g.di===di))}
+function hpLs(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
+function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];if(!ns.length&&FX&&FX[nm])ns.push(...String(FX[nm]).match(/\d+/g));
+ const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,nL=Math.floor((hi-lo)/2)+1,rAt=q=>{const per=2*nL,lap=hi>lo?Math.floor(q/per)%2:0;return hi-lap-2*Math.floor((q%per)/2)};
+ const S=hpHist(nm,di),last=S[S.length-1]||null,gap=last?Math.floor((Date.now()-last.dt.getTime())/864e5):0,ld=last?DKEY(last.dt.getTime()):'';
+ const dec=hpLs('rpe6hpr|'+nm,null),cont=!!(dec&&dec.d===ld&&dec.m==='c'),pausa=gap>7,restart=pausa&&!cont,kk=S.length;
+ let bs=hpLs('rpe6hpb|'+nm,{n:0,p:0});
+ if(restart&&bs.n!==kk){bs={n:kk,p:bs.n};try{localStorage.setItem('rpe6hpb|'+nm,JSON.stringify(bs))}catch(x){}}
+ if(pausa&&cont&&bs.n===kk&&bs.p!==kk){bs={n:bs.p,p:bs.p};try{localStorage.setItem('rpe6hpb|'+nm,JSON.stringify(bs))}catch(x){}}
+ const kE=Math.max(0,kk-bs.n),k=restart?0:kE,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
  const danger=(['S','B','D','O'].includes(e[1])&&!/m[aá]quina/i.test(e[2]||''))||/squat|agachamento|bench|supino|dead ?lift|terra|good ?morning/i.test(nm)&&!/m[aá]quina|hack|leg|smith/i.test(nm+' '+(e[2]||''));
- return{nm,e,k,lo,hi,N,reps:hi-lv,prevReps:hi-(Math.floor(Math.max(0,k-1)/2)%cyc),phase:k%2===0?'work':'top',danger,comp:hpComp(nm)}}
-function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
+ return{nm,e,k,kE,kk,lo,hi,N,reps:rAt(k),prevReps:rAt(Math.max(0,kE-1)),phase:k%2===0?'work':'top',danger,comp:hpComp(nm),S,last,gap,pausa,restart,cont,di,ei}}
+function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;if(BETA&&CFG&&CFG.deload)return null;const ss=sets(e);if(!ss.length)return null;
  if(!ss.every(s=>!String(s.kg||'').trim()))return null;
  const P=hpPlan(di,ei),nm=P.nm,N=ss.length,vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
  let prox=-1;vs.forEach((v,si)=>{if(prox<0&&!v.has&&!v.ok)prox=si});if(prox<0)return null;
  const sn=x=>hpSnap(nm,x,e),R=P.reps,top=P.phase==='top',st=hpStep(nm,e);
  const head=top?`Esta semana: top set de ${R} + ${N-1} back offs de ${R}`:`Esta semana: ${N} séries de ${R} (work sets)`;
  const warn=P.danger?`<span style="color:#ffb86b">Exercício com risco: de preferência, chame alguém para observar (professor ou parceiro de treino).</span>`:'';
+ const kb=`data-k="${di},${ei}"`,bt='style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:1px solid #888;background:transparent;color:#fff;font-weight:700"';
+ const pz=P.pausa?`<span style="color:#ffd27a">Faz ${P.gap} dias que você não faz este exercício. ${P.restart?'A onda recomeça do início.':'Você escolheu continuar de onde parou.'}</span><button type="button" data-hpr="${P.restart?'c':'r'}" ${kb} ${bt}>${P.restart?'Continuar de onde parei':'Recomeçar a onda'}</button>`:'';
  const fmt=(a,b)=>a===b?br(a)+' kg':'de '+br(a)+' a '+br(b)+' kg';
- const h=lastOf(nm,di);let e1=null,ref=null,why='';
- if(h&&h.length){const le=(WDATA[h[0].w]||[])[h[0].di],lE=le&&le[4][h[0].ei],lTop=P.k>0&&(P.k-1)%2===1;ref=lTop?h[0]:h[h.length-1];const eff=ref.rpe||8;e1=ref.kg/nvPct(ref.r,eff);
-  if(ref.r<P.prevReps){e1*=.95;why='faltaram reps na última vez, então a carga recua 5%'}else why='na última vez: '+br(ref.kg)+' kg × '+ref.r+', esforço '+hpLab(eff).toLowerCase()}
+ const ref0=P.last?(((P.kE-1)%2===1&&P.kE>0)?P.last.L[0]:P.last.L[P.last.L.length-1]):null;let e1=null,ref=null,why='';
+ if(ref0){ref={kg:ref0.kg,r:ref0.r,rpe:ref0.rpe};const eff=ref.rpe||8;e1=ref.kg/nvPct(ref.r,eff);
+  if(ref.r<P.prevReps){e1*=.95;why='faltaram reps na última vez, então a carga recua 5%'}else why='na última vez: '+br(ref.kg)+' kg × '+ref.r+', esforço '+hpLab(eff).toLowerCase();
+  if(P.gap>28){e1*=.85;why+='. Faz '+P.gap+' dias sem o exercício: carga 15% menor'}else if(P.gap>14){e1*=.92;why+='. Faz '+P.gap+' dias sem o exercício: carga 8% menor'}}
  let lo,hi,tt;const topR=P.danger?9:10;
- const topRange=()=>[e1*nvPct(R,topR-1),e1*nvPct(R,topR)];
- if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];tt=`Back off: ${fmt(Math.min(sn(lo),sn(hi)),sn(hi))}`;why=`${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje`}
- else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>`,kg,prox}}
- else if(e1){let r;if(top){r=topRange();if(!P.danger)r=topRange();if(prox>0){const c=(r[0]+r[1])/2;r=[c*.8,c*.9]}}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
+ const aud=x=>Object.assign({k:P.k,ph:P.phase,R,g:P.gap,rs:P.restart?1:0},x);
+ if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];const a=Math.min(sn(lo),sn(hi)),b=sn(hi);return{t:`<b>${head}</b>${warn}<span><b style="display:inline">Back off: </b>${fmt(a,b)}. ${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje.</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:'bo'})}}
+ else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>${pz}`,kg,prox,aud:aud({lo:kg,hi:kg,t:'serie'})}}
+ else if(e1){let r;if(top){r=[e1*nvPct(R,topR-1),e1*nvPct(R,topR)]}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
   const cap=ref.kg*1.1;if(hi>cap){hi=cap;lo=Math.min(lo,cap)}
   if(ref.kg&&st/ref.kg>.05){hi=Math.min(hi,ref.kg+st);lo=Math.min(lo,hi);why+='. Carga baixa: o menor salto já pesa bastante, então a faixa sobe no máximo um degrau'}
-  tt=(top?(prox===0?'Top set: ':'Back off: '):'Carga: ')+fmt(Math.min(sn(lo),sn(hi)),sn(hi))}
- else return{t:`<b>${head}</b>${warn}<span>Primeira vez: comece leve, faça ${R} reps e marque o esforço. Da próxima vez o app mostra a faixa de carga.</span>`,kg:null,prox};
- const a=Math.min(sn(lo),sn(hi)),b=sn(hi),mid=sn((lo+hi)/2);
- return{t:`<b>${head}</b>${warn}<span>${tt.replace(/^(Top set|Back off|Carga): ?/,m=>'<b style="display:inline">'+m+'</b>')}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>`,kg:mid,prox}}
+  const a=Math.min(sn(lo),sn(hi)),b=sn(hi);if(b>ref.kg*1.05)why+='. Atenção: a carga sobe mais de 5%. Confira se o esforço da última vez foi marcado certo';
+  tt=(top?'Top set: ':'Carga: ')+fmt(a,b);
+  return{t:`<b>${head}</b>${warn}<span><b style="display:inline">${tt.split(': ')[0]}: </b>${tt.split(': ')[1]}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:top?'top':'work'})}}
+ return{t:`<b>${head}</b>${warn}<span>Primeira vez neste exercício: comece leve, faça ${R} reps e marque o esforço. Da próxima vez o app mostra a faixa de carga.</span>${pz}`,kg:null,prox,aud:aud({lo:null,hi:null,t:'1a'})}}
 function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.style.visibility='hidden';try{const[a,b]=row.dataset.k.split(',').map(Number),P=hpPlan(a,b),r=row.querySelector('[data-f=r]');if(r&&!r.value)r.placeholder=String(P.reps)}catch(x){}
  let c=row.nextElementSibling;if(!c||!c.classList.contains('hpe')){c=document.createElement('div');c.className='hpe';c.style.cssText='grid-column:1/-1;display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap';c.dataset.k=row.dataset.k;row.parentNode.insertBefore(c,row.nextSibling)}
  const cur=Math.round(nvNum(i.value)||0);const h=[6,7,8,9,10].map(n=>`<button type="button" data-hpe="${n}" style="flex:1 1 0;min-width:58px;padding:8px 4px;border-radius:10px;border:1px solid ${cur===n?'#fff':'#444'};background:${cur===n?'#2a3a5e':'#171a22'};color:#fff;font:700 12px system-ui">${HPN[n]}</button>`).join('');
  if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
-if(BETA&&hpOn()){document.body.classList.add('hp');const st=document.createElement('style');st.textContent='body.hp .g3>.card:nth-child(2),body.hp .grid2,body.hp .tags span:nth-child(n+2),body.hp .pf .lv,body.hp .rxr{display:none!important}';document.head.appendChild(st);
+function hpCss(){if(document.body.classList.contains('hp'))return;document.body.classList.add('hp');const st=document.createElement('style');st.textContent='body.hp .g3>.card:nth-child(2),body.hp .grid2,body.hp .tags span:nth-child(n+2),body.hp .pf .lv,body.hp .rxr,body.hp .fbs,body.hp .fbt,body.hp .fbw,body.hp .fbv{display:none!important}';document.head.appendChild(st)}
+if(BETA&&hpOn()){hpCss();
+ day.addEventListener('click',ev=>{const b=ev.target.closest('[data-hpr]');if(!b)return;const[a,c]=b.dataset.k.split(',').map(Number),nm=exNm(a,c);HPM=null;const P=hpPlan(a,c);try{localStorage.setItem('rpe6hpr|'+nm,JSON.stringify({d:P.last?DKEY(P.last.dt.getTime()):'',m:b.dataset.hpr}))}catch(x){}setTimeout(nvPaint,0)});
+ day.addEventListener('click',ev=>{const ok=ev.target.closest('[data-ok]');if(!ok)return;const row=ok.closest('.st');if(!row)return;const[a,b,c]=row.dataset.k.split(',').map(Number);setTimeout(()=>{try{const v=get(K(a,b,c))||{};if(!v.ok)return;const au=HPA[a+','+b+','+c];if(!au)return;const id='conq|aud|'+WK+'|'+a+'|'+b+'|'+c;Q[id]={t:stamp(),w:WK,d:D[a][0],e:exNm(a,b),s:c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:'SIM',tp:'conq',o:JSON.stringify(au),id};HXL.push(hxRow(Q[id]));qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}catch(x){}},60)});
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-hpe]');if(!b)return;const row=b.parentNode.previousElementSibling,i=row&&row.querySelector('[data-f=rpe]');if(!i)return;i.value=b.dataset.hpe;i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)})}
 /* sessão */
 let SES=null;try{SES=JSON.parse(localStorage.getItem('rpe6ses'))}catch(e){}
@@ -1274,12 +1294,13 @@ document.addEventListener('click',ev=>{const r=ev.target.closest('[data-mrec]');
 function musOf(n){const m=MUS[n];if(!m)return null;return{t:m[0],a:m[1],s:m[2]?m[2].split(', '):[]}}
 const GRP={};Object.entries({"Agachamento": ["High Bar Squat", "Low Bar Squat", "Stiletto Squat", "Pause Squat", "Double Pause Squat", "Tempo Squat", "Complex Squat", "Pin Squat", "Box Squat", "Safety Bar Squat", "Squat Contra Band", "Zercher Squat"], "Supino": ["Bench Press", "Long Pause Bench Press", "Double Pause Bench Press", "Segment Bench Press", "Tempo Bench Press", "Spoto Press", "Close Grip Bench Press", "Wide Grip Bench Press", "Larsen Press", "Pin Bench Press", "Board Press", "Bench Press Contra Band"], "Terra": ["Sumo Deadlift", "Conventional Deadlift", "Pause Deadlift", "Deficit Pause Deadlift", "Segment Deadlift", "Double Pause Deadlift", "Tempo Deadlift", "Eccentric Deadlift", "Deficit Deadlift", "Block Pull", "Rack Pull", "Zercher Deadlift", "Deadlift Contra Band"], "Quadríceps": ["Smith Squat", "Smith Stiletto Squat", "Belt Squat", "Sissy Squat", "Leg Press", "Hack Linear", "Hack Pendulo", "Cadeira Extensora", "Afundo", "Agachamento Taça", "Agachamento Taça com Calço", "Flexão Nórdica Reversa"], "Posteriores": ["Romanian Deadlift", "Stiff Deadlift", "Cadeira Flexora", "Mesa Flexora", "Good Morning", "Flexão Nórdica"], "Adutores": ["Cadeira Adutora"], "Panturrilha": ["Panturrilha em Pé", "Panturrilha Sentado", "Panturrilha no Leg Press"], "Glúteo": ["Cadeira Abdutora", "Banco Romano", "Agachamento Bulgaro", "Abdução de Quadril", "Extensão de Quadril", "Extensão de Quadril Cruzada", "Coice", "Elevação Pelvica", "Passada", "Step-Up", "Glute Ham Raise", "Reverse Hyper"], "Dorsal": ["Serrote", "Puxada Aberta", "Puxada Fechada", "Barra Fixa Aberta", "Barra Fixa Supinada", "Barra Fixa Graviton", "Pulldown", "Pullover"], "Trapézio": ["Pendlay Row", "Remada Aberta", "Remada Fechada", "Remada Cavalinho", "Remada Curvada", "Seal Row", "Encolhimento", "Wall Ball Slide", "Elevação Y"], "Ombros": ["Desenvolvimento Halter", "Desenvolvimento Militar", "Elevação Lateral", "Elevação Frontal", "Desenvolvimento Máquina", "Face Pull", "Crucifixo Inverso", "Manguito Rotador"], "Tríceps": ["Triceps Testa", "Triceps Francês", "Triceps Polia", "Triceps Paralela", "Graviton Paralela", "JM Press"], "Bíceps": ["Rosca Direta", "Rosca Máquina", "Rosca Alternada", "Rosca Scott", "Rosca Concentrada", "Rosca Bayesian", "Rosca Inclinada"], "Abdominal": ["Prancha Frontal", "Prancha Lateral", "Abdominal Supra", "Abdominal Infra", "Hanging Leg Raise", "Abdominal na Polia", "Abdominal Declinado", "Abdominal Remador", "Abdominal Canivete", "Abdominal Bicicleta", "Roda Abdominal", "Pallof Press", "Rotação na Polia", "Dead Bug", "Bird Dog", "Farmer's Walk", "Suitcase Carry"], "Peitoral": ["DB Bench Press", "Incline Bench Press", "Decline Bench Press", "Incline DB Press", "Decline DB Press", "Crucifixo Reto", "Crucifixo Inclinado 45°", "Crucifixo Inclinado 30°", "Crucifixo Máquina", "Flexão de Braço", "Crossover"], "Antebraço": ["Rosca Martelo", "Rosca Inversa", "Rosca de Punho", "Pegada Estática"]}).forEach(([g,a])=>a.forEach(n=>{GRP[n]=g}));
 const GC={Agachamento:'#ea2530',Supino:'#4a7fe0',Terra:'#e0b043',Quadríceps:'#ffd24d',Posteriores:'#f5933b',Adutores:'#6fb1bd',Panturrilha:'#c77ba6',Glúteo:'#e8686b',Dorsal:'#00d9ff',Trapézio:'#2fc06b',Ombros:'#9b6bff',Peitoral:'#4a6fff','Tríceps':'#ff8fb1','Bíceps':'#ff5ce1',Abdominal:'#9a9aa1',Paravertebrais:'#c9a27a','Trapézio superior':'#2fc06b','Trapézio inferior':'#2fc06b','Serrátil anterior':'#e6e6ea',Antebraço:'#d4e86b','Sem cadastro':'#ff8a8a'};
+const HPMETA=[10,20];function hpMeta(k,v){try{if(!(BETA&&hpOn())||k==='Agachamento'||k==='Supino'||k==='Terra'||k==='Sem cadastro')return '';const t=v<HPMETA[0]?['abaixo da meta','#ffb86b']:v>HPMETA[1]?['acima da meta','#ff7a7a']:['na meta','#5fd38a'];return `<small style="display:block;font-size:11px;color:${t[1]}">${t[0]} (${HPMETA[0]} a ${HPMETA[1]})</small>`}catch(e){return ''}}
 function renderSW(){const c={};const add=(k,v)=>{c[k]=(c[k]||0)+v};
  D.forEach((d,di)=>d[4].forEach((e,ei)=>{const n=sets(e).length;if(!n)return;const nm=(typeof SUBN==='function'&&SUBN(di,ei))||e[0];const mo=musOf(nm);
   if(mo){add(mo.a,n);mo.s.forEach(x=>add(x,n/2));return}
   const g=GRP[e[0]]||({S:'Agachamento',B:'Supino',D:'Terra'})[e[1]]||(e[10]?'Sem cadastro':null);if(g)add(g,n)}));
  const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);const mx=Math.max(1,...ks.map(k=>c[k]));const fv=v=>Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');
- document.getElementById('sw').innerHTML=ks.map(k=>{const col=GC[k]||'#9a9aa1';return `<div class="swr"${BNM[k]?' role="button" tabindex="0" data-mus="'+esc(k)+'"':''}><b style="color:${col}">${esc(k)}</b><div class="bar" style="--c:${col};--c2:${col}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${fv(c[k])}</b></span></div>`}).join('');{const sw=document.getElementById('sw');sw.innerHTML=ks.length?'<div class="swx"><div class="bon">'+bonCor(c)+'</div><div class="swl">'+sw.innerHTML+'</div></div>':'<small class="pzn">Sem treino nesta semana.</small>'}
+ document.getElementById('sw').innerHTML=ks.map(k=>{const col=GC[k]||'#9a9aa1';return `<div class="swr"${BNM[k]?' role="button" tabindex="0" data-mus="'+esc(k)+'"':''}><b style="color:${col}">${esc(k)}</b><div class="bar" style="--c:${col};--c2:${col}"><i style="width:${c[k]/mx*100}%"></i></div><span><b>${fv(c[k])}</b>${hpMeta(k,c[k])}</span></div>`}).join('');{const sw=document.getElementById('sw');sw.innerHTML=ks.length?'<div class="swx"><div class="bon">'+bonCor(c)+'</div><div class="swl">'+sw.innerHTML+'</div></div>':'<small class="pzn">Sem treino nesta semana.</small>'}
  document.getElementById('swn').textContent='Séries por músculo na semana: o músculo principal (agonista) conta 1 série e o ajudante (sinergista) conta meia série. As cores do boneco são as mesmas da lista. Toque em um músculo para ver os dias.'}
 const wl=document.getElementById('wlist'),wp=document.getElementById('wprev');
 function setWeek(w){WK=w;D=WDATA[w];mswApply();subApply(w);{const p=PER[w];pM.textContent=p[0];pB.textContent=p[1];pS.textContent=p[2]}document.getElementById('wnm').textContent=w;
