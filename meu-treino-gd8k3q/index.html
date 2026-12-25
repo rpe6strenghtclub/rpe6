@@ -1074,7 +1074,7 @@ function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[
  const kE=Math.max(0,kk-bs.n),k=restart?0:kE,N=e[3].reduce((a,l)=>a+(parseInt(l[0])||1),0)||3;
  const danger=(['S','B','D','O'].includes(e[1])&&!/m[aá]quina/i.test(e[2]||''))||/squat|agachamento|bench|supino|dead ?lift|terra|good ?morning/i.test(nm)&&!/m[aá]quina|hack|leg|smith/i.test(nm+' '+(e[2]||''));
  return{nm,e,k,kE,kk,lo,hi,N,reps:rAt(k),prevReps:rAt(Math.max(0,kE-1)),phase:k%2===0?'work':'top',danger,comp:hpComp(nm),S,last,gap,pausa,restart,cont,di,ei}}
-function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if(!ss.length)return null;
+function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;if(BETA&&CFG&&CFG.deload)return null;const ss=sets(e);if(!ss.length)return null;
  if(!ss.every(s=>!String(s.kg||'').trim()))return null;
  const P=hpPlan(di,ei),nm=P.nm,N=ss.length,vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
  let prox=-1;vs.forEach((v,si)=>{if(prox<0&&!v.has&&!v.ok)prox=si});if(prox<0)return null;
@@ -1090,10 +1090,6 @@ function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if
   if(P.gap>28){e1*=.85;why+='. Faz '+P.gap+' dias sem o exercício: carga 15% menor'}else if(P.gap>14){e1*=.92;why+='. Faz '+P.gap+' dias sem o exercício: carga 8% menor'}}
  let lo,hi,tt;const topR=P.danger?9:10;
  const aud=x=>Object.assign({k:P.k,ph:P.phase,R,g:P.gap,rs:P.restart?1:0},x);
- if(BETA&&CFG&&CFG.deload){const dR=P.comp?6:8,dh=`<b>Semana de deload: 2 séries de ${dR}, esforço Leve</b>`;
-  if(!e1)return{t:dh+`<span>Sem histórico recente deste exercício: escolha uma carga leve, que sobre bastante.</span>${pz}`,kg:null,prox,aud:aud({lo:0,hi:0,t:'deload'})};
-  const dlo=e1*nvPct(dR,6)*.97,dhi=e1*nvPct(dR,6),a=Math.min(sn(dlo),sn(dhi)),b=sn(dhi);
-  return{t:dh+`<span><b style="display:inline">Carga: </b>${fmt(a,b)}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>${pz}`,kg:sn((dlo+dhi)/2),prox,aud:aud({lo:a,hi:b,t:'deload'})}}
  if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];const a=Math.min(sn(lo),sn(hi)),b=sn(hi);return{t:`<b>${head}</b>${warn}<span><b style="display:inline">Back off: </b>${fmt(a,b)}. ${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje.</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:'bo'})}}
  else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>${pz}`,kg,prox,aud:aud({lo:kg,hi:kg,t:'serie'})}}
  else if(e1){let r;if(top){r=[e1*nvPct(R,topR-1),e1*nvPct(R,topR)]}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
