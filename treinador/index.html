@@ -161,6 +161,12 @@ tr.sm td{padding:7px 8px!important}tr.sm td.mg{padding:7px 12px!important}tr.sm 
 tr.sm td.ro{font-size:14px}
 .et td.mg{background:#050507!important;border-left:3px solid var(--cc)}.et td.mg .en{color:var(--ec)!important;background:none!important;border:0!important;border-bottom:1px solid #2a2a30!important;font-weight:800;font-size:16px}.et td.mg .mr input{background:none!important;border:0!important;font-weight:800;font-size:12px;letter-spacing:.5px}.et td.mg select{background:#0c0c0f!important;color:#cfcfd6!important;border:1px solid #2a2a30!important}.eq2{background:none!important;padding:0;font-size:12px;font-weight:800;letter-spacing:.5px}.ms{color:#9a9aa3!important}
 .et td.cl,.et td.ro{border-left:1px solid #34343d}.et th+th{border-left:1px solid #34343d}.et td.cl input::placeholder{color:#6f6f78;font-size:11px;text-transform:uppercase;font-weight:600}.et th{text-align:center}
+.a .nm{white-space:nowrap!important;overflow:hidden!important;overflow-wrap:normal!important;text-overflow:clip;padding-right:2px!important}.a .nm small{display:none!important}.a .ck{width:30px!important}.a .pl2{width:28px!important}
+.a.adi{border-style:dashed;border-color:#f0c24a;border-left-color:#f0c24a;background:#1d1608}.a .ad2{flex:none;width:28px;border:0;background:none;color:#8f8f99;display:grid;place-items:center;cursor:pointer;border-left:1px solid #26262b}.a .ad2:hover{color:#f0c24a;background:#1d1d22}.a.adi .ad2{color:#f0c24a}
+.adb{margin:12px 0 0;border:1px solid #f0c24a;background:#120d03;padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px}.adb>b{color:#f0c24a;font-size:14px}.adb span{border:1px solid #f0c24a;padding:4px 10px}.adb em{margin-left:auto;font-style:normal;font-weight:800;color:#f0c24a}.adb.hl{background:#2a1d05;box-shadow:0 0 0 2px #f0c24a55}
+.apop{position:absolute;z-index:40;background:#000;border:1px solid #ffffff55;box-shadow:0 10px 30px #000;padding:12px;width:290px;display:flex;flex-direction:column;gap:8px}
+.a{height:auto!important;min-height:66px}.a .nm{white-space:normal!important;overflow:visible!important;font-size:15px!important;line-height:1.2!important;font-weight:600!important;display:flex!important;align-items:center;padding:6px 4px 6px 0!important;letter-spacing:.1px;word-break:normal!important;overflow-wrap:normal!important}
+.a .ac2{flex:none;width:30px;display:flex;flex-direction:column;border-left:1px solid #26262b}.a .ac2>*{flex:1;width:100%!important;border:0!important;display:grid;place-items:center}.a .ac2>*+*{border-top:1px solid #26262b!important}
 </style>
 </head>
 <body>
@@ -234,14 +240,14 @@ function tela(){
 }
 function agenda(){
  if(!J.dias)return '<div class="vz">A semana '+esc(J.w)+' a '+esc(J.fim)+' ainda não existe na agenda.<br><button type="button" class="bt" id="cs">Criar a semana</button><br><br>Copia os alunos e os dias da semana '+esc(J.ant)+', com tudo desmarcado.</div>';
- var n=0,f=0,pt=0,pf=0,at=0,hoje=-1,mx=Math.max.apply(null,J.dias.map(function(x){return x.a.length}));
+ var n=0,f=0,pt=0,pf=0,at=0,adl=[],hoje=-1,mx=Math.max.apply(null,J.dias.map(function(x){return x.a.length}));
  J.dias.forEach(function(x,i){if(x.d===J.hoje&&J.w===J.seg)hoje=i});
  var passada=J.w!==J.seg&&antes(J.w,J.seg);
- var cols=J.dias.map(function(x,i){var o=0,s=0,h=x.a.map(function(a){n++;s+=a.c;pt+=a.c;if(a.ok){f++;o++;pf+=a.c}else if(passada||i<hoje)at++;
-   var al=J.al[a.k],sub=a.av?'Avisado '+a.av:al&&!al.app?'Só WhatsApp':'';
-   return '<div class="a'+(a.ok?' ok':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm">'+esc(bonito(a.n))+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'+(al&&al.p?'<a class="pl2" target="_blank" rel="noopener" draggable="false" title="Abrir a planilha de '+esc(bonito(a.n))+'" aria-label="Abrir a planilha de '+esc(bonito(a.n))+'" href="https://docs.google.com/spreadsheets/d/'+esc(al.p)+'/edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>':'')+'</div>'}).join('');
+ var cols=J.dias.map(function(x,i){var o=0,s=0,h=x.a.map(function(a){n++;s+=a.c;pt+=a.c;if(a.ok){f++;o++;pf+=a.c}else if(a.ad===undefined&&(passada||i<hoje))at++;
+   if(a.ad!==undefined&&!a.ok)adl.push({n:a.n,m:a.ad});var al=J.al[a.k],sub=a.av?'Avisado '+a.av:al&&!al.app?'Só WhatsApp':'';
+   return '<div class="a'+(a.ok?' ok':'')+(a.ad!==undefined&&!a.ok?' adi':'')+(SEL&&SEL.nome===a.n&&SEL.d===i?' s':'')+'" draggable="true" data-d="'+i+'" data-r="'+a.r+'" style="--k:'+COR[a.c]+'"><button type="button" class="ck" role="checkbox" aria-checked="'+!!a.ok+'" aria-label="Treino feito: '+esc(bonito(a.n))+'"><i>'+(a.ok?CK:'')+'</i></button><button type="button" class="nm" title="'+esc(bonito(a.n)+(sub?' ('+sub+')':'')+(a.ad!==undefined&&!a.ok?' (adiado'+(a.ad?': '+a.ad:'')+')':''))+'">'+esc(bonito(a.n))+'</button>'+'<div class="ac2">'+(a.ok?'':'<button type="button" class="ad2" title="'+(a.ad!==undefined?'Tirar de adiado':'Deixar para o fim de semana')+'" aria-label="Adiar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>')+(al&&al.p?'<a class="pl2" target="_blank" rel="noopener" draggable="false" title="Abrir a planilha de '+esc(bonito(a.n))+'" aria-label="Abrir a planilha de '+esc(bonito(a.n))+'" href="https://docs.google.com/spreadsheets/d/'+esc(al.p)+'/edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>':'')+'</div>'+'</div>'}).join('');
   return '<div class="c'+(i===hoje?' h':'')+'" data-dia="'+i+'"><div class="cb"><h3>'+DN[i]+'</h3><div class="dt">'+(i===hoje?'Hoje, ':'')+x.d+'</div><div class="pt">'+o+' de '+x.a.length+' '+plural(x.a.length,'feito','feitos')+', '+s+' pts</div><div class="pg"><i style="width:'+(x.a.length?o/x.a.length*100:0)+'%"></i></div></div>'+h+new Array(mx-x.a.length+1).join('<div class="v"></div>')+'</div>'}).join('');
- return '<div class="st">'+[['#2fae66',f+' de '+n,'treinos feitos na semana'],['#f0c24a',n-f,plural(n-f,'falta fazer','faltam fazer')],['#e0222b',at,plural(at,'atrasado de dia anterior','atrasados de dias anteriores')],['#6bb6ff',pf+' de '+pt,'pontos de carga de trabalho']].map(function(x){return '<div style="--c:'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div><div class="d">'+cols+'</div><div class="lgd"><span style="--k:'+COR[3]+'">Pesado, 3 pontos</span><span style="--k:'+COR[2]+'">Médio, 2 pontos</span><span style="--k:'+COR[1]+'">Leve, 1 ponto</span><b>Arraste o aluno para mudar de dia. Tudo é gravado também na planilha da agenda.</b></div>'
+ return '<div class="st">'+[['#2fae66',f+' de '+n,'treinos feitos na semana'],['#f0c24a',n-f-adl.length,plural(n-f-adl.length,'falta fazer','faltam fazer')],['#e0222b',at,plural(at,'atrasado de dia anterior','atrasados de dias anteriores')],['#6bb6ff',pf+' de '+pt,'pontos de carga de trabalho']].map(function(x){return '<div style="--c:'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div><div class="d">'+cols+'</div><div class="lgd"><span style="--k:'+COR[3]+'">Pesado, 3 pontos</span><span style="--k:'+COR[2]+'">Médio, 2 pontos</span><span style="--k:'+COR[1]+'">Leve, 1 ponto</span><b>Arraste o aluno para mudar de dia. Tudo é gravado também na planilha da agenda.</b></div>'+(adl.length?'<div class="adb'+((J.w===J.seg&&hoje>=5)?' hl':'')+'"><b>Para o fim de semana ('+adl.length+')</b>'+adl.map(function(x){return '<span><b>'+esc(bonito(x.n))+'</b>'+(x.m?' · '+esc(x.m):'')+'</span>'}).join('')+((J.w===J.seg&&hoje>=5)?'<em>Montar treino de quem competiu</em>':'')+'</div>':'')
 }
 function num(w){var a=w.split('/');return +a[1]*100+ +a[0]}
 function antes(a,b){var x=num(a)-num(b);return Math.abs(x)>600?x>0:x<0}/* virada do ano: dezembro vem antes de janeiro */
@@ -284,6 +290,15 @@ function estado(){
 }
 function cx(c,t,p,id,bt){return '<div class="sd" style="--c:'+c+'"><div role="status"><b>'+t+'</b><small>'+esc(p)+'</small></div>'+(id?'<button type="button" class="bt" id="'+id+'">'+bt+'</button>':'')+'</div>'}
 /* contagem de 10 s antes do push; marcar outro aluno ou fechar a página envia o que estava na espera */
+var APOP=null;
+function adiaFecha(){if(APOP){APOP.remove();APOP=null}}
+document.addEventListener('mousedown',function(e){if(APOP&&!e.target.closest('.apop')&&!e.target.closest('.ad2'))adiaFecha()});
+function adiaPop(btn,a,d){adiaFecha();var r=btn.getBoundingClientRect(),on=a.ad!==undefined,pop=document.createElement('div');pop.className='apop';
+ pop.innerHTML='<b>'+esc(bonito(a.n))+'</b>'+(on?'<button type="button" class="bt" id="adx">Tirar de adiado</button>':'<input class="ta" id="adm" maxlength="60" placeholder="Motivo (ex.: compete sábado)" value="Compete sábado"><button type="button" class="bt" id="adx">Deixar para o fim de semana</button>');
+ document.body.appendChild(pop);APOP=pop;pop.style.top=(r.bottom+window.scrollY+4)+'px';pop.style.left=Math.max(6,Math.min(r.left+window.scrollX-200,window.innerWidth-pop.offsetWidth-10))+'px';
+ pop.querySelector('#adx').onclick=function(){var m=on?'':(pop.querySelector('#adm').value||'').trim();adiaFecha();adia(a.n,d,a.r,on?0:1,m)}}
+function adia(nome,d,r,v,m){var x=acha(nome);if(!x)return;var w=J.w,antes=x.a.ad;x.a.ad=v?m:undefined;redes();
+ grava(function(){return api('adia',{w:w,d:d,r:r,nome:nome,v:v,m:m})}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.e||'x');toast(v?bonito(nome)+' ficou para o fim de semana.':bonito(nome)+' saiu de adiado.')}).catch(function(e){if(e.message==='auth')return;x.a.ad=antes;redes();toast('Não gravou na planilha. Confira a conexão e tente de novo.')})}
 function avisaOn(){return localStorage.getItem('rpe6avisa')!=='0'}
 function agenda1(marcou){solta();var p={ch:chave(),t:ESPERA,marcou:marcou,s:{w:SEL.w,d:SEL.d,r:SEL.r,nome:SEL.nome,k:SEL.k}};delete FIM[p.ch];p.i=setInterval(function(){p.t--;if(p.t<=0)solta();else if(SEL&&chave()===p.ch)estado()},1000);PEND=p;estado()}
 function solta(keep){if(!PEND)return;var p=PEND;PEND=null;clearInterval(p.i);envia(p,keep)}
@@ -321,6 +336,7 @@ app.addEventListener('click',function(e){
  var c=e.target.closest('.a');if(!c)return;var d=+c.dataset.d,r=+c.dataset.r,a=J.dias[d].a.filter(function(y){return y.r===r})[0];if(!a)return;
  if(e.target.closest('.ck')){marca(a.n,a.ok?0:1);return}
  if(e.target.closest('.pl2'))return;
+ if(e.target.closest('.ad2')){adiaPop(e.target.closest('.ad2'),a,d);return}
  SEL={d:d,r:r,nome:a.n,k:a.k,w:J.w};redes();painel()
 });
 var ARR=null;
@@ -334,6 +350,7 @@ function troca(w){solta();SEL=null;fila.then(function(){ler(w)})}
 $('ant').onclick=function(){troca(J.ant)};$('pro').onclick=function(){troca(J.pro)};$('sem').title='Clique para voltar à semana atual';$('sem').style.cursor='pointer';$('sem').onclick=function(){troca('')};
 window.addEventListener('pagehide',function(){solta(true)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&J&&Date.now()-LIDO>60000&&!GRAV&&!PEND&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))ler(W,true)});
+
 (function(){var c=$('avs');c.checked=avisaOn();c.onchange=function(){localStorage.setItem('rpe6avisa',c.checked?'1':'0');if(J&&SEL)estado();toast(c.checked?'Vai avisar o aluno ao marcar.':'Marcar não envia mais notificação.')}})();
 $('atu').onclick=function(){if(ED&&ED.dias&&edChs().length){toast('Publique ou descarte o rascunho antes de atualizar.');return}if(PEND||GRAV){toast('Aguarde o envio terminar.');return}$('atu').disabled=true;$('atu').textContent='Atualizando...';var u='/treinador/';fetch(u,{cache:'reload'}).catch(function(){}).then(function(){location.replace(u+'?v='+Date.now())})};
 var IP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;$('inst').hidden=false});
