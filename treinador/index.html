@@ -144,6 +144,12 @@ select{color-scheme:dark}select option{background:#0a0a0a;color:#fff}
 .pop{position:absolute;z-index:30;background:#000;border:1px solid #ffffff55;box-shadow:0 10px 30px #000;width:260px}.pop .ph{padding:6px 10px;color:#fff;font:600 14px Osw,Impact,sans-serif;text-transform:uppercase}
 .pg2{display:grid;grid-template-columns:1fr 1fr;max-height:320px;overflow-y:auto}.pg2 button{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:#000;border:0;border-top:1px solid #1f1f25;color:#fff;font-size:13px;cursor:pointer}.pg2 button:hover,.pg2 button.on{background:#1b0a0c}.pg2 b{color:#b9b9c0;font-weight:600}.pg2 span{font-weight:800}
 .pcq th{font-size:13px}
+.dc{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}.dn{font:700 15px Osw,Impact,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#9a9aa3}.dn.on{color:#fff}
+.ed7 button{min-height:62px;width:100%;display:flex;flex-direction:column;justify-content:center;gap:3px}.ed7 .tl{display:block;font-size:12.5px;font-weight:600;color:#e8e8ec;white-space:nowrap}.ed7 .tl.em{color:#8a8a92}.ed7 .tl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.mbs .mt{display:flex;margin-top:3px;border:1px solid #3a3a42}.mbs .mt span{flex:1;padding:2px 10px;text-align:center;font-weight:800;font-size:15px;color:#fff}.mbs .mt span+span{border-left:1px solid #3a3a42}.mbs .mt em{display:block;font:600 9px Osw,Impact,sans-serif;font-style:normal;text-transform:uppercase;color:#9a9aa3;letter-spacing:.5px}
+.et td.ro{text-align:center;vertical-align:middle;font-weight:800;font-size:14px;min-width:64px}
+.pcq .pl{white-space:nowrap;min-width:0;padding:0;background:none!important;font-size:12.5px;color:#cfcfd6}.pcq td{padding:2px 6px!important;font-size:13px!important;line-height:1.25;white-space:nowrap}.pcq th{padding:5px 4px!important}
+.pcq tr.top .pl{color:#fff;font-weight:800}
 </style>
 </head>
 <body>
@@ -372,9 +378,10 @@ function corRpe(rp,rf,ult){ /* mesmas faixas da coluna RPE FEITO da planilha */
 function edDesenha(){
  var h=ED.h,k=ED.dia,d=ED.dias[k],o=ED.o[k],foco=ED.foco;ED.foco=null;
  var abas=ED.tabs.map(function(t){return '<option value="'+t.n+'"'+(t.n===ED.w?' selected':'')+'>'+t.n+(t.h?' (oculta)':'')+'</option>'}).join('');
- var dias=ED.dias.map(function(x,i){var tg=x.tag.filter(Boolean).map(function(t){return '<i style="background:'+MC[movTag(t)]+'"></i>'+abrev(t)}).join('');
+ var ext=function(t){t=String(t).toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1)};
+ var dias=ED.dias.map(function(x,i){var tg=x.tag.filter(Boolean).map(function(t){return '<span class="tl"><i style="background:'+MC[movTag(t)]+'"></i>'+ext(t)+'</span>'}).join('');
   var ex=grupos(x).filter(function(g){return g.nm}).length;
-  return '<button type="button" draggable="true" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+DN[i].slice(0,3)+'<small>'+(tg||(ex?ex+' exercícios':'Folga'))+'</small></button>'}).join('');
+  return '<div class="dc"><span class="dn'+(i===k?' on':'')+'">'+DN[i]+'</span><button type="button" draggable="true" data-i="'+i+'" class="'+(i===k?'on':'')+'">'+(tg||'<span class="tl em">'+(ex?ex+' exercícios':'Folga')+'</span>')+'</button></div>'}).join('');
  var slots=SLOTS.concat(d.tag.map(function(t,i){return t&&i>0&&SLOTS.indexOf(i)<0?i:-1}).filter(function(i){return i>0})).sort(function(a,b){return a-b});
  var tgs=slots.map(function(i){var t=d.tag[i],c=MC[movTag(t)];return '<select class="tgs'+(t!==o.tag[i]?' ch':'')+'" data-i="'+i+'" data-t="1" style="'+(t?'background:'+c+';border-color:'+c+';color:#fff':'')+'"><option value="">Tag do dia</option>'+TAGS.map(function(x){return '<option'+(x===t?' selected':'')+'>'+x+'</option>'}).join('')+(t&&TAGS.indexOf(t)<0?'<option selected>'+esc(t)+'</option>':'')+'</select>'}).join('');
  var lin='',gs=grupos(d),ultRpe=null;
@@ -403,7 +410,7 @@ function edDesenha(){
   lin+='<tr class="sp"><td colspan="9"></td></tr>'
  });
  var nvaz=gs.filter(function(g){return !g.nm&&!(d.show[g.a]||!vazia(d.rows[g.a]))}).length;
- app.innerHTML='<div class="lay"><section class="ed"><div class="eh">'+cab('Aluno',bonito(h.nome))+cab('Categoria',h.cat)+cab('Agachamento',h.s,'',MC.S)+cab('Supino',h.b,'',MC.B)+cab('Terra',h.d,'',MC.D)+cab('Total',h.tot)+cab('IPF GL',h.gl)+cab('OHP',h.ohp)+cab('Macro · Bloco · Semana',[h.mac,h.blo,h.sem].join(' · '),'r')+cab('Competição',h.comp,'y')+cab('Data',h.data,'y')+cab('Faltam',h.falta,'y')+'</div>'
+ app.innerHTML='<div class="lay"><section class="ed"><div class="eh">'+cab('Aluno',bonito(h.nome))+cab('Categoria',h.cat)+cab('Agachamento',h.s,'',MC.S)+cab('Supino',h.b,'',MC.B)+cab('Terra',h.d,'',MC.D)+cab('Total',h.tot)+cab('IPF GL',h.gl)+cab('OHP',h.ohp)+'<div class="eb r mbs"><small>Macro · Bloco · Semana</small><div class="mt"><span><em>Macro</em>'+esc(h.mac||'-')+'</span><span><em>Bloco</em>'+esc(h.blo||'-')+'</span><span><em>Semana</em>'+esc(h.sem||'-')+'</span></div></div>'+cab('Competição',h.comp,'y')+cab('Data',h.data,'y')+cab('Faltam',h.falta,'y')+'</div>'
  +'<div class="ew"><label for="sw">Semana</label><select id="sw">'+abas+'</select><span class="pt">Arraste um dia sobre outro para trocar de lugar. Nada vai à planilha até publicar.</span></div>'
  +'<div class="ed7" id="e7">'+dias+'</div>'
  +'<div class="dh"><h3>'+DN[k]+'</h3><div class="tgw">'+tgs+'</div></div>'
