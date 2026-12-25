@@ -657,7 +657,7 @@ function jrQ(){try{const L=jrLe();if(!L.length||DEMO)return;const m=JSON.parse(J
 const qsave=()=>{jrQ();try{localStorage.setItem('rpe6queue',JSON.stringify(Q))}catch(e){}idbSet(Q)};
 let qT=0;
 /* registros do servidor + os deste aparelho ainda nao relidos: base do historico de cada exercicio */
-let HXR=null,HXL=[];const hxRow=q=>[q.t,q.w,q.d,q.e,q.s,q.kg,q.r,q.rpe,q.ok,q.tp,q.o,'pagina',q.id];try{HXL=Object.values(Q).map(hxRow)}catch(e){}
+let HXR=null,HXL=[],CFG=null,FX=null;const hxRow=q=>[q.t,q.w,q.d,q.e,q.s,q.kg,q.r,q.rpe,q.ok,q.tp,q.o,'pagina',q.id];try{HXL=Object.values(Q).map(hxRow)}catch(e){}
 function stamp(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,19).replace('T',' ')}
 function enqueue(k,v){const p=k.split('|');if(p[0]!=='rpe6tr')return;const w=p[1],a=+p[2],b=+p[3],c=p[4];const dd=(WDATA[w]||[])[a];if(!dd||!dd[4][b])return;
  const ex=dd[4][b][0],cd=dd[4][b][9]||'',id=w+'|'+a+'|'+b+'|'+c+(cd?'|'+cd:''),qk=cd?w+'|'+cd+'|'+c:id;
@@ -682,7 +682,7 @@ let envio=0;/* um envio por vez; se um travar, libera em 60 s */
 async function flush(){if(semSes()){entrar();return}if(window.CONTAOK===false||Date.now()-envio<6e4)return;evFlush();const ids=Object.keys(Q).slice(0,100);if(!ids.length)return;const rows=ids.map(i=>Q[i]);const en=envio=Date.now();clearTimeout(qT);
  try{const rp=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:AKEY,rows})}),rj=await rp.json();if(sesFim(rj))return;if(!rj.ok)throw new Error('gravar');
   ids.forEach(i=>{if(Q[i]===rows[ids.indexOf(i)])delete Q[i]});qsave();if(Object.keys(Q).length)qT=setTimeout(flush,1000)}catch(e){qT=setTimeout(flush,30000+Math.random()*20000)}finally{if(envio===en)envio=0}}
-async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};HXR=j.rows;try{shRebuild(j.rows)}catch(e){}
+async function pull(){if(semSes()){entrar();return}try{const r=await fetch(API+'?a=ler&k='+AKEY);const j=await r.json();if(sesFim(j)||!j.ok)return;let ch=false;const last={};HXR=j.rows;try{CFG=j.cfg||null;FX=j.fx||null;if(BETA){if(hpOn())hpCss();nvPaint()}}catch(e){}try{shRebuild(j.rows)}catch(e){}
  j.rows.forEach(x=>{if(x[12]){const q=String(x[12]).split('|');last[q[4]?q[0]+'|'+q[4]+'|'+q[3]:x[12]]=x}});
  Object.keys(last).forEach(id=>{const x=last[id],p=String(x[12]).split('|');if(p[0]==='conq'){if(p[1]==='pr'){const q=p.slice(2).join('|').split('|');if(q.length>=3)try{localStorage.setItem('rpe6cq|pr|'+q[0]+'|'+q[1]+'|'+q[2].replace('.',','),'1')}catch(e){}}return}if(p[0]==='prq'){if(x[3]&&!prqShown(x[3]))try{localStorage.setItem(prqKey(x[3]),'s')}catch(e){}return}if(p[0]==='prref'){const nm=x[3],r=+p[2];if(!nm||!r||x[5]==='')return;const o=prGet(nm);if(o[r]==null){o[r]=parseFloat(String(x[5]).replace(',','.'));if(!isNaN(o[r])){try{localStorage.setItem('rpe6pr|'+prNm(nm),JSON.stringify(o));ch=true}catch(e){}}}return}if(p[4]){const ps=findPos(p[0],p[4])||((e1=>e1&&e1[0]===x[3]?[+p[1],+p[2]]:null)((((WDATA[p[0]]||[])[+p[1]]||[])[4]||[])[+p[2]]));if(!ps)return;const e0=(((WDATA[p[0]]||[])[ps[0]]||[])[4]||[])[ps[1]];if(!e0||e0[0]!==x[3])return;p[1]=ps[0];p[2]=ps[1]}const key='rpe6tr|'+p[0]+'|'+p[1]+'|'+p[2]+'|'+p[3];if(localStorage.getItem(key)!==null||Q[id])return;
   let v;if(x[9]==='obs'){if(!x[10])return;v=x[10]}else{v={};if(x[5]!=='')v.kg=String(x[5]);if(x[6]!=='')v.r=String(x[6]);if(x[7]!=='')v.rpe=String(x[7]);if(x[8]==='SIM')v.ok=true}
@@ -1030,8 +1030,8 @@ function nvPaint(){if(!BETA||DEMO)return;HPM=null;const forca=nvOn(),hpm=hpOn();
   if(hpm)hpChips(row);
   if(seen[b])return;seen[b]=1;
   let el=row.previousElementSibling;if(!el||!el.classList.contains('nvb')){el=null}
-  const o=hpm?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
-  if(hpm&&o.aud){const hk=a+','+b+','+o.prox;if(!HPA[hk])HPA[hk]=o.aud}
+  const o=(hpm||hpAcc(a,b))?hpBox(a,b):nvBox(a,b);if(!o){if(el)el.remove();return}
+  if((hpm||hpAcc(a,b))&&o.aud){const hk=a+','+b+','+o.prox;if(!HPA[hk])HPA[hk]=o.aud}
   if(!el){el=document.createElement('div');el.className='nvb';el.style.cssText='grid-column:1/-1;margin:8px 0;padding:10px 12px;border-radius:12px;background:#171a22;border:1px solid #4a7fe066;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#d6d6dc';row.parentNode.insertBefore(el,row)}
   const pode=o.kg&&unitOf(exNm(a,b)).u==='kg';
   const h=o.t+(pode?`<button type="button" data-nvuse="${a},${b},${o.prox}" data-kg="${o.kg}" style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:0;background:#4a7fe0;color:#fff;font-weight:800">Usar ${br(o.kg)} kg</button>`:'');
@@ -1050,7 +1050,8 @@ if(BETA){const bar=document.createElement('button');bar.type='button';bar.id='nv
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-nvuse]');if(!b){setTimeout(nvPaint,50);return}const row=day.querySelector('.st[data-k="'+b.dataset.nvuse+'"]'),i=row&&row.querySelector('[data-f=kg]');if(!i)return;i.value=String(b.dataset.kg).replace('.',',');i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)});
  setTimeout(()=>{try{nvPaint()}catch(e){}},800)}
 /* hipertrofia (só beta): aluno sem acompanhamento. Carga por % pelo esforço da última série de referência */
-function hpOn(){try{return localStorage.getItem('rpe6hp')==='1'}catch(e){return false}}
+function hpOn(){try{return localStorage.getItem('rpe6hp')==='1'||!!(BETA&&CFG&&CFG.prog==='Tudo')}catch(e){return false}}
+function hpAcc(di,ei){try{const e=D[di][4][ei];return !!(BETA&&CFG&&CFG.prog==='Acessórios'&&e&&e[1]==='A')}catch(x){return false}}
 const HPN={6:'Leve',7:'Moderado',8:'Pesado',9:'Muito pesado',10:'Máximo'};
 function hpLab(r){return HPN[Math.max(6,Math.min(10,Math.round(r)))]}
 function hpF(r){return r<=6.5?1:r<=7.5?.75:r<=8.5?.5:r<=9.5?.25:0}
@@ -1063,7 +1064,7 @@ let HPM=null,HPA={};
 function hpHist(nm,di){if(!HPM){HPM={};try{hxAll().forEach(g=>{g.L=g.L.filter(x=>x.kg&&x.r);if(!g.L.length||isNaN(g.dt))return;(HPM[g.n]||(HPM[g.n]=[])).push(g)})}catch(e){}}
  return(HPM[nm]||[]).filter(g=>!(g.w===WK&&g.di===di))}
 function hpLs(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
-function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];
+function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];if(!ns.length&&FX&&FX[nm])ns.push(...String(FX[nm]).match(/\d+/g));
  const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,nL=Math.floor((hi-lo)/2)+1,rAt=q=>{const per=2*nL,lap=hi>lo?Math.floor(q/per)%2:0;return hi-lap-2*Math.floor((q%per)/2)};
  const S=hpHist(nm,di),last=S[S.length-1]||null,gap=last?Math.floor((Date.now()-last.dt.getTime())/864e5):0,ld=last?DKEY(last.dt.getTime()):'';
  const dec=hpLs('rpe6hpr|'+nm,null),cont=!!(dec&&dec.d===ld&&dec.m==='c'),pausa=gap>7,restart=pausa&&!cont,kk=S.length;
@@ -1089,6 +1090,10 @@ function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;const ss=sets(e);if
   if(P.gap>28){e1*=.85;why+='. Faz '+P.gap+' dias sem o exercício: carga 15% menor'}else if(P.gap>14){e1*=.92;why+='. Faz '+P.gap+' dias sem o exercício: carga 8% menor'}}
  let lo,hi,tt;const topR=P.danger?9:10;
  const aud=x=>Object.assign({k:P.k,ph:P.phase,R,g:P.gap,rs:P.restart?1:0},x);
+ if(BETA&&CFG&&CFG.deload){const dR=P.comp?6:8,dh=`<b>Semana de deload: 2 séries de ${dR}, esforço Leve</b>`;
+  if(!e1)return{t:dh+`<span>Sem histórico recente deste exercício: escolha uma carga leve, que sobre bastante.</span>${pz}`,kg:null,prox,aud:aud({lo:0,hi:0,t:'deload'})};
+  const dlo=e1*nvPct(dR,6)*.97,dhi=e1*nvPct(dR,6),a=Math.min(sn(dlo),sn(dhi)),b=sn(dhi);
+  return{t:dh+`<span><b style="display:inline">Carga: </b>${fmt(a,b)}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>${pz}`,kg:sn((dlo+dhi)/2),prox,aud:aud({lo:a,hi:b,t:'deload'})}}
  if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];const a=Math.min(sn(lo),sn(hi)),b=sn(hi);return{t:`<b>${head}</b>${warn}<span><b style="display:inline">Back off: </b>${fmt(a,b)}. ${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje.</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:'bo'})}}
  else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>${pz}`,kg,prox,aud:aud({lo:kg,hi:kg,t:'serie'})}}
  else if(e1){let r;if(top){r=[e1*nvPct(R,topR-1),e1*nvPct(R,topR)]}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
@@ -1102,7 +1107,8 @@ function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.s
  let c=row.nextElementSibling;if(!c||!c.classList.contains('hpe')){c=document.createElement('div');c.className='hpe';c.style.cssText='grid-column:1/-1;display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap';c.dataset.k=row.dataset.k;row.parentNode.insertBefore(c,row.nextSibling)}
  const cur=Math.round(nvNum(i.value)||0);const h=[6,7,8,9,10].map(n=>`<button type="button" data-hpe="${n}" style="flex:1 1 0;min-width:58px;padding:8px 4px;border-radius:10px;border:1px solid ${cur===n?'#fff':'#444'};background:${cur===n?'#2a3a5e':'#171a22'};color:#fff;font:700 12px system-ui">${HPN[n]}</button>`).join('');
  if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h}}
-if(BETA&&hpOn()){document.body.classList.add('hp');const st=document.createElement('style');st.textContent='body.hp .g3>.card:nth-child(2),body.hp .grid2,body.hp .tags span:nth-child(n+2),body.hp .pf .lv,body.hp .rxr{display:none!important}';document.head.appendChild(st);
+function hpCss(){if(document.body.classList.contains('hp'))return;document.body.classList.add('hp');const st=document.createElement('style');st.textContent='body.hp .g3>.card:nth-child(2),body.hp .grid2,body.hp .tags span:nth-child(n+2),body.hp .pf .lv,body.hp .rxr{display:none!important}';document.head.appendChild(st)}
+if(BETA&&hpOn()){hpCss();
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-hpr]');if(!b)return;const[a,c]=b.dataset.k.split(',').map(Number),nm=exNm(a,c);HPM=null;const P=hpPlan(a,c);try{localStorage.setItem('rpe6hpr|'+nm,JSON.stringify({d:P.last?DKEY(P.last.dt.getTime()):'',m:b.dataset.hpr}))}catch(x){}setTimeout(nvPaint,0)});
  day.addEventListener('click',ev=>{const ok=ev.target.closest('[data-ok]');if(!ok)return;const row=ok.closest('.st');if(!row)return;const[a,b,c]=row.dataset.k.split(',').map(Number);setTimeout(()=>{try{const v=get(K(a,b,c))||{};if(!v.ok)return;const au=HPA[a+','+b+','+c];if(!au)return;const id='conq|aud|'+WK+'|'+a+'|'+b+'|'+c;Q[id]={t:stamp(),w:WK,d:D[a][0],e:exNm(a,b),s:c+1,kg:v.kg||'',r:v.r||'',rpe:v.rpe||'',ok:'SIM',tp:'conq',o:JSON.stringify(au),id};HXL.push(hxRow(Q[id]));qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}catch(x){}},60)});
  day.addEventListener('click',ev=>{const b=ev.target.closest('[data-hpe]');if(!b)return;const row=b.parentNode.previousElementSibling,i=row&&row.querySelector('[data-f=rpe]');if(!i)return;i.value=b.dataset.hpe;i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(nvPaint,0)})}
