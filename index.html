@@ -63,6 +63,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .tapp blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:#888}
 .tapp .tg div{display:flex;flex-direction:column}.tapp .tg div img{width:min(100%,200px);height:auto;margin:16px auto 0;border:5px solid #222;border-radius:26px;background:#000}.tapp .tph{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}.tapp .tph img{width:min(30%,220px);min-width:150px;height:auto;border:5px solid #222;border-radius:26px;background:#000}
 .tapp .btnr{display:inline-block;margin-top:22px;padding:15px 28px;border-radius:12px;background:linear-gradient(90deg,#E5483B,#A32A22);color:#fff;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.hstat{margin:16px 0 0;font-size:15px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 10px #000;display:flex;flex-wrap:wrap;gap:6px 14px}.hstat b{color:#f0c24a}
+.soc{margin-top:26px}.soc .sg{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.soc blockquote{margin:0;padding:14px 16px;border-left:4px solid #f0c24a;background:rgba(17,17,17,.92);border-radius:0 12px 12px 0}
+.soc blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#888}
+.scar{display:inline-block;margin:0 0 10px;padding:7px 14px;border:1px solid #f0c24a;border-radius:999px;color:#f0c24a;font-weight:700;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+.fast{color:#BDBDBD;font-size:15px;margin:0 0 14px}
 </style>
 <style>
 :root{--body:'Barlow',system-ui,sans-serif;--bg:#000;--panel:#111;--line:#2a2a2a;--red:#A32A22;--redt:#E5483B;--text:#F2F2F2;--muted:#BDBDBD}
@@ -484,6 +490,8 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <a class="btn" href="#contato">Quero treinar</a>
 <a class="btn ghost" href="#app">Aplicativo da equipe</a>
 </div>
+<p class="hstat"><span><b>Vagas limitadas</b> com o Gabriel Duques</span><span>+100 pódios amadores</span><span>+10 federados</span></p>
+</div>
 </div>
 </div>
 <div class="wrap block" style="padding:72px 24px 24px">
@@ -496,6 +504,7 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <div class="card"><div class="big" data-count="10" data-pre="+">+10</div><p class="muted" style="margin:0">pódios em campeonatos federados</p></div>
 <div class="card"><div class="big">Todo o país</div><p class="muted" style="margin:0">atletas e alunos acompanhados online</p></div>
 </div>
+<div class="soc"><p class="eyebrow">Quem usa a RPE6</p><h3 style="margin:0">O que dizem sobre a equipe e o app</h3><div class="sg"><blockquote>"O time/treinador de vocês tem APP próprio pra organizar os treinos, PR's, ranking, tudo envolvendo o esporte? Porque o nosso tem, e é a melhor equipe do Vale. Parabéns pela criação e dedicação."<cite>Christopher V.</cite></blockquote><blockquote>"Ficou top, parabéns."<cite>Taísa P.</cite></blockquote><blockquote>"Que interessante!!! Parabéns pela iniciativa"<cite>Rennan, consultor</cite></blockquote><blockquote>"Seloco ficou perfeito"<cite>Karina G.</cite></blockquote></div><p style="margin-top:18px"><a class="btn" href="#contato">Quero treinar</a></p></div>
 </div>
 <div class="wrap block" id="ultimos" style="padding:40px 24px 24px">
 <p class="eyebrow">Novidades da equipe</p>
@@ -854,7 +863,9 @@ var once={};document.addEventListener('focusin',function(e){var f=e.target.close
 <section class="panel wrap block contact" id="contato">
 <h2>Vamos conversar</h2>
 <form data-clarity-mask="true" class="lead-form" id="lead" novalidate>
+<span class="scar">Vagas limitadas com o Gabriel Duques</span>
 <h3>Quero treinar com a equipe</h3>
+<p class="fast">Leva cerca de 2 minutos e não tem compromisso.</p>
 <p class="muted">Responda o básico abaixo. As respostas vão na sua mensagem de WhatsApp para o Gabriel e ficam registradas com a equipe, só para o seu atendimento.</p>
 
 <label>Seu nome<input maxlength="120" name="nome" autocomplete="name" required></label>
