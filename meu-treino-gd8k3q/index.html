@@ -1093,26 +1093,26 @@ function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;if(BETA&&CFG&&CFG.d
  const P=hpPlan(di,ei),nm=P.nm,N=ss.length,vs=ss.map((s,si)=>{const v=get(K(di,ei,si))||{};return{kg:nvNum(v.kg),r:nvNum(v.r),rpe:nvNum(v.rpe),ok:v.ok,has:!!v.kg}});
  let prox=-1;vs.forEach((v,si)=>{if(prox<0&&!v.has&&!v.ok)prox=si});if(prox<0)return null;
  const sn=x=>hpSnap(nm,x,e),R=P.reps,top=P.phase==='top',st=hpStep(nm,e);
- const head=top?`Esta semana: top set de ${R} + ${N-1} back offs de ${R}`:`Esta semana: ${N} séries de ${R} (work sets)`;
- const warn=P.danger?`<span style="color:#ffb86b">Exercício com risco: de preferência, chame alguém para observar (professor ou parceiro de treino).</span>`:'';
+  const warn=P.danger?`<span style="color:#ffb86b">Exercício com risco: de preferência, chame alguém para observar (professor ou parceiro de treino).</span>`:'';
  const kb=`data-k="${di},${ei}"`,bt='style="align-self:flex-start;margin-top:4px;padding:8px 14px;border-radius:10px;border:1px solid #888;background:transparent;color:#fff;font-weight:700"';
  const pz=P.pausa?`<span style="color:#ffd27a">Faz ${P.gap} dias que você não faz este exercício. ${P.restart?'A onda recomeça do início.':'Você escolheu continuar de onde parou.'}</span><button type="button" data-hpr="${P.restart?'c':'r'}" ${kb} ${bt}>${P.restart?'Continuar de onde parei':'Recomeçar a onda'}</button>`:'';
- const fmt=(a,b)=>a===b?br(a)+' kg':'de '+br(a)+' a '+br(b)+' kg';
+ const fmt=(a,b)=>a===b?br(a)+' kg':br(a)+' a '+br(b)+' kg';
+ const cd=(rows,why,hint)=>`<span style="font:800 11px system-ui;letter-spacing:.12em;color:#8fb4ff;text-transform:uppercase">Recomendação do app</span>`+rows.map(r=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ffffff1a"><span style="color:#9aa0ad;font-size:12px;min-width:84px">${r[0]}</span><b style="display:inline;font-size:19px;color:#fff;flex:1;text-align:center">${r[1]}</b><span style="color:#9aa0ad;font-size:12px;min-width:56px;text-align:right">${r[2]}</span></div>`).join('')+(why?`<span style="font-size:12px;color:#aeb4c0;line-height:1.4">${why}</span>`:'')+warn+pz+`<span style="font-size:11.5px;color:#7d8494;line-height:1.4">${hint||'A carga é sua: use a que preferir.'}</span>`;
  const ref0=P.last?(((P.kE-1)%2===1&&P.kE>0)?P.last.L[0]:P.last.L[P.last.L.length-1]):null;let e1=null,ref=null,why='';
  if(ref0){ref={kg:ref0.kg,r:ref0.r,rpe:ref0.rpe};const eff=ref.rpe||8;e1=ref.kg/nvPct(ref.r,eff);
   if(ref.r<P.prevReps){e1*=.95;why='faltaram reps na última vez, então a carga recua 5%'}else why='na última vez: '+br(ref.kg)+' kg × '+ref.r+', esforço '+hpLab(eff).toLowerCase();
   if(P.gap>28){e1*=.85;why+='. Faz '+P.gap+' dias sem o exercício: carga 15% menor'}else if(P.gap>14){e1*=.92;why+='. Faz '+P.gap+' dias sem o exercício: carga 8% menor'}}
  let lo,hi,tt;const topR=P.danger?9:10;
  const aud=x=>Object.assign({k:P.k,ph:P.phase,R,g:P.gap,rs:P.restart?1:0},x);
- if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];const a=Math.min(sn(lo),sn(hi)),b=sn(hi);return{t:`<b>${head}</b>${warn}<span><b style="display:inline">Back off: </b>${fmt(a,b)}. ${Math.round((1-q[1])*100)} a ${Math.round((1-q[0])*100)}% abaixo do top set de hoje.</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:'bo'})}}
- else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mantenha a carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Baixe um pouco para conseguir repetir.'}kg=sn(kg);return{t:`<b>${head}</b>${warn}<span>Próxima série: ${br(kg)} kg. ${m}</span>${pz}`,kg,prox,aud:aud({lo:kg,hi:kg,t:'serie'})}}
+ if(top&&vs[0]&&vs[0].kg&&prox>0){const q=vs[0].rpe>=9?[.8,.88]:[.85,.92];lo=vs[0].kg*q[0];hi=vs[0].kg*q[1];const a=Math.min(sn(lo),sn(hi)),b=sn(hi);return{t:cd([[prox+1===N?'Série '+N:'Séries '+(prox+1)+' a '+N,fmt(a,b),R+' reps']],'Entre '+Math.round((1-q[1])*100)+' e '+Math.round((1-q[0])*100)+'% abaixo da série 1 de hoje.','Se a série 1 estiver fácil, pode manter a mesma carga nas demais.'),kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:'bo'})}}
+ else if(prox>0&&vs[prox-1].kg){const pv=vs[prox-1];let kg=pv.kg;let m='Mesma carga da série anterior.';if(pv.rpe>=10&&P.comp){kg=pv.kg*.95;m='A série anterior foi no máximo. Uma carga um pouco menor ajuda a repetir.'}kg=sn(kg);return{t:cd([['Série '+(prox+1),br(kg)+' kg',R+' reps']],m),kg,prox,aud:aud({lo:kg,hi:kg,t:'serie'})}}
  else if(e1){let r;if(top){r=[e1*nvPct(R,topR-1),e1*nvPct(R,topR)]}else r=[e1*nvPct(R,7),e1*nvPct(R,8.5)];lo=r[0];hi=r[1];
   const cap=ref.kg*1.1;if(hi>cap){hi=cap;lo=Math.min(lo,cap)}
   if(ref.kg&&st/ref.kg>.05){hi=Math.min(hi,ref.kg+st);lo=Math.min(lo,hi);why+='. Carga baixa: o menor salto já pesa bastante, então a faixa sobe no máximo um degrau'}
   const a=Math.min(sn(lo),sn(hi)),b=sn(hi);if(b>ref.kg*1.05)why+='. Atenção: a carga sobe mais de 5%. Confira se o esforço da última vez foi marcado certo';
-  tt=(top?'Top set: ':'Carga: ')+fmt(a,b);
-  return{t:`<b>${head}</b>${warn}<span><b style="display:inline">${tt.split(': ')[0]}: </b>${tt.split(': ')[1]}. ${why?why.charAt(0).toUpperCase()+why.slice(1)+'.':''}</span>${pz}`,kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:top?'top':'work'})}}
- return{t:`<b>${head}</b>${warn}<span>Primeira vez neste exercício: comece leve, faça ${R} reps e marque o esforço. Da próxima vez o app mostra a faixa de carga.</span>${pz}`,kg:null,prox,aud:aud({lo:null,hi:null,t:'1a'})}}
+  tt=fmt(a,b);
+  const wy=why?why.charAt(0).toUpperCase()+why.slice(1)+'.':'';return{t:top?cd([['Série 1',tt,R+' reps'],['Séries 2 a '+N,'após a série 1','']],wy,'Se achar fácil, pode manter a carga da série 1 nas demais. A carga é sua.'):cd([[N+' séries',tt,R+' reps']],wy),kg:sn((lo+hi)/2),prox,aud:aud({lo:a,hi:b,t:top?'top':'work'})}}
+ return{t:cd([[N+' séries','carga leve',R+' reps']],'Primeira vez neste exercício. Marque o esforço de cada série: da próxima vez o app recomenda a carga.'),kg:null,prox,aud:aud({lo:null,hi:null,t:'1a'})}}
 function hpChips(row){const i=row.querySelector('[data-f=rpe]');if(!i)return;i.style.visibility='hidden';try{const[a,b]=row.dataset.k.split(',').map(Number),P=hpPlan(a,b),r=row.querySelector('[data-f=r]');if(r&&!r.value)r.placeholder=String(P.reps)}catch(x){}
  let c=row.nextElementSibling;if(!c||!c.classList.contains('hpe')){c=document.createElement('div');c.className='hpe';c.style.cssText='grid-column:1/-1;display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap';c.dataset.k=row.dataset.k;row.parentNode.insertBefore(c,row.nextSibling)}
  const cur=Math.round(nvNum(i.value)||0);const h=[6,7,8,9,10].map(n=>`<button type="button" data-hpe="${n}" style="flex:1 1 0;min-width:58px;padding:8px 4px;border-radius:10px;border:1px solid ${cur===n?'#fff':'#444'};background:${cur===n?'#2a3a5e':'#171a22'};color:#fff;font:700 12px system-ui">${HPN[n]}</button>`).join('');
