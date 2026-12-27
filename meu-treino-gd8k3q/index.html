@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261227-0300">
-<script>(function(){var B="20261227-0300";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261227-0330">
+<script>(function(){var B="20261227-0330";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -429,6 +429,7 @@ select,textarea,.aqk input,#aqre,#aqrp{font-size:16px}
 .st .cpd,.st .fbs{display:none}.st.d .cpd,.st.d .fbs{display:block}.st.d .cpd{grid-column:2/4;margin:0 0 4px;padding:0 4px}.st.d .fbs{grid-column:4/-1;margin:0 0 4px;padding:0 4px}.st.d .cpd:last-of-type{grid-column:2/-1}
 .rxl{display:flex;align-items:center;gap:6px;padding:6px 8px 2px}.rxlb{flex:none;margin:0;padding:4px 8px;font-size:10.5px;letter-spacing:.06em}
 .rxg{flex:1;min-width:0;gap:4px}.rxs{min-height:46px;padding:4px 1px;border-radius:9px}.rxs small{font-size:8.5px;letter-spacing:.04em;margin-bottom:1px}.rxs b{font-size:20px}.rxk b{font-size:18px}.rxs i{font-size:8.5px;margin-top:1px}.rxs b.lv{font-size:14px}
+.e1b{padding:0;border:0;background:none}.e1d summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #6b5316;background:linear-gradient(160deg,#241a04,#0a0702);color:#e6c36a;font:700 13px Inter}.e1d summary::-webkit-details-marker{display:none}.e1d[open] summary{margin-bottom:8px}.e1d[open]{border:1px solid #6b5316;border-radius:12px;padding:0 12px 12px;background:linear-gradient(160deg,#241a04,#0a0702)}.e1d[open] summary{border:0;background:none;margin:0 -12px 4px}
 
 
 /* mensagens e botoes sempre dentro da tela */
@@ -747,7 +748,7 @@ function e1Html(di,ei){const o=e1x(di,ei);let main,sub;
  if(o.x){main=br(o.x)+' kg';sub='Base: série '+(o.si+1)+' · '+br(o.kg)+' kg × '+o.r+(o.rpe?' @ RPE '+br(o.rpe):'')}
  else if(o.why==='wait'){main='—';sub='Conclua uma série para calcular.'}
  else{main='Não calculado';sub=o.why}
- return `<div class="e1h"><span>e1RM estimado · Epley</span><b${o.x?'':' class="na"'}>${esc(main)}</b></div><div class="e1s">${esc(sub)}</div><p class="e1n">Estimativa deste exercício nesta sessão, calculada pelo método de Epley com as séries registradas hoje. Ela varia entre sessões: um valor abaixo do seu 1RM habitual não significa, por si só, perda de força. Não é um teste de 1RM.</p>`}
+ return `<details class="e1d"><summary>Ver 1RM estimado</summary><div class="e1h"><span>1RM estimado</span><b${o.x?'':' class="na"'}>${esc(main)}</b></div><div class="e1s">${esc(sub)}</div><p class="e1n">É uma conta (fórmula de Epley) que usa a carga e as repetições de uma série para estimar quanto você levantaria em 1 repetição. Fica só como registro e muda de treino para treino. Não significa muita coisa: não é teste de 1RM, e um valor mais baixo não quer dizer perda de força.</p></details>`}
 function SUBN(di,ei){try{const o=JSON.parse(localStorage.getItem('rpe6sub|'+WK+'|'+di+'|'+ei)||'null');const e=D[di]&&D[di][4][ei];return o&&e&&o.n?o.n:''}catch(x){return''}}
 /* troca completa: o exercicio escolhido traz a propria prescricao (se estiver em outro dia da semana) ou o ultimo treino feito dele */
 let CAT={};const nrm=x=>String(x||'').trim().toLowerCase(),DLG=['segunda','terça','quarta','quinta','sexta','sábado','domingo'];
@@ -843,7 +844,7 @@ function waLink(t){return'https://wa.me/'+WAN+'?text='+encodeURIComponent(t)}
 function drawTabs(){applyXs();tabs.innerHTML=D.map((d,i)=>{const s=stats(i),ds=dayStat(WK,i);return `<button role="tab" class="${i===hj&&WK===CUR?'hj ':''}${d[2]==='Day off'?'off ':''}${ds.k==='dn'?'dn ':ds.k==='ft'?'ft ':ds.k==='pa'?'pa ':(s.t&&((WK===CUR&&i<hj)||WK<CUR)?'ms ':'')}"><b>${d[0]}</b><small>${d[2]}</small><small class="dst">${ds.t||(d[4].length?d[4].length+' exerc.':'—')}</small></button>`}).join('');[...tabs.children].forEach((b,i)=>b.onclick=()=>show(i))}
 let cur=hj;
 function refreshHead(){try{semIn()}catch(e){}const h=day.querySelector('.dh');const tmp=document.createElement('div');tmp.innerHTML=head(cur);while(day.firstChild&&!day.firstChild.classList?.contains('ex'))day.firstChild.remove();day.prepend(...tmp.childNodes)}
-function updE1(di,ei){const el=day.querySelector('.e1b[data-e1="'+di+','+ei+'"]');if(el)el.innerHTML=e1Html(di,ei)}
+function updE1(di,ei){const el=day.querySelector('.e1b[data-e1="'+di+','+ei+'"]');if(!el)return;const o=el.querySelector('details')?.open;el.innerHTML=e1Html(di,ei);if(o)el.querySelector('details').open=true}
 day.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.obs){const[a,b]=t.dataset.obs.split(',');put(K(a,b,'obs'),t.value);return}
  const row=t.closest('.st');if(!row)return;const[a,b,c]=row.dataset.k.split(',');const v=get(K(a,b,c))||{};if(t.dataset.f==='kg'){const nm=exNm(+a,+b),U=unitOf(nm);v.kg=fromU(t.value,nm);if(U.u!=='kg')v.raw={u:U.u,pk:U.pk,x:t.value};else delete v.raw}else v[t.dataset.f]=t.value;put(K(a,b,c),v);updE1(+a,+b)});
 let tmT=0,tmI,tmE=0;const tm=document.getElementById('tm'),tmv=document.getElementById('tmv');
