@@ -1976,7 +1976,7 @@ function renderEvo(){const T=EV.S.map((v,i)=>v+EV.B[i]+EV.D[i]);const t0=T[0],t1
 /* ===== Aquecimento (porta da aba AQUECIMENTO da planilha) ===== */
 const AQRM={S:242.5,B:145,D:287.5,O:80},AQN={S:'Squat',B:'Bench',D:'Deadlift',O:'OHP',A:'Acessório'};
 let AQS={tipo:'nao',maior:25,menor:1,bar:20,mov:'B',kg:''};try{Object.assign(AQS,JSON.parse(localStorage.getItem('rpe6aq')||'{}'))}catch(e){}
-const aqSave=()=>{try{localStorage.setItem('rpe6aq',JSON.stringify(AQS))}catch(e){}};
+const aqSave=()=>{try{localStorage.setItem('rpe6aq',JSON.stringify(AQS))}catch(e){}try{maqSoon()}catch(e){}};
 const PCOL={25:['#ea2530','#fff',40],20:['#4a7fe0','#fff',36],15:['#e0b043','#111',32],10:['#2fb873','#04140b',28],5:['#e9e9ec','#111',24],2.5:['#2a2a2e','#e9e9ec',24],1.25:['#3a3a40','#e9e9ec',22]};
 const chip=p=>{const c=PCOL[p]||['#2a2a2e','#bdbdc2',22];return `<i class="pc" style="background:${c[0]};color:${c[1]};min-width:${c[2]}px">${fk(p)}</i>`};
 const mr=(x,m)=>Math.round(x/m+1e-9)*m,fk=v=>String(Math.round(v*100)/100).replace('.',',');
@@ -2024,8 +2024,19 @@ day.addEventListener('click',ev=>{const vr=ev.target.closest('[data-ver]');if(vr
 document.getElementById('aqre').addEventListener('input',e=>{AQS.re=e.target.value;aqSave();aqPaint()});document.getElementById('aqrp').addEventListener('input',e=>{AQS.rp=e.target.value;aqSave();aqPaint()});
 document.getElementById('aqe').addEventListener('change',e=>{if(e.target.value==='new'){e.target.value=AQS.ae||'pino';mqOpen();return}AQS.ae=e.target.value;aqSave();aqMemSave();renderAq()});document.getElementById('aqs').addEventListener('change',e=>{if(e.target.value==='new'){e.target.value=AQS.as||'5';mqOpen();return}AQS.as=e.target.value;aqSave();aqMemSave();aqPaint()});
 document.getElementById('aqx').onclick=()=>goSec('treino');
+/* equipamento por exercício gravado no registro do aluno (linha conq|maq), para a planilha arredondar a carga pelo que ele tem */
+let MAQT=0;function maqSoon(){if(!BETA||DEMO)return;clearTimeout(MAQT);MAQT=setTimeout(maqSync,3000)}
+function maqSync(){try{const mem=aqMem(),pl=aqPlates(),ps=aqSet?aqSet():false;let n=0;
+ Object.keys(mem).forEach(nm=>{const m=mem[nm]||{},ae=String(m.ae||'');if(!ae)return;const o={ae:ae.startsWith('mq:')?'mq':ae,as:String(m.as||'')};
+  if(ae.startsWith('mq:')){const q=mqGet(ae.slice(3));if(!q)return;o.mq=q.nome||q.n||'';o.un=q.un||'kg';o.v=(q.v||[]).slice(0,200)}
+  else if(ae==='barra'){o.bar=AQS.bar;o.pl=ps?pl:[]}
+  const js=JSON.stringify(o),id='conq|maq|'+nm;if(Q[id]&&Q[id].o===js)return;
+  let prev=null;try{prev=JSON.parse(localStorage.getItem('rpe6maqs')||'{}')}catch(e){prev={}}if(prev[nm]===js&&!Q[id])return;prev[nm]=js;try{localStorage.setItem('rpe6maqs',JSON.stringify(prev))}catch(e){}
+  Q[id]={t:stamp(),w:WK,d:'Equipamento',e:nm,s:1,kg:'',r:'',rpe:'',ok:'SIM',tp:'conq',o:js,id};HXL.push(hxRow(Q[id]));n++});
+ if(n){qsave();clearTimeout(qT);qT=setTimeout(flush,2500)}}catch(e){}}
+setTimeout(()=>{try{maqSoon()}catch(e){}},6000);
 function aqMem(){try{return JSON.parse(localStorage.getItem('rpe6aqm')||'{}')}catch(e){return{}}}
-function aqMemSave(){if(!AQS.exn)return;const m=aqMem();m[AQS.exn]={ae:AQS.ae,as:AQS.as};try{localStorage.setItem('rpe6aqm',JSON.stringify(m))}catch(e){}}
+function aqMemSave(){if(!AQS.exn)return;const m=aqMem();m[AQS.exn]={ae:AQS.ae,as:AQS.as};try{localStorage.setItem('rpe6aqm',JSON.stringify(m))}catch(e){}try{maqSoon()}catch(e){}}
 function aqKey(){const c=AQS.ctx;return c?'rpe6aqd|'+c.w+'|'+c.di+'|'+c.ei:null}
 function aqDone(){try{return JSON.parse(localStorage.getItem(aqKey())||'[]')}catch(e){return[]}}
 function aqWk(){const c=AQS.ctx;return c?'rpe6aqw|'+c.w+'|'+c.di+'|'+c.ei:null}
@@ -2035,7 +2046,7 @@ document.getElementById('aqo').addEventListener('click',e=>{const b=e.target.clo
 
 /* ===== Máquinas salvas (pesos próprios, por aluno) ===== */
 function mqAll(){try{return JSON.parse(localStorage.getItem('rpe6mq')||'[]')}catch(e){return[]}}
-function mqPut(a){try{localStorage.setItem('rpe6mq',JSON.stringify(a));return true}catch(e){return false}}
+function mqPut(a){try{localStorage.setItem('rpe6mq',JSON.stringify(a));try{maqSoon()}catch(e){}return true}catch(e){return false}}
 function mqGet(id){return mqAll().find(m=>m.id===id)}
 function mqFill(){const s=document.getElementById('aqe');if(!s)return;s.querySelectorAll('.mqo').forEach(o=>o.remove());const a=mqAll();
  if(String(AQS.ae||'').startsWith('mq:')&&!a.some(m=>'mq:'+m.id===AQS.ae)){AQS.ae='pino';aqSave()}
