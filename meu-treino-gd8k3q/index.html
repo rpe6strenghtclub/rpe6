@@ -1092,8 +1092,7 @@ function hpHist(nm,di){if(!HPM){HPM={};try{hxAll().forEach(g=>{g.L=g.L.filter(x=
  return(HPM[nm]||[]).filter(g=>!(g.w===WK&&g.di===di))}
 function hpAdj(nm,S){try{const fb=hpLs('rpe6hpf|'+nm,[]),a=fb.slice(-2);
  if(a.length===2&&a[0].f==='L'&&a[1].f==='L')return{f:1.025,m:'Você marcou carga leve nas duas últimas vezes, então a carga sobe um pouco'};
- const mx=g=>g&&Math.max(0,...g.L.map(x=>x.rpe||0))>=10;
- if(a.length===2&&a[0].f==='P'&&a[1].f==='P'||S.length>1&&mx(S[S.length-1])&&mx(S[S.length-2]))return{f:.95,m:'Duas vezes seguidas no limite, então a carga recua 5%'}}catch(x){}return{f:1,m:''}}
+ if(a.length===2&&a[0].f==='P'&&a[1].f==='P')return{f:.95,m:'Você marcou carga pesada nas duas últimas vezes, então a carga recua 5%'}}catch(x){}return{f:1,m:''}}
 function hpLs(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
 function hpPlan(di,ei){const e=D[di][4][ei],nm=exNm(di,ei),ns=String(e[3][0]&&e[3][0][1]||'').match(/\d+(\.\d+)?/g)||[];if(!ns.length&&FX&&FX[nm])ns.push(...String(FX[nm]).match(/\d+/g));
  const lo=ns.length?Math.min(...ns.map(Number)):8,hi=ns.length?Math.max(...ns.map(Number)):8,nL=Math.floor((hi-lo)/2)+1,rAt=q=>{const per=2*nL,lap=hi>lo?Math.floor(q/per)%2:0;return hi-lap-2*Math.floor((q%per)/2)};
@@ -1116,7 +1115,7 @@ function hpBox(di,ei){const e=D[di][4][ei];if(!e)return null;if(BETA&&CFG&&CFG.d
  const fmt=(a,b)=>a===b?br(a)+' kg':br(a)+' a '+br(b)+' kg';
  let lastLn='';const sysT=top?`Top ${R} + back off ${R}`:`Work sets ${R}`,guia=top?(N>2?'Série 1: o esforço máximo que você conseguir, com segurança. Séries 2 a '+N+': esforço alto, com menos carga, porque o rendimento cai depois da primeira.':'Série 1: o esforço máximo que você conseguir, com segurança. Série 2: esforço alto, com menos carga, porque o rendimento cai depois da primeira.'):'Todas as séries com esforço médio a alto, para conseguir manter a carga. Na última série, vá até a falha, com segurança.';
  const cd=(rows,why,hint)=>`<span style="font:800 11px system-ui;letter-spacing:.12em;color:#8fb4ff;text-transform:uppercase">Recomendação do app</span><span style="font-size:14px;color:#fff"><b style="display:inline">Sistema da semana:</b> ${sysT}</span>`+(lastLn?`<span style="font-size:12px;color:#c9ced8">${lastLn}</span>`:'')+rows.map(r=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ffffff1a"><span style="color:#9aa0ad;font-size:12px;min-width:84px">${r[0]}</span><b style="display:inline;font-size:19px;color:#fff;flex:1;text-align:center">${r[1]}</b><span style="color:#9aa0ad;font-size:12px;min-width:56px;text-align:right">${r[2]}</span></div>`).join('')+`<span style="font-size:12.5px;color:#c9ced8;line-height:1.45;margin-top:6px">${guia}${P.danger?' Neste exercício, só leve à falha se estiver seguro.':''}</span>`+(why?`<span style="font-size:12px;color:#aeb4c0;line-height:1.4">${why}</span>`:'')+warn+pz+`<span style="font-size:11.5px;color:#7d8494;line-height:1.4">${hint||'A carga é sua: use a que preferir.'}</span>`;
- const ref0=P.last?(((P.kE-1)%2===1&&P.kE>0)?P.last.L[0]:P.last.L[P.last.L.length-1]):null;let e1=null,ref=null,why='';
+ const ref0=P.last?(((P.kE-1)%2===1&&P.kE>0)?P.last.L[0]:P.last.L.reduce((m,x)=>x.kg/nvPct(x.r,x.rpe||8)>m.kg/nvPct(m.r,m.rpe||8)?x:m)):null;let e1=null,ref=null,why='';
  if(ref0){ref={kg:ref0.kg,r:ref0.r,rpe:ref0.rpe};const eff=ref.rpe||8;e1=ref.kg/nvPct(ref.r,eff);
   lastLn='Última vez: '+br(ref.kg)+' kg × '+ref.r+' · esforço '+hpLab(eff).toLowerCase();
   if(ref.r<P.prevReps){e1*=.95;why='faltaram reps na última vez, então a carga recua 5%'}else why='';
