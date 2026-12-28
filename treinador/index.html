@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>RPE6 Treinador</title>
+<script>try{if(localStorage.getItem("rpe6tema")==="claro")document.documentElement.className="cl"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../app/icon-192.png">
 <link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
@@ -168,6 +169,11 @@ tr.sm td.ro{font-size:14px}
 .apop{position:absolute;z-index:40;background:#000;border:1px solid #ffffff55;box-shadow:0 10px 30px #000;padding:12px;width:290px;display:flex;flex-direction:column;gap:8px}
 .a{height:auto!important;min-height:66px}.a .nm{white-space:normal!important;overflow:visible!important;font-size:15px!important;line-height:1.2!important;font-weight:600!important;display:flex!important;align-items:center;padding:6px 4px 6px 0!important;letter-spacing:.1px;word-break:normal!important;overflow-wrap:normal!important}
 .a .ac2{flex:none;width:30px;display:flex;flex-direction:column;border-left:1px solid #26262b}.a .ac2>*{flex:1;width:100%!important;border:0!important;display:grid;place-items:center}.a .ac2>*+*{border-top:1px solid #26262b!important}
+html.cl{filter:invert(1) hue-rotate(180deg);background:#000}html.cl body{background:#000}
+html.cl .ro[style*="background"],html.cl .tgs[style*="background"],html.cl .nav button.on,html.cl .ed7 button.on,html.cl .c.h .cb,html.cl .go,html.cl .pcq th,html.cl .et tr.nt i,html.cl .log .go,html.cl .eba #pub,html.cl .tl i,html.cl .pv i,html.cl .eb b[style]{filter:invert(1) hue-rotate(180deg)}
+html.cl select{color-scheme:light}html.cl select option{background:#f5f5f5;color:#000}
+html.cl .et td.mg .en{font-weight:800}
+.tema{margin-left:auto}.wk:not([hidden])~.tema{margin-left:0}
 </style>
 </head>
 <body>
@@ -183,6 +189,7 @@ tr.sm td.ro{font-size:14px}
   <label class="avl" title="Desligado: marcar como atendido não envia notificação ao aluno"><input type="checkbox" id="avs"> Avisar ao marcar</label><button type="button" class="bt" id="atu">Atualizar</button><button type="button" class="bt" id="inst" hidden>Instalar</button>
   <button type="button" class="bt" id="ant">Anterior</button><b id="sem"></b><button type="button" class="bt" id="pro">Próxima</button>
  </div>
+ <button type="button" class="bt tema" id="tema">Modo claro</button>
 </header>
 <main id="app"></main>
 <script>
@@ -300,6 +307,7 @@ function adiaPop(btn,a,d){adiaFecha();var r=btn.getBoundingClientRect(),on=a.ad!
  pop.querySelector('#adx').onclick=function(){var m=on?'':(pop.querySelector('#adm').value||'').trim();adiaFecha();adia(a.n,d,a.r,on?0:1,m)}}
 function adia(nome,d,r,v,m){var x=acha(nome);if(!x)return;var w=J.w,antes=x.a.ad;x.a.ad=v?m:undefined;redes();
  grava(function(){return api('adia',{w:w,d:d,r:r,nome:nome,v:v,m:m})}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.e||'x');toast(v?bonito(nome)+' ficou para o fim de semana.':bonito(nome)+' saiu de adiado.')}).catch(function(e){if(e.message==='auth')return;x.a.ad=antes;redes();toast('Não gravou na planilha. Confira a conexão e tente de novo.')})}
+(function(){var b=$('tema'),r=document.documentElement;function at(){var c=r.classList.contains('cl');b.textContent=c?'Modo escuro':'Modo claro';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=c?'#ffffff':'#000000'}at();b.onclick=function(){var c=r.classList.toggle('cl');try{localStorage.setItem('rpe6tema',c?'claro':'escuro')}catch(e){}at()}})();
 function avisaOn(){return localStorage.getItem('rpe6avisa')!=='0'}
 function agenda1(marcou){solta();var p={ch:chave(),t:ESPERA,marcou:marcou,s:{w:SEL.w,d:SEL.d,r:SEL.r,nome:SEL.nome,k:SEL.k}};delete FIM[p.ch];p.i=setInterval(function(){p.t--;if(p.t<=0)solta();else if(SEL&&chave()===p.ch)estado()},1000);PEND=p;estado()}
 function solta(keep){if(!PEND)return;var p=PEND;PEND=null;clearInterval(p.i);envia(p,keep)}
