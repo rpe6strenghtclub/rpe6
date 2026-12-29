@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261229-1630">
-<script>(function(){var B="20261229-1630";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261229-1700">
+<script>(function(){var B="20261229-1700";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -966,8 +966,8 @@ function agoTxt(x){try{const d=Math.round((new Date(DKEY(Date.now())+'T12:00:00'
 function lstInner(di,ei,si){const e=D[di][4][ei],L=lastOf(exNm(di,ei),di);let h='';if(L){const x=L[si]||L[L.length-1];h='<span class="lsb"><i>Última vez · '+agoTxt(x)+'</i>'+br(x.kg)+' kg × '+x.r+'</span>';const pk=sets(e)[si];if(si===0&&pk&&!num(pk.kg)&&!(typeof hpOn==='function'&&(hpOn()||hpAcc(di,ei))))h+='<span class="lsh">Sem carga prescrita: use a última como base e tente 1 repetição a mais.</span>'}return h+(isPR(di,ei,si)?'<b class="prb">PR</b>':'')+sugInner(di,ei,si)}
 function sugInner(di,ei,si){if(typeof hpOn==='function'&&(hpOn()||hpAcc(di,ei)))return'';const e=D[di][4][ei],ss=sets(e),s=ss[si],nx=ss[si+1];if(!s||!nx||String(nx.kg)!==String(s.kg)||String(nx.r)!==String(s.r))return'';const v=get(K(di,ei,si))||{};if(!v.ok)return'';const kg=num(v.kg),rf=num(v.rpe),rp=/[-/]/.test(String(s.rpe||''))?null:num(s.rpe);if(!kg||rf==null||rp==null)return'';const d=rf-rp;if(Math.abs(d)<1)return'';
  const st=e[1]==='A'?1:2.5,rd=x=>Math.max(st,Math.round(x/st)*st);
- if(d>0)return `<em class="sg">RPE acima do prescrito: reduza entre ${br(rd(kg*0.1))} e ${br(rd(kg*0.2))} kg (10 a 20% da carga) na próxima série para completar o volume</em>`;
- return `<em class="sg">RPE abaixo do prescrito: pode subir cerca de ${br(rd(kg*0.025*Math.min(2,-d)))} kg na próxima série</em>`}
+ if(d>0){const hi=kg-rd(kg*0.1),lo=Math.min(hi-st,kg-rd(kg*0.2));return `<em class="sg">RPE acima do prescrito: na próxima série use entre ${br(Math.max(st,lo))} e ${br(Math.max(st,hi))} kg para completar o volume</em>`}
+ {const lo=kg+rd(kg*0.025*Math.min(2,-d)),hi=Math.max(lo+st,kg+rd(kg*0.05*Math.min(2,-d)));return `<em class="sg">RPE abaixo do prescrito: na próxima série pode usar entre ${br(lo)} e ${br(hi)} kg</em>`}}
 
 /* ===== PR de referência por exercício (1 a 12 reps) ===== */
 prMigrate();
