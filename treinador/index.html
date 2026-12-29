@@ -174,6 +174,9 @@ html.cl .ro[style*="background"],html.cl .tgs[style*="background"],html.cl .nav 
 html.cl select{color-scheme:light}html.cl select option{background:#f5f5f5;color:#000}
 html.cl .et td.mg .en{font-weight:800}
 .tema{margin-left:auto}.wk:not([hidden])~.tema{margin-left:0}
+.pnw{padding:20px 24px}.pnh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.pnc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pnb{background:#0b0b0d;border:1px solid #26262b;padding:14px 16px;min-width:0}.pnb h3{font-size:20px;margin-bottom:4px}
+.pni{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid #1f1f25}.pni b{font-size:16px}.pni .pnd{font-weight:700;text-align:right}.pni small{color:#9a9aa3;font-size:12.5px}.pni .mini{text-align:center;justify-self:end;text-decoration:none}
+@media(max-width:1000px){.pnc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -183,6 +186,7 @@ html.cl .et td.mg .en{font-weight:800}
  <nav class="nav" id="nav" hidden>
   <button type="button" data-v="agenda" class="on">Agenda</button>
   <button type="button" data-v="alunos">Alunos</button>
+  <button type="button" data-v="painel">Painel</button>
   <button type="button" disabled>Montar treino (em breve)</button>
  </nav>
  <div class="wk" id="wk" hidden>
@@ -235,12 +239,32 @@ function acha(nome){var o=null;(J&&J.dias||[]).forEach(function(x,d){x.a.forEach
 function cap(s){s=String(s||'').trim();return s.charAt(0).toUpperCase()+s.slice(1)}
 function plural(n,a,b){return n===1?a:b}
 
+
+var PNJ=null,PNID=0;
+function pnData(iso){var a=iso.split('-');return a[2]+'/'+a[1]+'/'+a[0]}
+function pnDias(iso){var a=iso.split('-'),d=new Date(+a[0],+a[1]-1,+a[2],12),h=new Date();h.setHours(12,0,0,0);return Math.round((d-h)/86400000)}
+function pnTela(){
+ var id=++PNID;
+ if(!PNJ){app.innerHTML='<div class="vz">Carregando o painel...</div>';api('pn').then(function(j){if(id!==PNID)return;if(!j||!j.ok)throw new Error('pn');PNJ=j;if(V==='painel')pnTela()}).catch(function(e){if(e.message==='auth')return;app.innerHTML='<div class="vz">Não foi possível carregar o painel.<br><button type="button" class="bt" id="pnr">Tentar de novo</button></div>';$('pnr').onclick=pnTela});return}
+ var al=PNJ.al||[],lk=function(x){return 'https://docs.google.com/spreadsheets/d/'+encodeURIComponent(x.p)+'/edit'};
+ var par=al.filter(function(x){return x.dp>=14}).sort(function(a,b){return b.dp-a.dp}),falta=al.filter(function(x){return x.dp>=7&&x.dp<14}).length,sem=al.filter(function(x){return !x.ult}).length;
+ var co=al.filter(function(x){return x.cd&&pnDias(x.cd)>=-7}).sort(function(a,b){return a.cd<b.cd?-1:a.cd>b.cd?1:0});
+ var h='<div class="pnw"><div class="pnh"><h2>Painel</h2><span class="pt">'+(PNJ.em?'Dados lidos das planilhas em '+pnData(PNJ.em.slice(0,10))+' às '+PNJ.em.slice(11):'Ainda sem leitura.')+'</span><button type="button" class="bt" id="pna" style="margin-left:auto">Atualizar agora</button></div><div class="pnc">';
+ h+='<section class="pnb"><h3>Treino parado</h3><p class="pt">Alunos sem semana nova na planilha há duas semanas ou mais.'+(falta?' Outros '+falta+' ainda não têm a semana atual (normal, conforme o dia da agenda).':'')+'</p>';
+ h+=par.length?par.map(function(x){var sm=Math.floor(x.dp/7);return '<div class="pni"><b>'+esc(bonito(x.n))+'</b><span class="pnd" style="color:'+(sm>=3?'#ff5560':'#f0c24a')+'">'+sm+' semanas sem treino novo</span><small>Última aba: '+pnData(x.ult)+'</small><a class="mini" href="'+lk(x)+'" target="_blank" rel="noopener">Abrir planilha</a></div>'}).join(''):'<div class="vz" style="padding:18px">Nenhum aluno parado.</div>';
+ if(sem)h+='<p class="pt" style="margin-top:8px">'+sem+' planilha(s) sem aba de semana reconhecida.</p>';
+ h+='</section><section class="pnb"><h3>Competições dos alunos</h3><p class="pt">Lidas do cabeçalho da semana mais recente de cada aluno (campos Competição e Data).</p>';
+ h+=co.length?co.map(function(x){var d=pnDias(x.cd),t=d<0?'foi há '+(-d)+(d===-1?' dia':' dias')+', montar o treino':d===0?'hoje':d===1?'amanhã':'em '+d+' dias',c=d<0?'#7fe0a5':d<=7?'#ff5560':d<=21?'#f0c24a':'#cfcfd6';return '<div class="pni"><b>'+esc(bonito(x.n))+'</b><span class="pnd" style="color:'+c+'">'+esc(t)+'</span><small>'+esc(x.comp)+' · '+pnData(x.cd)+'</small><a class="mini" href="'+lk(x)+'" target="_blank" rel="noopener">Abrir planilha</a></div>'}).join(''):'<div class="vz" style="padding:18px">Nenhuma competição à vista nas planilhas.</div>';
+ h+='</section></div></div>';app.innerHTML=h;
+ $('pna').onclick=function(){var b=$('pna');b.disabled=true;b.textContent='Lendo as planilhas (alguns minutos)...';api('pna').then(function(j){if(!j||!j.ok)throw new Error('x');PNJ=j;pnTela();toast('Painel atualizado.')}).catch(function(e){if(e.message==='auth')return;b.disabled=false;b.textContent='Atualizar agora';toast('Não consegui atualizar. Tente de novo.')})};
+}
 function tela(){
  if(!J)return;
  $('sem').textContent='Semana '+J.w+' a '+J.fim;
  [].forEach.call($('nav').querySelectorAll('[data-v]'),function(b){b.className=b.dataset.v===V?'on':''});
  $('ant').hidden=$('pro').hidden=$('sem').hidden=V!=='agenda';
  if(V==='alunos'){edTela();return}
+ if(V==='painel'){pnTela();return}
  app.innerHTML='<div class="lay"><section class="m">'+(V==='agenda'?agenda():lista())+'</section><aside class="p" id="pn"></aside></div>';
  painel();
  var cs=$('cs');if(cs)cs.onclick=function(){cs.disabled=true;cs.textContent='Criando a semana...';grava(function(){return api('semana',{w:J.ant})}).then(function(j){if(j&&j.ok)ler(j.w);else{toast('A semana anterior ('+J.ant+') não existe na planilha, então não há de onde copiar.');cs.disabled=false;cs.textContent='Criar a semana'}}).catch(function(){toast('Sem conexão. Tente de novo.');cs.disabled=false;cs.textContent='Criar a semana'})};
