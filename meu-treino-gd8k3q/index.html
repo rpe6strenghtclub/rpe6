@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261229-1600">
-<script>(function(){var B="20261229-1600";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261229-1630">
+<script>(function(){var B="20261229-1630";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1295,7 +1295,7 @@ document.getElementById('pushbtn').onclick=askPush;if(INAPP){pushUi();document.a
 async function pushCancel(){const id=pushId;pushId=null;if(!id)return;if(INAPP){if(Date.now()<id)pdSend({x:1,q:Date.now()});return}try{await fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(id))}catch(e){}}
 let pushTk=0;
 async function pushSched(sec){if(INAPP)pushId=null;else await pushCancel();if(INAPP)osPerm=pdPerm()==='granted';if(!osPerm||DEMO||semSes()||!location.hostname.endsWith('rpe6.com.br'))return;const tk=++pushTk;
- let m='Hora da próxima série',c=RCTX;try{if(c){const e=D[c.a][4][c.b],ss=sets(e),nx=ss[c.c+1];if(nx){m=e[0]+': série '+(c.c+2)+' de '+ss.length+(nx.kg&&!/[-/]/.test(String(nx.kg))?' · '+nx.kg+' kg':'')+(nx.r?' × '+nx.r:'')}else m=e[0]+': última série feita. Próximo exercício.'}}catch(e){}
+ let m='Hora da próxima série',c=RCTX;try{if(c){const e=D[c.a][4][c.b],ss=sets(e),nx=ss[c.c+1];if(nx){m=exNm(c.a,c.b)+': série '+(c.c+2)+' de '+ss.length+(nx.kg&&!/[-/]/.test(String(nx.kg))?' · '+nx.kg+' kg':'')+(nx.r?' × '+nx.r:'')}else m=exNm(c.a,c.b)+': última série feita. Próximo exercício.'}}catch(e){}
  if(INAPP){pushId=Date.now()+(sec+4)*1000;pdSend({s:sec+4,q:Date.now(),m});return}
  try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+(sec+4)+'&t='+encodeURIComponent('Descanso encerrado')+'&m='+encodeURIComponent(m));const j=await r.json();if(j.ok&&j.id){if(tk!==pushTk||!tmE){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else pushId=j.id}}catch(e){}}
 wlSync();
