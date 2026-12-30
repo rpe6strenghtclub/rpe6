@@ -391,7 +391,7 @@ $('inst').onclick=function(){if(IP){IP.prompt();IP=null;$('inst').hidden=true}};
 window.addEventListener('appinstalled',function(){$('inst').hidden=true});
 /* ===== Alunos: editor de treino (imita a planilha). Rascunho local; só grava ao publicar. ===== */
 var ED=null,EDLOAD=0,P10=[0,100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68,65.3,62.6,59.9,57.4];
-var ECOL=[2,3,4,5,6,7,8,9,12,13],MC={S:'#4aa3ff',B:'#e0222b',D:'#2fae66',O:'#8a6bd1','':'#3a3a42'};
+var ECOL=[2,3,4,5,6,8,9,10,12,13],MC={S:'#4aa3ff',B:'#e0222b',D:'#2fae66',O:'#8a6bd1','':'#3a3a42'};
 var TAGS=['SQUAT PRIMÁRIO','SQUAT SECUNDÁRIO','SQUAT TERCIÁRIO','SQUAT QUATERNÁRIO','BENCH PRIMÁRIO','BENCH SECUNDÁRIO','BENCH TERCIÁRIO','BENCH QUATERNÁRIO','DEADLIFT PRIMÁRIO','DEADLIFT SECUNDÁRIO','DEADLIFT TERCIÁRIO','DEADLIFT QUATERNÁRIO'];
 var EQS=['BARRA','HALTER','MÁQUINA','POLIA','PESO CORPORAL','SMITH','ELÁSTICO','KETTLEBELL','OUTRO'],DES=['','1min30s','2min','3min','5min','5min+'],SLOTS=[6,10,14];
 function clone(o){return JSON.parse(JSON.stringify(o))}
