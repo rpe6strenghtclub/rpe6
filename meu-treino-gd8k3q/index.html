@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="rpe6-build" content="20261229-1700">
-<script>(function(){var B="20261229-1700";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
+<meta name="rpe6-build" content="20261231-1300">
+<script>(function(){var B="20261231-1300";try{if(!/^https?:/.test(location.protocol))return;var u=location.pathname;fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="rpe6-build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("rpe6rl")!==m[1]){sessionStorage.setItem("rpe6rl",m[1]);location.replace(u+"?v="+m[1])}}).catch(function(){})}catch(e){}})()</script>
 
 <title>Meu treino</title><meta name="robots" content="noindex,nofollow,noarchive"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu treino"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -136,6 +136,8 @@ body{padding-bottom:150px}.tm{bottom:calc(80px + var(--vvo,0px));visibility:hidd
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .kp div{background:linear-gradient(180deg,#050505,#020202);border:1px solid #1c1c1e;border-top:3px solid var(--c);border-radius:12px;padding:10px 12px}.kp span{display:block;font-size:12px;color:var(--mu)}.kp b{font:700 26px Oswald}.kp small{display:block;font-size:12px;color:#7bd9a8}
 svg.ch{width:100%;height:240px;display:block}
+.vsr{display:grid;grid-template-columns:96px 1fr 112px;gap:8px;align-items:center;margin:8px 0;font-size:13px}.vsb{height:14px;border-radius:7px;background:#1a1a1d;overflow:hidden}.vsb i{display:block;height:100%;border-radius:7px}.vsr b{text-align:right;font-weight:700;color:#e9e9ec}
+
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
 .pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1c1c1f}.pr:last-child{border:0}
 .pr .tg2{font:700 11px Inter;padding:3px 8px;border-radius:6px;background:var(--c);color:#fff}.pr b{font:700 22px Oswald}.pr small{color:var(--mu);font-size:12px}
@@ -503,6 +505,7 @@ body.emb #bn{display:none!important}body.emb #shr,body.emb #prp,body.emb #pf{pad
  <div class="card"><div class="ct">Marcas (kg)</div><div class="lg" id="evl"></div><svg id="evs" class="ch" role="img" aria-label="Evolução das marcas de agachamento, supino e terra"></svg></div>
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Total e IPF GL</div><svg id="evt" class="ch" role="img" aria-label="Evolução do total"></svg></div>
  <div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">e1RM por movimento (seus registros)</div><p class="pzn" style="text-align:center">Melhor estimativa de cada semana pelo método de Epley, usando séries de até 10 repetições dos levantamentos de competição (variações ficam de fora). É uma estimativa do desempenho registrado em cada sessão, não um teste de 1RM: ela varia entre sessões e ficar abaixo do 1RM habitual não significa perda de força.</p><div id="evx"></div></div>
+ <div id="evg"></div>
  <div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Recordes recentes</div><div id="evp"></div></div>
 <div class="card" style="--c:#ea2530;margin-top:10px" id="cmpc"><div class="ct">Compare-se com o Brasil e o mundo</div><div id="cmpf"></div><div id="cmpo"></div></div>
 </main></section>
@@ -1299,6 +1302,30 @@ async function pushSched(sec){if(INAPP)pushId=null;else await pushCancel();if(IN
  if(INAPP){pushId=Date.now()+(sec+4)*1000;pdSend({s:sec+4,q:Date.now(),m});return}
  try{const r=await fetch(API+'?a=push&k='+AKEY+'&s='+(sec+4)+'&t='+encodeURIComponent('Descanso encerrado')+'&m='+encodeURIComponent(m));const j=await r.json();if(j.ok&&j.id){if(tk!==pushTk||!tmE){try{fetch(API+'?a=pushx&k='+AKEY+'&id='+encodeURIComponent(j.id))}catch(e){}}else pushId=j.id}}catch(e){}}
 wlSync();
+
+/* gráficos de carga: intensidade, volume por semana e divisão do volume (só levantamentos de competição) */
+function renderEvg(){const el=document.getElementById('evg');if(!el)return;const rows=H().filter(h=>COMPN.test(h.n)&&h.kg>0&&h.r>=1&&h.m&&C[h.m]);const wk=[...new Set(rows.map(h=>h.w))].sort((a,b)=>wkIdx(a)-wkIdx(b)).slice(-12);
+ if(wk.length<2){el.innerHTML='<div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Intensidade e volume</div><p class="pzn" style="text-align:center">Os gráficos aparecem com duas semanas de séries registradas nos levantamentos de competição.</p></div>';return}
+ const MV=[['S','Agachamento'],['B','Supino'],['D','Terra']],V={},I={};MV.forEach(([m])=>{V[m]=wk.map(()=>0);I[m]=wk.map(()=>({s:0,n:0}))});
+ rows.forEach(h=>{const i=wk.indexOf(h.w);if(i<0)return;V[h.m][i]+=h.kg*h.r;I[h.m][i].s+=h.kg;I[h.m][i].n++});
+ const lab=wk.map(w=>w.slice(0,5)),has=MV.filter(([m])=>V[m].some(x=>x>0)),tot=m=>V[m].reduce((a,b)=>a+b,0),T=has.reduce((a,[m])=>a+tot(m),0);
+ const lg='<div class="lg">'+has.map(([m,n])=>`<span style="--c:${C[m]}">${n}</span>`).join('')+'</div>';
+ const hasI=has.filter(([m])=>RM1[m]>0);
+ let h='';
+ h+=`<div class="card" style="--c:#e0b043;margin-top:10px"><div class="ct">Intensidade média por semana</div><p class="pzn" style="text-align:center">Carga média das séries sobre o 1RM atual (${hasI.map(([m,n])=>n+' '+br(RM1[m])+' kg').join(', ')||'sem 1RM definido'}). Só levantamentos de competição.</p>${hasI.length?lg.replace(/<\/div>$/,'')+'</div><svg id="evg-i" class="ch" role="img" aria-label="Intensidade média por semana"></svg>':'<p class="pzn" style="text-align:center">Defina seu 1RM para ver a intensidade.</p>'}</div>`;
+ h+=`<div class="card" style="--c:#2fb873;margin-top:10px"><div class="ct">Volume por semana</div><p class="pzn" style="text-align:center">Carga x repetições de cada levantamento, em toneladas.</p>${lg}<svg id="evg-v" class="ch" role="img" aria-label="Volume por semana de cada levantamento"></svg></div>`;
+ h+=`<div class="card" style="--c:#9b6bff;margin-top:10px"><div class="ct">Divisão do volume</div><p class="pzn" style="text-align:center">Semanas ${lab[0]} a ${lab[lab.length-1]}.</p>${has.map(([m,n])=>{const p=T?tot(m)/T*100:0;return `<div class="vsr"><span>${n}</span><div class="vsb"><i style="width:${p.toFixed(1)}%;background:${C[m]}"></i></div><b>${br(tot(m)/1000)} t · ${Math.round(p)}%</b></div>`}).join('')}</div>`;
+ el.innerHTML=h;
+ const W0=(svg)=>svg.clientWidth||340,H0=240,pl=40,pr=18,pt=14,pb=26;
+ const si=document.getElementById('evg-i');if(si){const W=W0(si),x=i=>pl+(W-pl-pr)*i/(lab.length-1);const pc=m=>I[m].map(o=>o.n?o.s/o.n/RM1[m]*100:null);const all=hasI.flatMap(([m])=>pc(m).filter(v=>v!=null));const mn=Math.max(0,Math.floor((Math.min(...all)-3)/10)*10),st=Math.max(...all)-mn>50?20:10,mx=mn+st*Math.ceil((Math.max(...all)+3-mn)/st),y=v=>pt+(H0-pt-pb)*(1-(v-mn)/(mx-mn));
+  let g='';for(let v=mn;v<=mx+.01;v+=st){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#222"/><text x="${pl-6}" y="${y(v)+4}" fill="#8d8d92" font-size="11" text-anchor="end">${Math.round(v)}%</text>`}
+  lab.forEach((l,i)=>{if(lab.length<=8||i%2===0||i===lab.length-1)g+=`<text x="${x(i)}" y="${H0-6}" fill="#8d8d92" font-size="11" text-anchor="middle">${l}</text>`});
+  hasI.forEach(([m])=>{const v=pc(m);let d='',pen=false;v.forEach((q,i)=>{if(q==null){pen=false;return}d+=(pen?'L':'M')+x(i)+' '+y(q);pen=true});g+=`<path d="${d}" fill="none" stroke="${C[m]}" stroke-width="3" stroke-linejoin="round"/>`+v.map((q,i)=>q==null?'':`<circle cx="${x(i)}" cy="${y(q)}" r="3.5" fill="${C[m]}"/>`).join('');const li=v.map((q,i)=>q==null?-1:i).filter(i=>i>=0).pop();if(li>=0)g+=`<text x="${Math.min(x(li)+4,W-pr-24)}" y="${y(v[li])-8}" fill="${C[m]}" font-size="12" font-weight="700">${Math.round(v[li])}%</text>`});
+  si.setAttribute('viewBox','0 0 '+W+' '+H0);si.innerHTML=g}
+ const sv=document.getElementById('evg-v');if(sv){const W=W0(sv),n=lab.length,bw=(W-pl-pr)/n,tt=wk.map((w,i)=>has.reduce((a,[m])=>a+V[m][i],0)/1000),mx0=Math.max(1,Math.max(...tt)*1.1),st=[1,2,5,10,20,50].find(q=>mx0/q<=5)||50,mx=st*Math.ceil(mx0/st),y=v=>pt+(H0-pt-pb)*(1-v/mx);
+  let g='';for(let v=0;v<=mx+.01;v+=st){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#222"/><text x="${pl-6}" y="${y(v)+4}" fill="#8d8d92" font-size="11" text-anchor="end">${br(v)}</text>`}
+  wk.forEach((w,i)=>{let b=0;has.forEach(([m])=>{const v=V[m][i]/1000;if(v<=0)return;g+=`<rect x="${pl+bw*i+bw*.15}" y="${y(b+v)}" width="${bw*.7}" height="${Math.max(0,y(b)-y(b+v))}" fill="${C[m]}"/>`;b+=v});if(b>0&&n<=8)g+=`<text x="${pl+bw*i+bw/2}" y="${y(b)-4}" fill="#e9e9ec" font-size="11" text-anchor="middle">${br(b)}</text>`;if(n<=8||i%2===0||i===n-1)g+=`<text x="${pl+bw*i+bw/2}" y="${H0-6}" fill="#8d8d92" font-size="11" text-anchor="middle">${lab[i]}</text>`});
+  sv.setAttribute('viewBox','0 0 '+W+' '+H0);sv.innerHTML=g}}
 /* e1RM por movimento */
 function renderEvx(){const el=document.getElementById('evx');if(!el)return;const wk=[...new Set(H().map(h=>h.w))].sort((a,b)=>wkIdx(a)-wkIdx(b));
  const mv=[['S','Agachamento',C.S,null],['B','Supino',C.B,OTHER?null:150],['D','Terra',C.D,OTHER?null:300]],P={};let html='';
@@ -2169,11 +2196,11 @@ function seRender(){const el=document.getElementById('se');if(!el)return;
  let pr;if(u){const dd=Math.max(0,Math.round((Date.now()-u.t)/864e5));pr='<div style="padding:2px 0 8px"><small style="color:#aaa;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Último PR</small><div style="font:700 18px Oswald,Inter;color:#fff">'+esc(u.q.n)+'</div><div style="color:#ea2530;font-weight:700">'+esc(u.q.d||'')+' <span style="color:#999;font-weight:400">· '+(dd===0?'hoje':dd===1?'ontem':'há '+dd+' dias')+'</span></div></div>'}
  else pr='<p class="pzn" style="margin:0 0 8px">Seu próximo PR aparece aqui. Registre as séries pesadas com carga, repetições e RPE.</p>';
  el.innerHTML=pr+'<small style="color:#aaa;text-transform:uppercase;letter-spacing:.5px;font-size:11px">e1RM por semana</small>'+row('S','Agachamento',C.S)+row('B','Supino',C.B)+row('D','Terra',C.D)+'<button class="sb" data-sed style="width:100%;margin-top:10px">Ver evolução detalhada</button>'}
-function renderCurrent(){try{seRender()}catch(e){}if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo'){renderEvo();renderEvx();cmpRender()}else if(sec==='aq')renderAq()}
+function renderCurrent(){try{seRender()}catch(e){}if(sec==='treino'){drawTabs();show(cur)}else if(sec==='res')renderRes();else if(sec==='evo'){renderEvo();renderEvx();renderEvg();cmpRender()}else if(sec==='aq')renderAq()}
 function goSec(n){if(sec==='treino')TSCR=scrollY;if(n==='treino'&&sec!=='treino')FXKEEP=fx;if(n!=='aq')AQFROM=false;sec=n;document.querySelector('header').hidden=n!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x.dataset.s===n));['treino','evo','res','aq','gui'].forEach(m=>document.getElementById('s-'+m).hidden=m!==sec);renderCurrent();syncAq();scrollTo(0,n==='treino'?TSCR:0)}
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.getElementById('bn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const n0=b.dataset.s;if(sec==='treino')TSCR=scrollY;if(n0==='treino'&&sec!=='treino')FXKEEP=fx;if(n0!=='aq')AQFROM=false;if(n0==='aq'&&!AQFROM)AQS.ctx=null;sec=n0;document.querySelector('header').hidden=sec!=='treino';[...document.querySelectorAll('#bn button')].forEach(x=>x.setAttribute('aria-current',x===b));['treino','evo','res','aq','gui'].forEach(n=>document.getElementById('s-'+n).hidden=n!==sec);renderCurrent();syncAq();scrollTo(0,sec==='treino'?TSCR:0)};
-const roE=new ResizeObserver(()=>{if(sec==='evo'){renderEvo();renderEvx()}});roE.observe(document.body);
+const roE=new ResizeObserver(()=>{if(sec==='evo'){renderEvo();renderEvx();renderEvg()}});roE.observe(document.body);
 if(location.hostname.endsWith('rpe6.com.br')){liveInit().then(()=>pull());flush()}
 }
 
