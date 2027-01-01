@@ -291,7 +291,7 @@ function dCalc(j){
   o['i'+m]=wk.map(function(w,i){var s=0,n=0;C.forEach(function(r){if(r.m===m&&r.wi===i&&o['rm'+m]){s+=r.kg;n++}});return n?s/n/o['rm'+m]*100:null})});
  /* adesão, RPE, treinos feitos por semana */
  var fd={};R.forEach(function(r){fd[r.wi+'|'+r.di]=1});(j.fr||[]).forEach(function(f){if(/como foi/i.test(f[1])&&wi[f[2]]!=null)fd[wi[f[2]]+'|'+dDi(f[3])]=1});
- o.ad=wk.map(function(w,i){var p=j.tabs[i].ns||0,d={};R.forEach(function(r){if(r.wi===i)d[r.n+'|'+r.si+'|'+r.di]=1});var f=Object.keys(d).length;return p&&wd(i)<=hj?(f||wd(i)<hj-6*864e5?Math.min(100,Math.round(f/p*100)):null):null});
+ o.ad=wk.map(function(w,i){var p=j.tabs[i].ns||0,d={};R.forEach(function(r){if(r.wi===i)d[r.n+'|'+r.si+'|'+r.di]=1});var f=Object.keys(d).length;return p&&f&&wd(i)<=hj?Math.min(100,Math.round(f/p*100)):null});
  function wd(i){return dWd(wk[i])}
  o.rp=wk.map(function(w,i){var a=j.tabs[i].rp||[];return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null});
  o.rf=wk.map(function(w,i){var a=R.filter(function(r){return r.wi===i&&r.rpe>=5}).map(function(r){return r.rpe});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null});
