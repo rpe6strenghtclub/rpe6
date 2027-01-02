@@ -415,7 +415,7 @@ function msSlide(list,ini,mode,w,tot){
  function tit(a,b,y){c.fillStyle='#fff';c.font=F(700,118);c.fillText(a,70,y);c.fillText(b[0],70,y+118);var wd=c.measureText(b[0]).width;c.fillStyle='#e0222b';c.fillText(b[1],70+wd,y+118)}
  var sub=function(t,y){c.fillStyle='#b9b9c0';c.font='28px '+IN;c.fillText(t,70,y)};
  var kgf=function(x){return dBr(x,x%1?1:0).replace(',0','')};
- if(mode==='cover'){tit('MELHORES SÉRIES',['DA ','SEMANA'],420);c.fillStyle='#b9b9c0';c.font='34px '+IN;c.fillText(w.slice(0,5)+' a '+msFim(w),70,640);c.fillText(tot+' alunos treinaram e registraram.',70,690);c.fillText('Deslize e veja as séries mais impressionantes.',70,738);
+ if(mode==='cover'){tit('MELHORES SÉRIES',['DA ','SEMANA'],420);c.fillStyle='#b9b9c0';c.font='34px '+IN;c.fillText(w.slice(0,5)+' a '+msFim(w),70,640);c.fillText('Destaques dos atletas acompanhados pelo Gabriel.',70,690);c.fillText(tot+' atletas registraram treino na semana.',70,738);c.fillText('Deslize e veja as séries mais impressionantes.',70,786);
   c.fillStyle='#e0222b';c.font=F(700,64);c.fillText('DESLIZE',70,1180);var dw=c.measureText('DESLIZE ').width;c.fillStyle='#fff';c.fillText('>',70+dw,1180)}
  else if(mode==='top'){tit('TOP 3',['EVOLUÇÃO ','NO PR'],222);sub('Quanto cada um passou do próprio PR anterior (estimativa de 1RM, em %)',418);
   list.forEach(function(x,i){var y=450+i*262;c.fillStyle='rgba(20,20,24,.85)';msRound(c,70,y,940,244,22);c.fill();c.fillStyle=i?'#8d8d92':'#e0222b';c.fillRect(70,y+10,8,224);
