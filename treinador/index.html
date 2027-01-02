@@ -405,27 +405,38 @@ function msLista(){var r=MS.rows;if(!r.length){$('mlist').innerHTML='<p>Nenhuma 
  [].forEach.call($('mlist').querySelectorAll('input'),function(c){c.onchange=function(){MS.rows[+c.dataset.i].on=c.checked?1:0}});
  $('mmt').onclick=msMonta}
 function msRound(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function msSlide(list,ini,cover,w,tot){
- var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d'),F=function(wt,px){return wt+' '+px+'px Osw, Impact, sans-serif'};
- var g=c.createRadialGradient(920,0,0,920,0,1100);g.addColorStop(0,'#3a0a0d');g.addColorStop(1,'#050505');c.fillStyle='#050505';c.fillRect(0,0,1080,1350);c.fillStyle=g;c.fillRect(0,0,1080,1350);
- c.textBaseline='alphabetic';c.fillStyle='#e0222b';c.font=F(600,26);if(c.letterSpacing!==undefined)c.letterSpacing='6px';c.fillText('RPE6 STRENGTH CLUB',70,92);
- if(c.letterSpacing!==undefined)c.letterSpacing='0px';
- function tit(y){c.fillStyle='#fff';c.font=F(700,118);c.fillText('MELHORES SÉRIES',70,y);c.fillText('DA ',70,y+118);var wd=c.measureText('DA ').width;c.fillStyle='#e0222b';c.fillText('SEMANA',70+wd,y+118)}
- c.font='28px Inter, Segoe UI, Arial, sans-serif';
- if(cover){tit(420);c.fillStyle='#b9b9c0';c.font='34px Inter, Segoe UI, Arial, sans-serif';c.fillText(w.slice(0,5)+' a '+msFim(w),70,640);c.fillText(tot+' alunos treinaram e registraram.',70,690);c.fillText('Deslize e veja as séries mais impressionantes.',70,738);
+function msSlide(list,ini,mode,w,tot){
+ var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d'),F=function(wt,px){return wt+' '+px+'px Osw, Impact, sans-serif'},IN='Inter, Segoe UI, Arial, sans-serif';
+ c.fillStyle='#050505';c.fillRect(0,0,1080,1350);
+ if(MS.bg&&MS.bg.naturalWidth){var k=Math.max(1080/MS.bg.naturalWidth,1350/MS.bg.naturalHeight),iw=MS.bg.naturalWidth*k,ih=MS.bg.naturalHeight*k;c.globalAlpha=.55;c.drawImage(MS.bg,(1080-iw)/2,(1350-ih)/2,iw,ih);c.globalAlpha=1}
+ var g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(5,5,5,.55)');g.addColorStop(.5,'rgba(5,5,5,.78)');g.addColorStop(1,'rgba(5,5,5,.9)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+ c.textBaseline='alphabetic';c.fillStyle='#e0222b';c.font=F(600,26);if(c.letterSpacing!==undefined)c.letterSpacing='6px';c.fillText('RPE6 STRENGTH CLUB',70,92);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ function tit(a,b,y){c.fillStyle='#fff';c.font=F(700,118);c.fillText(a,70,y);c.fillText(b[0],70,y+118);var wd=c.measureText(b[0]).width;c.fillStyle='#e0222b';c.fillText(b[1],70+wd,y+118)}
+ var sub=function(t,y){c.fillStyle='#b9b9c0';c.font='28px '+IN;c.fillText(t,70,y)};
+ var kgf=function(x){return dBr(x,x%1?1:0).replace(',0','')};
+ if(mode==='cover'){tit('MELHORES SÉRIES',['DA ','SEMANA'],420);c.fillStyle='#b9b9c0';c.font='34px '+IN;c.fillText(w.slice(0,5)+' a '+msFim(w),70,640);c.fillText(tot+' alunos treinaram e registraram.',70,690);c.fillText('Deslize e veja as séries mais impressionantes.',70,738);
   c.fillStyle='#e0222b';c.font=F(700,64);c.fillText('DESLIZE',70,1180);var dw=c.measureText('DESLIZE ').width;c.fillStyle='#fff';c.fillText('>',70+dw,1180)}
- else{tit(222);c.fillStyle='#b9b9c0';c.font='28px Inter, Segoe UI, Arial, sans-serif';c.fillText(w.slice(0,5)+' a '+msFim(w),70,418);
+ else if(mode==='top'){tit('TOP 3',['EVOLUÇÃO ','NO PR'],222);sub('Quanto cada um passou do próprio PR anterior (estimativa de 1RM, em %)',418);
+  list.forEach(function(x,i){var y=470+i*252;c.fillStyle='rgba(20,20,24,.85)';msRound(c,70,y,940,226,22);c.fill();c.fillStyle=i?'#8d8d92':'#e0222b';c.fillRect(70,y+10,8,206);
+   c.fillStyle='#e0222b';c.font=F(700,110);c.fillText(String(i+1),110,y+150);
+   c.fillStyle='#fff';c.font=F(600,50);c.fillText(x.nome.toUpperCase(),220,y+78);
+   c.fillStyle='#fff';c.font='600 32px '+IN;c.fillText(x.n,220,y+124);
+   c.fillStyle='#e0222b';c.font=F(700,42);c.fillText(x.r+(x.r===1?' REPETIÇÃO':' REPETIÇÕES')+' COM '+kgf(x.kg)+' KG',220,y+176);
+   c.textAlign='right';c.fillStyle='#fff';c.font=F(700,96);c.fillText('+'+dBr(x.g,x.g>=10?0:1),960,y+130);c.fillStyle='#b9b9c0';c.font=F(500,34);c.fillText('%',1000,y+130);c.textAlign='left'})}
+ else{tit('MELHORES SÉRIES',['DA ','SEMANA'],222);sub(w.slice(0,5)+' a '+msFim(w),418);
   list.forEach(function(x,i){var y=455+i*150;c.fillStyle='#26262b';c.fillRect(70,y,940,2);c.fillStyle='#e0222b';c.font=F(700,60);c.fillText(String(ini+i+1),70,y+92);
-   c.fillStyle='#fff';c.font=F(600,44);var nm=x.nome.toUpperCase();c.fillText(nm,170,y+68);if(x.pr){var tw=c.measureText(nm).width;c.fillStyle='#e0222b';msRound(c,170+tw+16,y+34,56,36,8);c.fill();c.fillStyle='#fff';c.font=F(600,22);c.fillText('PR',170+tw+27,y+60)}
-   c.fillStyle='#b9b9c0';c.font='25px Inter, Segoe UI, Arial, sans-serif';var ex=x.n;c.fillText(ex+' · '+x.r+(x.r===1?' repetição':' repetições'),170,y+110);
-   c.fillStyle='#fff';c.textAlign='right';c.font=F(700,64);var kg=dBr(x.kg,x.kg%1?1:0).replace(',0','');c.fillText(kg,958,y+90);c.fillStyle='#b9b9c0';c.font=F(500,28);c.fillText('kg',1010,y+90);c.textAlign='left'})}
+   c.fillStyle='#fff';c.font=F(600,42);var nm=x.nome.toUpperCase();c.fillText(nm,160,y+56);if(x.pr){var tw=c.measureText(nm).width,tx='PR +'+dBr(x.g,x.g>=10?0:1)+'%';c.font=F(600,22);var pw=c.measureText(tx).width+22;c.fillStyle='#e0222b';msRound(c,160+tw+14,y+24,pw,34,8);c.fill();c.fillStyle='#fff';c.fillText(tx,160+tw+25,y+49)}
+   c.fillStyle='#fff';c.font='600 31px '+IN;c.fillText(x.n,160,y+104);
+   c.textAlign='right';c.fillStyle='#fff';c.font=F(700,62);c.fillText(kgf(x.kg),930,y+62);c.fillStyle='#b9b9c0';c.font=F(500,28);c.fillText('kg',1010,y+62);
+   c.fillStyle='#e0222b';c.font=F(700,42);c.fillText(x.r+(x.r===1?' REP':' REPS'),1010,y+116);c.textAlign='left'})}
  c.fillStyle='#26262b';c.fillRect(70,1240,940,2);c.fillStyle='#8d8d92';c.font=F(600,28);if(c.letterSpacing!==undefined)c.letterSpacing='3px';c.fillText('@RPE6.STRENGTHCLUB',70,1296);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
  return cv}
 function msMonta(){
  var l=MS.rows.filter(function(x){return x.on});if(!l.length){toast('Nenhum aluno marcado.');return}
  var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 100px Osw'),document.fonts.load('600 40px Osw')]):Promise.resolve();
+ fl=fl.then(function(){return new Promise(function(ok){if(MS.bg)return ok();var im=new Image();im.onload=function(){MS.bg=im;ok()};im.onerror=ok;im.src='fundo3.png'})});
  fl.catch(function(){}).then(function(){
-  var cvs=[msSlide([],0,true,MS.w,l.length)];for(var i=0;i<l.length;i+=5)cvs.push(msSlide(l.slice(i,i+5),i,false,MS.w,l.length));
+  var cvs=[msSlide([],0,'cover',MS.w,l.length)],tp=l.filter(function(x){return x.pr}).sort(function(a,b){return b.g-a.g}).slice(0,3);if(tp.length)cvs.push(msSlide(tp,0,'top',MS.w,l.length));for(var i=0;i<l.length;i+=5)cvs.push(msSlide(l.slice(i,i+5),i,'lista',MS.w,l.length));
   var box=$('mcv');box.innerHTML='';cvs.forEach(function(cv,i){var d=document.createElement('div');d.appendChild(cv);var b=document.createElement('button');b.type='button';b.className='bt';b.textContent='Baixar '+(i===0?'a capa':'o slide '+(i+1));b.onclick=function(){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='melhores-series-'+MS.w.replace(/\//g,'-')+'-'+(i+1)+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')};d.appendChild(b);box.appendChild(d)});
   var prs=l.filter(function(x){return x.pr}).length;
   var leg='MELHORES SÉRIES DA SEMANA 🔥\n\n'+l.length+' alunos registraram treino na semana de '+MS.w.slice(0,5)+' a '+msFim(MS.w)+'. Aqui estão as séries que mais chamaram atenção, da mais impressionante para a menos'+(prs?', com '+prs+(prs===1?' marca nova':' marcas novas'):'')+'.\n\nComente RPE6 e veja como treinar com a gente.\n\nGabriel Duques · RPE6 Strength Club';
