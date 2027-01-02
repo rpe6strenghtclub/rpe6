@@ -189,6 +189,13 @@ html.cl .et td.mg .en{font-weight:800}
 .dls div{padding:8px 0;border-top:1px solid #1c1c21;font-size:13px}.dls div:first-child{border:0}.dls small{color:#8d8d92;display:block}.ddor{color:#f0c24a;font-weight:700}
 .dnt{color:#8d8d92;font-size:12px;margin:8px 0 0}.dsem{color:#8d8d92;padding:26px 6px;text-align:center}
 @media(max-width:1100px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.dk{grid-template-columns:repeat(2,1fr)}}
+.mw{padding:18px 24px;max-width:1500px}.mw h2{font-size:28px}.mw>p{color:#9a9aa3;margin:4px 0 14px}
+.mc{background:#0b0b0d;border:1px solid #26262b;border-top:3px solid var(--c);border-radius:14px;padding:16px 18px;margin-bottom:14px}.mc h3{font-size:20px}.mc p{color:#9a9aa3;font-size:13px;margin:3px 0 10px}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mrow select{background:#141416;border:1px solid #ffffff44;border-radius:10px;padding:9px 12px;color:#fff;font:inherit}
+.mpg{height:8px;border-radius:6px;background:#1a1a1e;margin:10px 0;overflow:hidden}.mpg i{display:block;height:100%;background:#2fae66;width:0}
+.mli{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px;margin:10px 0}.mli label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;border-bottom:1px solid #1c1c21}.mli small{color:#8d8d92;margin-left:auto;text-align:right}
+.mcv{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.mcv div{width:250px}.mcv canvas{width:100%;border:1px solid #26262b;border-radius:8px;display:block}.mcv .bt{width:100%;margin-top:6px;text-align:center}
+.mlg{width:100%;min-height:150px;background:#0d2b20;border:1px solid #1d5a41;border-radius:12px;padding:12px 14px;color:#e6f5ec;margin-top:10px}
 </style>
 </head>
 <body>
@@ -199,6 +206,7 @@ html.cl .et td.mg .en{font-weight:800}
   <button type="button" data-v="agenda" class="on">Agenda</button>
   <button type="button" data-v="alunos">Alunos</button>
   <button type="button" data-v="painel">Painel</button>
+  <button type="button" data-v="msg">Mensagens</button>
   <button type="button" disabled>Montar treino (em breve)</button>
  </nav>
  <div class="wk" id="wk" hidden>
@@ -363,6 +371,84 @@ function dRender(j,topo){
  dLine('dgd',[o.ad],{lab:lb,mn:0,mx:100,st:25,u:'%',cols:['#2fae66']});
  var r5=dRng([o.rp,o.rf],.5,0);dLine('dge',[o.rp,o.rf],{lab:lb,mn:Math.floor(r5.mn),mx:Math.ceil(r5.mx),st:1,u:'',cols:['#8d8d92','#f0c24a'],dash:[1,0]});
 }
+/* ===== Mensagens: carrossel das melhores séries da semana (todos os alunos) ===== */
+var MS={w:'',rows:null,busy:0};
+function msSemanas(){var o=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);for(var i=0;i<5;i++){var x=new Date(d);x.setDate(x.getDate()-7*i);o.push(('0'+x.getDate()).slice(-2)+'/'+('0'+(x.getMonth()+1)).slice(-2)+'/'+String(x.getFullYear()).slice(2))}return o}
+function msFim(w){var a=w.split('/'),d=new Date(2000+ +a[2],+a[1]-1,+a[0],12);d.setDate(d.getDate()+6);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+function msTela(){
+ var ws=msSemanas();if(!MS.w)MS.w=ws[0];
+ app.innerHTML='<div class="mw"><h2>Mensagens</h2><p>Texto e imagem prontos com os dados das planilhas e do app. Você revisa, baixa e posta. Nada é enviado sozinho.</p>'
+ +'<div class="mc" style="--c:#e0222b"><h3>Melhores séries da semana (carrossel 3:4)</h3><p>Todos os alunos com séries registradas, da série mais impressionante para a menos: primeiro quem bateu PR (pelo tamanho do avanço), depois as cargas mais perto do máximo de cada um.</p>'
+ +'<div class="mrow"><label for="msw">Semana</label><select id="msw">'+ws.map(function(w){return '<option'+(w===MS.w?' selected':'')+' value="'+w+'">'+w.slice(0,5)+' a '+msFim(w)+'</option>'}).join('')+'</select><button type="button" class="bt" id="msg">Ler os alunos e montar</button></div>'
+ +'<div class="mpg" id="mpg" hidden><i></i></div><p id="mst"></p><div id="mlist"></div><div id="mcv" class="mcv"></div><div id="mleg"></div></div></div>';
+ $('msw').onchange=function(){MS.w=this.value;MS.rows=null;$('mlist').innerHTML=$('mcv').innerHTML=$('mleg').innerHTML=''};
+ $('msg').onclick=msLer;
+ if(MS.rows)msLista();
+}
+function msLer(){
+ if(MS.busy)return;MS.busy=1;MS.rows=null;$('msg').disabled=true;$('mlist').innerHTML=$('mcv').innerHTML=$('mleg').innerHTML='';
+ var ks=Object.keys(J.al),n=0,out=[],err=0,pg=$('mpg');pg.hidden=false;
+ function um(k){return api('dd',{al:k}).then(function(j){return j&&j.ok?j:null}).catch(function(e){if(e.message==='auth')throw e;err++;return null}).then(function(j){n++;if(pg.firstChild)pg.firstChild.style.width=(n/ks.length*100)+'%';if($('mst'))$('mst').textContent='Lendo os alunos: '+n+' de '+ks.length+'...';if(j)out.push({k:k,n:J.al[k].n,j:j})})}
+ var i=0;function w(){if(i>=ks.length)return Promise.resolve();var k=ks[i++];return um(k).then(w)}
+ Promise.all([w(),w(),w(),w()]).then(function(){MS.busy=0;if(!$('msg'))return;$('msg').disabled=false;pg.hidden=true;MS.rows=msCalc(out,MS.w);$('mst').textContent=(err?err+' aluno(s) não puderam ser lidos. ':'')+MS.rows.length+' alunos com séries registradas na semana.';msLista()}).catch(function(e){MS.busy=0;if($('msg'))$('msg').disabled=false;if(e.message!=='auth'&&$('mst'))$('mst').textContent='Não foi possível ler agora. Tente de novo.'})
+}
+function msCalc(all,w){var res=[];
+ all.forEach(function(a){var j=a.j,wi={};j.tabs.forEach(function(t,i){wi[t.n]=i});if(wi[w]==null)return;var cur=[],pre={},rm={S:0,B:0,D:0};
+  (j.reg||[]).forEach(function(r){var i=wi[r[0]];if(i==null)return;var kg=+r[4],rp=+r[5],e=dE1(kg,rp,+r[6]),L=dLift(r[2]);if(!kg||!rp||rp>10||!L)return;
+   if(DCOMP.test(r[2])&&e>rm[L])rm[L]=e;
+   if(r[0]===w)cur.push({n:r[2],kg:kg,r:rp,e:e,L:L,rp:+r[6]});else if(i<wi[w]){if(e>(pre[r[2]]||0))pre[r[2]]=e}});
+  var best=null;cur.forEach(function(s){var p=pre[s.n],pr=!!p&&s.e>p*1.0001,g=pr?(s.e/p-1)*100:0,sc=pr?1000+g:(rm[s.L]?s.e/rm[s.L]*100:0);if(!best||sc>best.sc)best={n:s.n,kg:s.kg,r:s.r,pr:pr,g:g,sc:sc,e:s.e,p:p||0,rp:s.rp}});
+  if(best){var cv0=parseFloat(String(j.cat||'').replace(',','.')),ct=cv0>0?Math.ceil(cv0/10)*10:0;best.cat=ct;best.cf=ct?best.e/ct:0;var hw={};(j.reg||[]).forEach(function(r){if(wi[r[0]]!=null&&+r[4]&&+r[5])hw[wi[r[0]]]=1});var sq=0,ii=wi[w];while(hw[ii]){sq++;ii--}best.sq=sq;var pn=bonito(a.n).split(' ');best.nome=pn.length>1?pn[0]+' '+pn[pn.length-1]:pn[0];best.k=a.k;best.on=1;res.push(best)}});
+ return res.sort(function(a,b){return b.sc-a.sc})}
+function msLista(){var r=MS.rows;if(!r.length){$('mlist').innerHTML='<p>Nenhuma série registrada nesta semana.</p>';return}
+ $('mlist').innerHTML='<p>Desmarque quem não deve aparecer e monte o carrossel.</p><div class="mli">'+r.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'" checked> '+(i+1)+'. '+esc(x.nome)+'<small>'+esc(x.n)+' '+dBr(x.kg,x.kg%1?1:0).replace(',0','')+' kg x '+x.r+(x.pr?' · PR +'+dBr(x.g)+'%':'')+'</small></label>'}).join('')+'</div><button type="button" class="go" id="mmt" style="max-width:300px">Montar o carrossel</button>';
+ [].forEach.call($('mlist').querySelectorAll('input'),function(c){c.onchange=function(){MS.rows[+c.dataset.i].on=c.checked?1:0}});
+ $('mmt').onclick=msMonta}
+function msRound(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function msWhy(x){var a=['e1RM '+dBr(x.e,0)+' kg'+(x.p?', antes '+dBr(x.p,0):'')];if(x.rp>=6&&x.rp<=10)a.push('RPE '+dBr(x.rp,x.rp%1?1:0));if(x.cf)a.push('coef. '+dBr(x.cf,2));return a.join(' · ')}
+function msSlide(list,ini,mode,w,tot){
+ var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d'),F=function(wt,px){return wt+' '+px+'px Osw, Impact, sans-serif'},IN='Inter, Segoe UI, Arial, sans-serif';
+ c.fillStyle='#050505';c.fillRect(0,0,1080,1350);
+ if(MS.bg&&MS.bg.naturalWidth){c.save();c.translate(540,675);c.rotate(-0.32);c.globalAlpha=.16;var sz=92,gp=168;for(var yy=-1100,ro=0;yy<1100;yy+=gp,ro++)for(var xx=-1100+(ro%2?gp/2:0);xx<1100;xx+=gp)c.drawImage(MS.bg,xx,yy,sz,sz);c.restore();c.globalAlpha=1}
+ var g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(5,5,5,.15)');g.addColorStop(.5,'rgba(5,5,5,.3)');g.addColorStop(1,'rgba(5,5,5,.4)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+ c.textBaseline='alphabetic';c.fillStyle='#e0222b';c.font=F(600,26);if(c.letterSpacing!==undefined)c.letterSpacing='6px';c.fillText('RPE6 STRENGTH CLUB',70,92);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ function tit(a,b,y){c.fillStyle='#fff';c.font=F(700,118);c.fillText(a,70,y);c.fillText(b[0],70,y+118);var wd=c.measureText(b[0]).width;c.fillStyle='#e0222b';c.fillText(b[1],70+wd,y+118)}
+ var sub=function(t,y){c.fillStyle='#b9b9c0';c.font='28px '+IN;c.fillText(t,70,y)};
+ var kgf=function(x){return dBr(x,x%1?1:0).replace(',0','')};
+ if(mode==='cover'){tit('MELHORES SÉRIES',['DA ','SEMANA'],420);c.fillStyle='#b9b9c0';c.font='34px '+IN;c.fillText(w.slice(0,5)+' a '+msFim(w),70,640);c.fillText('Destaques dos atletas acompanhados pelo Gabriel.',70,690);c.fillText(tot+' atletas registraram treino na semana.',70,738);c.fillText('Deslize e veja as séries mais impressionantes.',70,786);
+  c.fillStyle='#e0222b';c.font=F(700,64);c.fillText('DESLIZE',70,1180);var dw=c.measureText('DESLIZE ').width;c.fillStyle='#fff';c.fillText('>',70+dw,1180)}
+ else if(mode==='top'){tit('TOP 3',['EVOLUÇÃO ','NO PR'],222);sub('Quanto cada um passou do próprio PR anterior (estimativa de 1RM, em %)',418);
+  list.forEach(function(x,i){var y=450+i*262;c.fillStyle='rgba(20,20,24,.85)';msRound(c,70,y,940,244,22);c.fill();c.fillStyle=i?'#8d8d92':'#e0222b';c.fillRect(70,y+10,8,224);
+   c.fillStyle='#e0222b';c.font=F(700,110);c.fillText(String(i+1),110,y+150);
+   c.fillStyle='#fff';c.font=F(600,50);c.fillText(x.nome.toUpperCase(),220,y+78);
+   c.fillStyle='#fff';c.font='600 32px '+IN;c.fillText(x.n,220,y+124);
+   c.fillStyle='#e0222b';c.font=F(700,42);c.fillText(x.r+(x.r===1?' REPETIÇÃO':' REPETIÇÕES')+' COM '+kgf(x.kg)+' KG',220,y+172);c.fillStyle='#b9b9c0';c.font='24px '+IN;c.fillText(msWhy(x),220,y+216);if(x.sq>=3){c.textAlign='right';c.fillText(x.sq+' semanas seguidas',1000,y+216);c.textAlign='left'}
+   c.textAlign='right';c.fillStyle='#fff';c.font=F(700,96);c.fillText('+'+dBr(x.g,x.g>=10?0:1),960,y+130);c.fillStyle='#b9b9c0';c.font=F(500,34);c.fillText('%',1000,y+130);c.textAlign='left'})}
+ else if(mode==='all'){c.fillStyle='#fff';c.font=F(700,84);c.fillText('TODAS AS ',70,190);var aw=c.measureText('TODAS AS ').width;c.fillStyle='#e0222b';c.fillText('SÉRIES',70+aw,190);c.fillStyle='#b9b9c0';c.font='24px '+IN;c.fillText(w.slice(0,5)+' a '+msFim(w)+'  ·  '+(ini+1)+' a '+(ini+list.length)+' de '+tot,70,236);
+  var rh=95;
+  list.forEach(function(x,i){var y=275+i*rh;c.fillStyle='#26262b';c.fillRect(70,y,940,1);c.fillStyle='#e0222b';c.font=F(700,40);c.fillText(String(ini+i+1),70,y+62);
+   c.fillStyle='#fff';c.font=F(600,36);c.fillText(x.nome.toUpperCase().slice(0,22),150,y+46);c.fillStyle='#b9b9c0';c.font='24px '+IN;c.fillText(x.n.slice(0,30),150,y+80);
+   c.textAlign='right';c.fillStyle='#fff';c.font=F(700,44);c.fillText(kgf(x.kg),880,y+58);c.fillStyle='#b9b9c0';c.font=F(500,22);c.fillText('kg',915,y+58);c.fillStyle='#e0222b';c.font=F(700,40);c.fillText('x'+x.r,1010,y+58);c.textAlign='left'})}
+ else{if(mode==='top5')tit('TOP 5',['DA ','SEMANA'],222);else tit('MELHORES SÉRIES',['DA ','SEMANA'],222);sub(w.slice(0,5)+' a '+msFim(w),418);
+  list.forEach(function(x,i){var y=455+i*150;c.fillStyle='#26262b';c.fillRect(70,y,940,2);c.fillStyle='#e0222b';c.font=F(700,60);c.fillText(String(ini+i+1),70,y+92);
+   c.fillStyle='#fff';c.font=F(600,42);var nm=x.nome.toUpperCase();c.fillText(nm,160,y+56);if(x.pr){var tw=c.measureText(nm).width,tx='PR +'+dBr(x.g,x.g>=10?0:1)+'%';c.font=F(600,22);var pw=c.measureText(tx).width+22;c.fillStyle='#e0222b';msRound(c,160+tw+14,y+24,pw,34,8);c.fill();c.fillStyle='#fff';c.fillText(tx,160+tw+25,y+49)}
+   c.fillStyle='#fff';c.font='600 31px '+IN;c.fillText(x.n,160,y+100);if(mode==='top5'){c.fillStyle='#b9b9c0';c.font='22px '+IN;c.fillText(msWhy(x)+(x.sq>=3?' · '+x.sq+' sem. seguidas':''),160,y+132)}
+   c.textAlign='right';c.fillStyle='#fff';c.font=F(700,62);c.fillText(kgf(x.kg),930,y+62);c.fillStyle='#b9b9c0';c.font=F(500,28);c.fillText('kg',1010,y+62);
+   c.fillStyle='#e0222b';c.font=F(700,42);c.fillText(x.r+(x.r===1?' REP':' REPS'),1010,y+116);c.textAlign='left'})}
+ c.fillStyle='#26262b';c.fillRect(70,1240,940,2);c.fillStyle='#8d8d92';c.font=F(600,28);if(c.letterSpacing!==undefined)c.letterSpacing='3px';c.fillText('@RPE6.STRENGTHCLUB',70,1296);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ if(mode==='top'||mode==='top5'){c.textAlign='right';c.fillStyle='#8d8d92';c.font='20px '+IN;c.fillText('Coef. = e1RM ÷ categoria de peso (10 em 10 kg)',1010,1292);c.textAlign='left'}
+ return cv}
+function msMonta(){
+ var l=MS.rows.filter(function(x){return x.on});if(!l.length){toast('Nenhum aluno marcado.');return}
+ var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 100px Osw'),document.fonts.load('600 40px Osw')]):Promise.resolve();
+ fl=fl.then(function(){return new Promise(function(ok){if(MS.bg)return ok();var im=new Image();im.onload=function(){MS.bg=im;ok()};im.onerror=ok;im.src='../assets/logo-wall.png'})});
+ fl.catch(function(){}).then(function(){
+  var cvs=[msSlide([],0,'cover',MS.w,l.length)],tp=l.filter(function(x){return x.pr}).sort(function(a,b){return b.g-a.g}).slice(0,3);if(tp.length)cvs.push(msSlide(tp,0,'top',MS.w,l.length));cvs.push(msSlide(l.slice(0,5),0,'top5',MS.w,l.length));for(var i=0;i<l.length;i+=10)cvs.push(msSlide(l.slice(i,i+10),i,'all',MS.w,l.length));
+  var box=$('mcv');box.innerHTML='';cvs.forEach(function(cv,i){var d=document.createElement('div');d.appendChild(cv);var b=document.createElement('button');b.type='button';b.className='bt';b.textContent='Baixar '+(i===0?'a capa':'o slide '+(i+1));b.onclick=function(){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='melhores-series-'+MS.w.replace(/\//g,'-')+'-'+(i+1)+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')};d.appendChild(b);box.appendChild(d)});
+  var prs=l.filter(function(x){return x.pr}).length;
+  var leg='MELHORES SÉRIES DA SEMANA 🔥\n\n'+l.length+' alunos registraram treino na semana de '+MS.w.slice(0,5)+' a '+msFim(MS.w)+'. Aqui estão as séries que mais chamaram atenção, da mais impressionante para a menos'+(prs?', com '+prs+(prs===1?' marca nova':' marcas novas'):'')+'.\n\nComente RPE6 e veja como treinar com a gente.\n\nGabriel Duques · RPE6 Strength Club';
+  $('mleg').innerHTML='<p style="margin-top:14px">Legenda (pode editar):</p><textarea class="mlg" id="mlt"></textarea><button type="button" class="g2" id="mlc" style="max-width:300px">Copiar a legenda</button>';$('mlt').value=leg;$('mlc').onclick=function(){copia($('mlt'),'Legenda copiada.')}})
+}
 function tela(){
  if(!J)return;
  $('sem').textContent='Semana '+J.w+' a '+J.fim;
@@ -371,6 +457,7 @@ function tela(){
  if(V==='alunos'){edTela();return}
  if(V==='painel'){pnTela();return}
  if(V==='dados'){dadosTela();return}
+ if(V==='msg'){msTela();return}
  app.innerHTML='<div class="lay"><section class="m">'+(V==='agenda'?agenda():lista())+'</section><aside class="p" id="pn"></aside></div>';
  painel();
  var cs=$('cs');if(cs)cs.onclick=function(){cs.disabled=true;cs.textContent='Criando a semana...';grava(function(){return api('semana',{w:J.ant})}).then(function(j){if(j&&j.ok)ler(j.w);else{toast('A semana anterior ('+J.ant+') não existe na planilha, então não há de onde copiar.');cs.disabled=false;cs.textContent='Criar a semana'}}).catch(function(){toast('Sem conexão. Tente de novo.');cs.disabled=false;cs.textContent='Criar a semana'})};
