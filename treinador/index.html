@@ -409,8 +409,8 @@ function msWhy(x){var a=['e1RM '+dBr(x.e,0)+' kg'+(x.p?', antes '+dBr(x.p,0):'')
 function msSlide(list,ini,mode,w,tot){
  var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d'),F=function(wt,px){return wt+' '+px+'px Osw, Impact, sans-serif'},IN='Inter, Segoe UI, Arial, sans-serif';
  c.fillStyle='#050505';c.fillRect(0,0,1080,1350);
- if(MS.bg&&MS.bg.naturalWidth){var k=Math.max(1080/MS.bg.naturalWidth,1350/MS.bg.naturalHeight),iw=MS.bg.naturalWidth*k,ih=MS.bg.naturalHeight*k;c.globalAlpha=.55;c.drawImage(MS.bg,(1080-iw)/2,(1350-ih)/2,iw,ih);c.globalAlpha=1}
- var g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(5,5,5,.55)');g.addColorStop(.5,'rgba(5,5,5,.78)');g.addColorStop(1,'rgba(5,5,5,.9)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+ if(MS.bg&&MS.bg.naturalWidth){c.save();c.translate(540,675);c.rotate(-0.32);c.globalAlpha=.16;var sz=92,gp=168;for(var yy=-1100,ro=0;yy<1100;yy+=gp,ro++)for(var xx=-1100+(ro%2?gp/2:0);xx<1100;xx+=gp)c.drawImage(MS.bg,xx,yy,sz,sz);c.restore();c.globalAlpha=1}
+ var g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(5,5,5,.15)');g.addColorStop(.5,'rgba(5,5,5,.3)');g.addColorStop(1,'rgba(5,5,5,.4)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
  c.textBaseline='alphabetic';c.fillStyle='#e0222b';c.font=F(600,26);if(c.letterSpacing!==undefined)c.letterSpacing='6px';c.fillText('RPE6 STRENGTH CLUB',70,92);if(c.letterSpacing!==undefined)c.letterSpacing='0px';
  function tit(a,b,y){c.fillStyle='#fff';c.font=F(700,118);c.fillText(a,70,y);c.fillText(b[0],70,y+118);var wd=c.measureText(b[0]).width;c.fillStyle='#e0222b';c.fillText(b[1],70+wd,y+118)}
  var sub=function(t,y){c.fillStyle='#b9b9c0';c.font='28px '+IN;c.fillText(t,70,y)};
@@ -441,7 +441,7 @@ function msSlide(list,ini,mode,w,tot){
 function msMonta(){
  var l=MS.rows.filter(function(x){return x.on});if(!l.length){toast('Nenhum aluno marcado.');return}
  var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 100px Osw'),document.fonts.load('600 40px Osw')]):Promise.resolve();
- fl=fl.then(function(){return new Promise(function(ok){if(MS.bg)return ok();var im=new Image();im.onload=function(){MS.bg=im;ok()};im.onerror=ok;im.src='fundo3.png'})});
+ fl=fl.then(function(){return new Promise(function(ok){if(MS.bg)return ok();var im=new Image();im.onload=function(){MS.bg=im;ok()};im.onerror=ok;im.src='../assets/logo-wall.png'})});
  fl.catch(function(){}).then(function(){
   var cvs=[msSlide([],0,'cover',MS.w,l.length)],tp=l.filter(function(x){return x.pr}).sort(function(a,b){return b.g-a.g}).slice(0,3);if(tp.length)cvs.push(msSlide(tp,0,'top',MS.w,l.length));cvs.push(msSlide(l.slice(0,5),0,'top5',MS.w,l.length));for(var i=0;i<l.length;i+=10)cvs.push(msSlide(l.slice(i,i+10),i,'all',MS.w,l.length));
   var box=$('mcv');box.innerHTML='';cvs.forEach(function(cv,i){var d=document.createElement('div');d.appendChild(cv);var b=document.createElement('button');b.type='button';b.className='bt';b.textContent='Baixar '+(i===0?'a capa':'o slide '+(i+1));b.onclick=function(){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='melhores-series-'+MS.w.replace(/\//g,'-')+'-'+(i+1)+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')};d.appendChild(b);box.appendChild(d)});
